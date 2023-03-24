@@ -1,0 +1,24 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+	content: ["./src/**/*.{js,ts,jsx,tsx}"],
+	theme: {
+		fontFamily: {
+			sans: ["poppins", "ui-monospace", "Menlo", "Monaco"],
+		},
+		colors: {
+			maroon: {
+				200: "#f4e4e4",
+				500: "#872f30",
+			},
+			"black-100": "#000000",
+			white: {
+				100: "#f8fafc",
+				200: "#e2e8f0",
+				300: "#94a3b8",
+			},
+		},
+		extend: {},
+	},
+
+	plugins: [],
+};

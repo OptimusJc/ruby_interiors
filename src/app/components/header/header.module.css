@@ -1,0 +1,7 @@
+.span {
+	text-transform: uppercase;
+}
+
+.check > input {
+	background: red;
+}
