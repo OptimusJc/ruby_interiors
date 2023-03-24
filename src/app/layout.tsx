@@ -20,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={poppins.className}>
       <body className="bg-white-100">
-        <div className='container px-2'>
+        <div className='container mx-auto'>
           <Header />
           {children}
         </div>

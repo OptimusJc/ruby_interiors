@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { FunctionComponent as FC } from "react";
 
-const Button: FC<{title: string, url: string}> = ({title, url}) => {
+const Button: FC<{title: string, url: string, className: string}> = ({title, url, className}) => {
     return (
-        <Link href={url} className='text-xs text-maroon-500 font-medium capitalize border-2 rounded-sm p-3 border-maroon-500'>{title}</Link>
+        <Link href={url} className={['font-medium capitalize rounded-sm p-3 md:p-2', className].join(' ')}>{title}</Link>
     )
 }
 

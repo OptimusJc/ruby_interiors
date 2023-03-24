@@ -1,36 +1,133 @@
+"use client";
+import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+
 import styles from "./header.module.css";
 import logo from "../../../../public/ruby_logo.webp";
 import Button from "../button/Button";
+import whatsapp from "../../../../public/whatsapp.svg";
+import facebook from "../../../../public/facebook.svg";
+import linkedin from "../../../../public/linkedin.svg";
+import youtube from "../../../../public/youtube.svg";
+import instagram from "../../../../public/instagram.svg";
 
 const TopHeader = () => {
-    return (
-        <div className="flex flex-row justify-between">
-            <div className="hidden">
-                <p className="text-xs"><span className={styles.span}>call us: </span>0791 333689 | 0797 982789 <br/>
-                <span className={styles.span}>email us: </span>info@rubyinteriors.co.ke
-                </p>   
-            </div>
-  
-            <div>
-                <Image src={logo} className="w-28" width="112" height="150" alt="Logo Image" />
-            </div>
+	const [check, setCheck] = useState(false);
 
-            <div className="flex flex-row justify-between items-center">
-                <Button url="quotes" title="request quote"/>
+	return (
+		<div>
+			<div className="flex flex-row justify-between md:items-center">
+				<div className="hidden md:block">
+					<p className="text-xs lg:text-sm">
+						<span className={styles.span}>call us: </span>0791 333689 | 0797
+						982789 <br />
+						<span className={styles.span}>email us: </span>
+						info@rubyinteriors.co.ke
+					</p>
+				</div>
 
-                <div className={styles.check}>
-                    <input type="checkbox" id="check"/>
-                    <label htmlFor="check" >
+				<div>
+					<Link href="/">
+						<Image
+							src={logo}
+							className="w-28 lg:w-40"
+							width="112"
+							height="150"
+							alt="Logo Image"
+                            placeholder="blur"
+						/>
+					</Link>
+				</div>
 
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 ml-3">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
-                        </svg>
-                    </label>
-                </div>
-            </div>
-        </div>
-    )
-}
+				<div className="flex flex-row justify-between items-center">
+					<Button url="quotes" title="request quote" className="border-maroon-500 border-2 text-xs text-maroon-500 md:hidden"/>
+
+                    <div className={styles.checkDiv}>
+                        <input type="checkbox" className={styles.checkbox} id="checkInput" placeholder="checkbox" onClick={(e) => setCheck(!check)}/>
+                        <label htmlFor="checkInput">
+
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={1.5}
+                                stroke="currentColor"
+                                className="w-8 h-8 ml-3 md:hidden"
+                                
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M3.75 9h16.5m-16.5 6.75h16.5"
+                                />
+                            </svg>
+                        </label>
+                    </div>
+					<div className="hidden w-40 justify-around md:flex">
+						<Image src={whatsapp} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="whatsapp icon" />
+						<Image src={facebook} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="facebook icon" />
+						<Image src={linkedin} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="linkedin icon" />
+						<Image src={instagram} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="instagram icon" />
+						<Image src={youtube} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="youtube icon" />
+					</div>
+				</div>
+			</div>
+
+            {/* TODO: work on the menu state  */}
+			<nav
+				className={[
+					"h-screen flex flex-col justify-between md:h-auto md:flex-row md:justify-start",
+					check ? "block" : "hidden",
+				].join(" ")}
+			>
+				<ul className="py-7 px-2 md:flex md:justify-between w-full md:py-1 lg:py-3">
+					<li className="py-2">
+						<Button url="/" title="Home" className="text-sm md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100" />
+					</li>
+					<li className="py-2">
+						<Button url="wallpapers" title="Wallpapers" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
+					</li>
+					<li className="py-2">
+						<Button url="window-blinds" title="Window Blinds" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
+						
+					</li>
+					<li className="py-2">
+						<Button url="window-films" title="Window Films" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
+						
+					</li>
+					<li className="py-2">
+						<Button url="wall-murals" title="wall-murals" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
+						
+					</li>
+					<li className="py-2">
+						<Button url="contact-paper" title="Contact Paper" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"/>
+					
+					</li>
+                    <li className="py-2">
+						<Button title="Request Quotes" url="quotes" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
+					</li>
+				</ul>
+
+				<div className="flex flex-col justify-center items-center pb-7 md:hidden">
+					<p className="text-sm">
+						<span className={styles.span}>call us: </span>0791 333689 | 0797
+						982789 <br />
+						<span className={styles.span}>email us: </span>
+						info@rubyinteriors.co.ke
+					</p>
+
+					<div className="flex flex-row pt-4 w-48 justify-around">
+						<Image src={whatsapp} className="w-8" alt="whatsapp icon" />
+						<Image src={facebook} className="w-8" alt="facebook icon" />
+						<Image src={linkedin} className="w-8" alt="linkedin icon" />
+						<Image src={instagram} className="w-8" alt="instagram icon" />
+						<Image src={youtube} className="w-8" alt="youtube icon" />
+					</div>
+				</div>
+			</nav>
+		</div>
+	);
+};
 
 export default TopHeader;

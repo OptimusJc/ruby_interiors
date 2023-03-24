@@ -1,12 +1,10 @@
 import TopHeader from "./TopHeader";
-import Navigation from "./Navigation";
 
 const Header = () => {
     return (
         <div className="py-3">
-            <header className="border-2">
+            <header>
                 <TopHeader />
-                <Navigation />
             </header>
         </div>
     )

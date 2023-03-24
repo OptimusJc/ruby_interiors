@@ -2,6 +2,10 @@
 	text-transform: uppercase;
 }
 
-.check > input {
-	background: red;
+.checkDiv .checkbox {
+	display: none;
+}
+
+.checkDiv .checkbox:checked .nav {
+	display: none;
 }
