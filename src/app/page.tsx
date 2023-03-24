@@ -20,8 +20,8 @@ export default function Home() {
       </div>
 
       <div className="my-4">
-        <div className="intro border-y-2">
-          <p className="text-lg font-semibold py-10 italic">Ruby Interiors offers high-quality, beautiful, and affordable decor options for your home. We believe that every home deserves to have a facelift.</p>
+        <div className="intro  md:flex md:justify-center">
+          <p className="text-lg font-semibold py-10 italic text-center md:w-72 border-y-2 lg:w-80" >Ruby Interiors offers high-quality, beautiful, and affordable decor options for your home. We believe that every home deserves to have a facelift.</p>
         </div>
       </div>
     </main>
