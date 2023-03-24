@@ -8,14 +8,20 @@ import image1 from '../../public/wallpaper.jpg';
 export default function Home() {
   return (
     <main>
-      <div className={[styles.hero_section, 'md:flex'].join(' ')}>
-        <div className={[styles.heroText, 'py-6 px-2 md:w-80'].join(' ')}>
-          <h1 className="text-2xl font-bold">Transform your home</h1>
-          <p className="text-sm py-2 pb-8">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt culpa distinctio reiciendis pariatur molestiae eaque harum.</p>
+      <div className={[styles.hero_section, 'md:flex md:flex-row md:items-center md:justify-around md:px-10 xl:py-20'].join(' ')}>
+        <div className={[styles.heroText, 'py-6 px-2'].join(' ')}>
+          <h1 className="text-2xl font-bold lg:text-4xl">Transform your home</h1>
+          <p className="text-sm py-2 pb-8 md:w-4/6">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt culpa distinctio reiciendis pariatur molestiae eaque harum.</p>
           <Button url='quotes' title='Request Quote' className="text-sm bg-maroon-500 text-white-100"/>
         </div>
-        <div className={[styles.hero_image, 'py-6'].join(' ')}>
+        <div className={[styles.hero_image, 'py-6 lg:py-auto'].join(' ')}>
           <Image src={image1} alt="Wallpaper Image"/>
+        </div>
+      </div>
+
+      <div className="my-4">
+        <div className="intro border-y-2">
+          <p className="text-lg font-semibold py-10 italic">Ruby Interiors offers high-quality, beautiful, and affordable decor options for your home. We believe that every home deserves to have a facelift.</p>
         </div>
       </div>
     </main>
