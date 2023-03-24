@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main>
       <div className={[styles.hero_section, 'md:flex'].join(' ')}>
-        <div className={[styles.heroText, 'py-6 px-2 md:w-82 md:border-2'].join(' ')}>
+        <div className={[styles.heroText, 'py-6 px-2 md:w-80'].join(' ')}>
           <h1 className="text-2xl font-bold">Transform your home</h1>
           <p className="text-sm py-2 pb-8">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt culpa distinctio reiciendis pariatur molestiae eaque harum.</p>
           <Button url='quotes' title='Request Quote' className="text-sm bg-maroon-500 text-white-100"/>

@@ -111,11 +111,12 @@ const TopHeader = () => {
 				</ul>
 
 				<div className="flex flex-col justify-center items-center pb-7 md:hidden">
-					<p className="text-sm">
-						<span className={styles.span}>call us: </span>0791 333689 | 0797
-						982789 <br />
+				<p className="text-sm">
+						<span className={styles.span}>call us: </span>
+						<a href='tel:+254791333689'>+254791333689</a> | <a href='tel:+254791333689'>+2547797982789</a>
+						<br />
 						<span className={styles.span}>email us: </span>
-						info@rubyinteriors.co.ke
+						<a href="mailto:info@rubyinteriors.co.ke">info@rubyinteriors.co.ke</a>
 					</p>
 
 					<div className="flex flex-row pt-4 w-48 justify-around">
