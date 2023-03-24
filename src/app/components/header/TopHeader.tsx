@@ -20,10 +20,11 @@ const TopHeader = () => {
 			<div className="flex flex-row justify-between md:items-center">
 				<div className="hidden md:block">
 					<p className="text-xs lg:text-sm">
-						<span className={styles.span}>call us: </span>0791 333689 | 0797
-						982789 <br />
+						<span className={styles.span}>call us: </span>
+						<a href='tel:+254791333689'>+254791333689</a> | <a href='tel:+254791333689'>+2547797982789</a>
+						<br />
 						<span className={styles.span}>email us: </span>
-						info@rubyinteriors.co.ke
+						<a href="mailto:info@rubyinteriors.co.ke">info@rubyinteriors.co.ke</a>
 					</p>
 				</div>
 
@@ -105,7 +106,7 @@ const TopHeader = () => {
 					
 					</li>
                     <li className="py-2">
-						<Button title="Request Quotes" url="quotes" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
+						<Button title="Request Quotes" url="quotes" className="text-sm text-maroon-500 border-b-2 border-maroon-500 md:focus:bg-maroon-500 md:focus:text-white-100" />
 					</li>
 				</ul>
 
