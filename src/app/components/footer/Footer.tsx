@@ -10,7 +10,7 @@ import instagram from "../../../../public/instagram.svg";
 
 const Footer = () => {
 	return (
-		<div className="py-5">
+		<div className="pt-5">
 			<div className="container">
 				<div className="md:flex md:justify-between">
 					<div className="basis-1/4">
@@ -29,25 +29,25 @@ const Footer = () => {
 					<div className="basis-1/4">
 						<h6 className="font-bold uppercase mb-3">site links</h6>
 						<ul className="text-sm mb-4">
-							<li className="py-2">
+							<li className="py-2 lg:py-1">
 								<Link href="/">Home</Link>
 							</li>
-							<li className="py-2">
+							<li className="py-2 lg:py-1">
 								<Link href="wallpapers">Wallpapers</Link>
 							</li>
-							<li className="py-2">
+							<li className="py-2 lg:py-1">
 								<Link href="wall-murals">Wall Murals</Link>
 							</li>
-							<li className="py-2">
+							<li className="py-2 lg:py-1">
 								<Link href="contact-paper">Contact Papers</Link>
 							</li>
-							<li className="py-2">
+							<li className="py-2 lg:py-1">
 								<Link href="window-blinds">Window Blinds</Link>
 							</li>
-							<li className="py-2">
+							<li className="py-2 lg:py-1">
 								<Link href="window-films">Window Films</Link>
 							</li>
-							<li className="py-2">
+							<li className="py-2 lg:py-1">
 								<Link href="contact">Contact Us</Link>
 							</li>
 							<li className="py-2">
@@ -69,8 +69,8 @@ const Footer = () => {
 					</div>
 					{/* icons section */}
 					<div className="md:flex md:justify-between lg:justify-around">
-						<div className="inline-flex justify-between items-center">
-							<div className="location bg-maroon-200 p-3 md:p-2 lg:p-4">
+						<a href="#" className="inline-flex justify-between items-center">
+							<div className="location bg-white-100 p-3 md:p-2 lg:p-4">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									fill="none"
@@ -91,16 +91,16 @@ const Footer = () => {
 									/>
 								</svg>
 							</div>
-							<a
-								href=""
-								className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto"
-							>
+							<p className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto">
 								Paramount Plaza
-							</a>
-						</div>
+							</p>
+						</a>
 
-						<div className="inline-flex justify-between items-center md:justify-around">
-							<div className="location bg-maroon-200 p-3 md:p-2 lg:p-4">
+						<a
+							href="mailto:info@rubyinteriors.co.ke"
+							className="inline-flex justify-between items-center md:justify-around"
+						>
+							<div className="location bg-white-100 p-3 md:p-2 lg:p-4">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									fill="none"
@@ -116,16 +116,13 @@ const Footer = () => {
 									/>
 								</svg>
 							</div>
-							<a
-								href="mailto:info@rubyinteriors.co.ke"
-								className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto"
-							>
+							<p className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto">
 								info@rubyinteriors.co.ke
-							</a>
-						</div>
+							</p>
+						</a>
 
 						<div className="inline-flex justify-between items-center">
-							<div className="location bg-maroon-200 p-3 md:p-2 lg:p-4">
+							<div className="location bg-white-100 p-3 md:p-2 lg:p-4">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									fill="#872f30"
@@ -163,7 +160,7 @@ const Footer = () => {
 					</div>
 
 					{/* white part of footer  */}
-					<div className="p-8 mt-4 text-maroon-500 bg-maroon-200 flex flex-col items-center">
+					<div className="p-8 mt-4 text-maroon-500 bg-white-100 flex flex-col items-center">
 						<p className="font-medium text-center">
 							<span>&copy;2023</span>rubyinteriors.co.ke. All rights reserved
 						</p>

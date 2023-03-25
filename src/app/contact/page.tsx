@@ -1,17 +1,19 @@
 const Contact = () => {
 	return (
 		<div className="container">
-			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div className="mx-auto px-4 sm:px-6 lg:px-8">
 				<div className="max-w-3xl mx-auto py-12">
-					<h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-						Contact Us
-					</h1>
-					<p className="mt-4 text-gray-500">
-						Our friendly team would love to hear from you.
-					</p>
+					<div className="text-center">
+						<h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+							Contact Us
+						</h1>
+						<p className="mt-4 text-gray-500">
+							Our friendly team would love to hear from you.
+						</p>
+					</div>
 
-					<div className="flex justify-between items-center my-10 md:justify-around">
-						<div className="inline-flex flex-col justify-center items-center p-4 hover:bg-maroon-200">
+					<div className="flex justify-between items-center my-10 md:justify-around lg:justify-center">
+						<div className="inline-flex flex-col justify-center items-center lg:p-4 hover:bg-maroon-200 lg:mr-10">
 							<div className="location">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +43,7 @@ const Contact = () => {
 							</a>
 						</div>
 
-						<div className="inline-flex flex-col justify-center items-center p-4 hover:bg-maroon-200">
+						<div className="inline-flex flex-col justify-center items-center lg:p-4 hover:bg-maroon-200 lg:mr-10">
 							<div className="mail">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -66,7 +68,7 @@ const Contact = () => {
 							</a>
 						</div>
 
-						<div className="inline-flex flex-col justify-center items-center p-4 hover:bg-maroon-200">
+						<div className="inline-flex flex-col justify-center items-center lg:p-4 hover:bg-maroon-200 lg:mr-10">
 							<div className="contact">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -83,12 +85,13 @@ const Contact = () => {
 									/>
 								</svg>
 							</div>
+
 							<a
 								href="tel:+2547791333689"
 								className="text-xs capitalize w-24 break-words text-center mt-2 md:text-sm md:w-auto md:mt-4"
 							>
 								0791333689
-							</a>{" "}
+							</a>
 							<a
 								href="tel:+254797982789"
 								className="text-xs capitalize w-24 break-words text-center md:text-sm md:w-auto"
@@ -99,28 +102,33 @@ const Contact = () => {
 					</div>
 
 					<div className="flex flex-col justify-center items-center ">
-						<h6 className="font-bold">Hours of Operation</h6>
+						<h6 className="font-bold lg:text-2xl">Hours of Operation</h6>
 						<div className="flex justify-between mt-3">
-							<p className="text-xs w-28  break-words text-center md:w-auto md:border-r-2 md:px-4">
+							<p className="text-xs w-28  break-words text-center md:w-auto md:border-r-2 md:px-4 lg:text-sm">
 								Monday - Friday: 9AM - 9PM
 							</p>
-							<p className="text-xs w-28 break-words text-center  md:w-auto md:border-r-2 md:px-4">
+							<p className="text-xs w-28 break-words text-center  md:w-auto md:border-r-2 md:px-4 lg:text-sm">
 								Saturday: 9AM - 5PM
 							</p>
-							<p className="text-xs w-28 break-words text-center  md:w-auto md:px-4">
+							<p className="text-xs w-28 break-words text-center  md:w-auto md:px-4 lg:text-sm">
 								Sunday: Closed
 							</p>
 						</div>
 					</div>
 
-					<form className="mt-9 md:flex md:flex-col md:justify-center">
-						<div className="flex flex-col md:flex-row md:justify-between lg:justify-around">
-							<div>
+					{/* forms  */}
+					<form
+						className="mt-9 md:flex md:flex-col md:justify-center shadow-md shadow-white-200 p-4"
+						action="#"
+						method="POST"
+					>
+						<div className="flex flex-col md:flex-row md:justify-evenly lg:justify-around">
+							<div className="w-5/12">
 								<div>
 									<label htmlFor="fName" className="block text-sm font-medium">
 										First Name
 									</label>
-									<div className="my-3 md:my-3.5">
+									<div className="my-3 md:my-2">
 										<input
 											type="text"
 											name="fName"
@@ -128,6 +136,7 @@ const Contact = () => {
 											placeholder="First Name"
 											autoComplete="name"
 											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
+											required
 										/>
 									</div>
 								</div>
@@ -139,7 +148,7 @@ const Contact = () => {
 									>
 										Last Name
 									</label>
-									<div className="my-3 md:my-3.5">
+									<div className="my-3 md:my-2">
 										<input
 											type="text"
 											name="lName"
@@ -158,7 +167,7 @@ const Contact = () => {
 									>
 										Email
 									</label>
-									<div className="my-3 md:my-3.5">
+									<div className="my-3 md:my-2">
 										<input
 											id="email"
 											name="email"
@@ -177,32 +186,32 @@ const Contact = () => {
 									>
 										Contact
 									</label>
-									<div className="my-3 md:my-3.5">
+									<div className="my-3 md:my-2">
 										<input
 											type="tel"
 											name="contact"
 											id="contact"
 											placeholder="Contact"
-											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
+											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-98"
 										/>
 									</div>
 								</div>
 							</div>
 
-							<div className="sm:col-span-2">
+							<div className="sm:col-span-2 w-5/12">
 								<label
 									htmlFor="message"
 									className="block text-sm font-medium text-gray-700"
 								>
 									Message
 								</label>
-								<div className="my-3">
+								<div className="my-3 ">
 									<textarea
 										id="message"
 										name="message"
 										rows={4}
 										placeholder="Enter message"
-										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 mb-8 bg-maroon-200 md:w-96 md:h-80"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 mb-8 bg-maroon-200 md:h-72"
 									/>
 								</div>
 							</div>
