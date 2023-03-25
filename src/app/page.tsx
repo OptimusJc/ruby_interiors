@@ -9,7 +9,8 @@ import image1 from "../../public/wallpaper.jpg";
 export default function Home() {
 	return (
 		<main>
-			<div className={styles.hero}>
+			{/* hero section */}
+			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat">
 				<div className="container">
 					<div
 						className={[
@@ -63,7 +64,7 @@ export default function Home() {
 						].join(" ")}
 					>
 						{/* card  */}
-						<Link href="window-blinds" className="mt-6 md:w-52 lg:w-80">
+						<Link href="window-blinds" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
 								<Image src={hero_image} alt="lorem" />
@@ -80,7 +81,7 @@ export default function Home() {
 								</div>
 							</div>
 						</Link>
-						<Link href="window-films" className="mt-6 md:w-52 lg:w-80">
+						<Link href="window-films" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
 								<Image src={hero_image} alt="lorem" />
@@ -98,7 +99,7 @@ export default function Home() {
 								</div>
 							</div>
 						</Link>
-						<Link href="wallpapers" className="mt-6 md:w-52 lg:w-80">
+						<Link href="wallpapers" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
 								<Image src={hero_image} alt="lorem" />
@@ -115,7 +116,7 @@ export default function Home() {
 								</div>
 							</div>
 						</Link>
-						<Link href="wall-murals" className="mt-6 md:w-52 lg:w-80">
+						<Link href="wall-murals" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
 								<Image src={hero_image} alt="lorem" />
@@ -132,7 +133,7 @@ export default function Home() {
 								</div>
 							</div>
 						</Link>
-						<Link href="carpets" className="mt-6 md:w-52 lg:w-80">
+						<Link href="carpets" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
 								<Image src={hero_image} alt="lorem" />
@@ -150,7 +151,7 @@ export default function Home() {
 								</div>
 							</div>
 						</Link>
-						<Link href="contact-paper" className="mt-6 md:w-52 lg:w-80">
+						<Link href="contact-paper" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
 								<Image src={hero_image} alt="lorem" />
@@ -167,6 +168,93 @@ export default function Home() {
 								</div>
 							</div>
 						</Link>
+					</div>
+				</div>
+			</div>
+
+			{/* portfolio section */}
+			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat pt-12">
+				<div className="container">
+					<div className="pb-12 md:flex md:flex-wrap md:justify-around">
+						{/* overlay card */}
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+							{/* card head  */}
+							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
+							<Image src={hero_image} alt="lorem" />
+
+							{/* card body */}
+							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
+								<h4 className="font-bold text-base xl:text-xl">
+									Optiven Limited
+								</h4>
+								<p className="text-sm py-3">
+									installed roller blinds at their offices at absa plaza
+								</p>
+							</div>
+						</div>
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+							{/* card head  */}
+							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
+							<Image src={hero_image} alt="lorem" />
+
+							{/* card body */}
+							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
+								<h4 className="font-bold text-base xl:text-xl">
+									National Treasury of Kenya
+								</h4>
+								<p className="text-sm py-3">installed roller blinds</p>
+							</div>
+						</div>
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+							{/* card head  */}
+							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
+							<Image src={hero_image} alt="lorem" />
+
+							{/* card body */}
+							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
+								<h4 className="font-bold text-base xl:text-xl">Top Marine</h4>
+								<p className="text-sm py-3">
+									installed vertical blinds and wallpapers
+								</p>
+							</div>
+						</div>
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+							{/* card head  */}
+							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
+							<Image src={hero_image} alt="lorem" />
+
+							{/* card body */}
+							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
+								<h4 className="font-bold text-base xl:text-xl">
+									Kenya Orient Limited
+								</h4>
+								<p className="text-sm py-3">installed vertical blinds</p>
+							</div>
+						</div>
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+							{/* card head  */}
+							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
+							<Image src={hero_image} alt="lorem" />
+
+							{/* card body */}
+							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
+								<h4 className="font-bold text-base xl:text-xl">
+									Vogue Capital Limited
+								</h4>
+								<p className="text-sm py-3">installed sheer roller blinds</p>
+							</div>
+						</div>
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+							{/* card head  */}
+							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
+							<Image src={hero_image} alt="lorem" />
+
+							{/* card body */}
+							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
+								<h4 className="font-bold text-base xl:text-xl">B-Arcade</h4>
+								<p className="text-sm py-3">installed sunscreen blinds</p>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
