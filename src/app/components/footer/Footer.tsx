@@ -10,65 +10,67 @@ import instagram from "../../../../public/instagram.svg";
 
 const Footer = () => {
 	return (
-		<div>
+		<div className="py-5">
 			<div className="container">
-				<div>
-					<Image src={logo} alt="footer logo" className="w-40" />
-					<p className="text-sm my-4">
-						Ruby Interiors Ltd was incorporated in the year 2015 and we have
-						been in operations since then. We team up with interior designers
-						and architects in Kenya to make sure that these are deployed in a
-						functional and aesthetically appealing manner.
-					</p>
-				</div>
-				<div>
-					<h6 className="font-bold uppercase mb-3">location</h6>
-					<Image src={logo} alt="live location" />
-				</div>
-				<div>
-					<h6 className="font-bold uppercase mb-3">site links</h6>
-					<ul className="text-sm mb-4">
-						<li className="py-2">
-							<Link href="/">Home</Link>
-						</li>
-						<li className="py-2">
-							<Link href="wallpapers">Wallpapers</Link>
-						</li>
-						<li className="py-2">
-							<Link href="wall-murals">Wall Murals</Link>
-						</li>
-						<li className="py-2">
-							<Link href="contact-paper">Contact Papers</Link>
-						</li>
-						<li className="py-2">
-							<Link href="window-blinds">Window Blinds</Link>
-						</li>
-						<li className="py-2">
-							<Link href="window-films">Window Films</Link>
-						</li>
-						<li className="py-2">
-							<Link href="contact">Contact Us</Link>
-						</li>
-						<li className="py-2">
-							<Link href="blogs">Our Blog</Link>
-						</li>
-					</ul>
+				<div className="md:flex md:justify-between">
+					<div className="basis-1/4">
+						<Image src={logo} alt="footer logo" className="w-40" />
+						<p className="text-sm my-4">
+							Ruby Interiors Ltd was incorporated in the year 2015 and we have
+							been in operations since then. We team up with interior designers
+							and architects in Kenya to make sure that these are deployed in a
+							functional and aesthetically appealing manner.
+						</p>
+					</div>
+					<div className="basis-1/4">
+						<h6 className="font-bold uppercase mb-3">location</h6>
+						<Image src={logo} alt="live location" />
+					</div>
+					<div className="basis-1/4">
+						<h6 className="font-bold uppercase mb-3">site links</h6>
+						<ul className="text-sm mb-4">
+							<li className="py-2">
+								<Link href="/">Home</Link>
+							</li>
+							<li className="py-2">
+								<Link href="wallpapers">Wallpapers</Link>
+							</li>
+							<li className="py-2">
+								<Link href="wall-murals">Wall Murals</Link>
+							</li>
+							<li className="py-2">
+								<Link href="contact-paper">Contact Papers</Link>
+							</li>
+							<li className="py-2">
+								<Link href="window-blinds">Window Blinds</Link>
+							</li>
+							<li className="py-2">
+								<Link href="window-films">Window Films</Link>
+							</li>
+							<li className="py-2">
+								<Link href="contact">Contact Us</Link>
+							</li>
+							<li className="py-2">
+								<Link href="blogs">Our Blog</Link>
+							</li>
+						</ul>
+					</div>
 				</div>
 			</div>
 			{/* footer section 2  */}
-			<footer className="bg-maroon-500 h-full w-full text-white-100 text-sm">
+			<footer className="bg-maroon-500 h-full w-full text-white-100 text-sm lg:text-sm">
 				<div className="container py-10">
-					<div className="flex flex-col justify-center items-center">
+					<div className="flex flex-col justify-center items-center md:mb-4">
 						<h6 className="font-bold uppercase text-base">Contact Us</h6>
-						<p className="text-center py-3">
+						<p className="text-center py-3 md:break-words md:w-64">
 							Visit our shop to touch and feel our products. We also do site
 							visits with samples.
 						</p>
 					</div>
 					{/* icons section */}
-					<div>
+					<div className="md:flex md:justify-between lg:justify-around">
 						<div className="inline-flex justify-between items-center">
-							<div className="location bg-maroon-200 p-3">
+							<div className="location bg-maroon-200 p-3 md:p-2 lg:p-4">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									fill="none"
@@ -89,13 +91,16 @@ const Footer = () => {
 									/>
 								</svg>
 							</div>
-							<a href="" className="text-sm capitalize pl-4">
+							<a
+								href=""
+								className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto"
+							>
 								Paramount Plaza
 							</a>
 						</div>
 
-						<div className="inline-flex justify-between items-center">
-							<div className="location bg-maroon-200 p-3">
+						<div className="inline-flex justify-between items-center md:justify-around">
+							<div className="location bg-maroon-200 p-3 md:p-2 lg:p-4">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									fill="none"
@@ -113,14 +118,14 @@ const Footer = () => {
 							</div>
 							<a
 								href="mailto:info@rubyinteriors.co.ke"
-								className="text-sm capitalize pl-4"
+								className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto"
 							>
 								info@rubyinteriors.co.ke
 							</a>
 						</div>
 
 						<div className="inline-flex justify-between items-center">
-							<div className="location bg-maroon-200 p-3">
+							<div className="location bg-maroon-200 p-3 md:p-2 lg:p-4">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									fill="#872f30"
@@ -139,7 +144,7 @@ const Footer = () => {
 							<span>
 								<a
 									href="tel:+2547791333689"
-									className="text-sm capitalize pl-4"
+									className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto"
 								>
 									0791333689
 								</a>
@@ -147,7 +152,10 @@ const Footer = () => {
 							<span className="px-2">|</span>
 
 							<span>
-								<a href="tel:+254797982789" className="text-xs capitalize">
+								<a
+									href="tel:+254797982789"
+									className="text-xs capitalize md:w-32 break-words lg:w-auto"
+								>
 									0797982789
 								</a>
 							</span>
@@ -157,7 +165,7 @@ const Footer = () => {
 					{/* white part of footer  */}
 					<div className="p-8 mt-4 text-maroon-500 bg-maroon-200 flex flex-col items-center">
 						<p className="font-medium text-center">
-							<span>copyright</span>rubyinteriors.co.ke. All rights reserved
+							<span>&copy;2023</span>rubyinteriors.co.ke. All rights reserved
 						</p>
 						{/* link section  */}
 						<div className="flex justify-around w-48 mt-4 md:flex lg:w-44">
