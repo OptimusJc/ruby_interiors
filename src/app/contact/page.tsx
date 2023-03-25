@@ -9,102 +9,192 @@ const Contact = () => {
 					Our friendly team would love to hear from you.
 				</p>
 
-				<form className="mt-9 flex flex-col">
-					<div>
-						<div>
-							<label htmlFor="fName" className="block text-sm font-medium">
-								First Name
-							</label>
-							<div className="my-3">
-								<input
-									type="text"
-									name="fName"
-									id="fName"
-									placeholder="First Name"
-									autoComplete="name"
-									className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200"
-								/>
-							</div>
-						</div>
-
-						<div>
-							<label
-								htmlFor="lName"
-								className="block text-sm font-medium text-gray-700"
+				<div className="flex justify-between my-10">
+					<div className="inline-flex flex-col justify-center items-center">
+						<div className="location">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								strokeWidth={1.5}
+								stroke="currentColor"
+								className="w-7 h-7"
 							>
-								Last Name
-							</label>
-							<div className="my-3">
-								<input
-									type="text"
-									name="lName"
-									id="lName"
-									placeholder="Last Name"
-									autoComplete="name"
-									className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200"
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
 								/>
-							</div>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
+								/>
+							</svg>
 						</div>
+						<a
+							href=""
+							className="text-xs capitalize w-24 break-words text-center"
+						>
+							Paramount Plaza
+						</a>
+					</div>
 
-						<div>
-							<label
-								htmlFor="email"
-								className="block text-sm font-medium text-gray-700"
+					<div className="inline-flex flex-col justify-center items-center">
+						<div className="mail">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								strokeWidth={1.5}
+								stroke="currentColor"
+								className="w-7 h-7"
 							>
-								Email
-							</label>
-							<div className="my-3">
-								<input
-									id="email"
-									name="email"
-									type="email"
-									placeholder="Email Address"
-									autoComplete="email"
-									className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200"
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
 								/>
+							</svg>
+						</div>
+						<a
+							href="mailto:info@rubyinteriors.co.ke"
+							className="text-xs capitalize w-24 break-words text-center"
+						>
+							info@rubyinteriors.co.ke
+						</a>
+					</div>
+
+					<div className="inline-flex flex-col justify-center items-center">
+						<div className="contact">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								strokeWidth={1.5}
+								stroke="currentColor"
+								className="w-7 h-7"
+							>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"
+								/>
+							</svg>
+						</div>
+						<a
+							href="tel:+2547791333689"
+							className="text-xs capitalize w-24 break-words text-center"
+						>
+							0791333689
+						</a>{" "}
+						<a
+							href="tel:+254797982789"
+							className="text-xs capitalize w-24 break-words text-center"
+						>
+							0797982789
+						</a>
+					</div>
+				</div>
+
+				<form className="mt-9 md:flex md:flex-col md:justify-center">
+					<div className="flex flex-col md:flex-row md:justify-between">
+						<div>
+							<div>
+								<label htmlFor="fName" className="block text-sm font-medium">
+									First Name
+								</label>
+								<div className="my-3 md:my-3.5">
+									<input
+										type="text"
+										name="fName"
+										id="fName"
+										placeholder="First Name"
+										autoComplete="name"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+									/>
+								</div>
+							</div>
+
+							<div>
+								<label
+									htmlFor="lName"
+									className="block text-sm font-medium text-gray-700"
+								>
+									Last Name
+								</label>
+								<div className="my-3 md:my-3.5">
+									<input
+										type="text"
+										name="lName"
+										id="lName"
+										placeholder="Last Name"
+										autoComplete="name"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+									/>
+								</div>
+							</div>
+
+							<div>
+								<label
+									htmlFor="email"
+									className="block text-sm font-medium text-gray-700"
+								>
+									Email
+								</label>
+								<div className="my-3 md:my-3.5">
+									<input
+										id="email"
+										name="email"
+										type="email"
+										placeholder="Email Address"
+										autoComplete="email"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+									/>
+								</div>
+							</div>
+
+							<div className="sm:col-span-2">
+								<label
+									htmlFor="contact"
+									className="block text-sm font-medium text-gray-700"
+								>
+									Contact
+								</label>
+								<div className="my-3 md:my-3.5">
+									<input
+										type="tel"
+										name="contact"
+										id="contact"
+										placeholder="Contact"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+									/>
+								</div>
 							</div>
 						</div>
 
 						<div className="sm:col-span-2">
 							<label
-								htmlFor="contact"
+								htmlFor="message"
 								className="block text-sm font-medium text-gray-700"
 							>
-								Contact
+								Message
 							</label>
 							<div className="my-3">
-								<input
-									type="tel"
-									name="contact"
-									id="contact"
-									placeholder="Contact"
-									className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200"
+								<textarea
+									id="message"
+									name="message"
+									rows={4}
+									className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 mb-8 bg-maroon-200 md:w-96 md:h-80"
 								/>
 							</div>
-						</div>
-					</div>
-
-					<div className="sm:col-span-2">
-						<label
-							htmlFor="message"
-							className="block text-sm font-medium text-gray-700"
-						>
-							Message
-						</label>
-						<div className="my-3">
-							<textarea
-								id="message"
-								name="message"
-								rows={4}
-								className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 mb-8 bg-maroon-200"
-							/>
 						</div>
 					</div>
 
 					<div className="sm:col-span-2">
 						<button
 							type="submit"
-							className="inline-flex items-center justify-center w-full px-6 py-3 border border-transparent text-base text-sm font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 sm:w-auto"
+							className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 w-auto"
 						>
 							Send Message
 						</button>
