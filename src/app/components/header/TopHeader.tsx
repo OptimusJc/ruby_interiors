@@ -16,7 +16,7 @@ const TopHeader = () => {
 	const [check, setCheck] = useState(false);
 
 	return (
-		<div>
+		<div className="container">
 			<div className="flex flex-row justify-between md:items-center">
 				<div className="hidden md:block">
 					<p className="text-xs lg:text-sm">
@@ -76,30 +76,30 @@ const TopHeader = () => {
 							</svg>
 						</label>
 					</div>
-					<div className="hidden w-40 justify-around md:flex">
+					<div className="hidden w-40 justify-around md:flex lg:w-44">
 						<Image
 							src={whatsapp}
-							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
 							alt="whatsapp icon"
 						/>
 						<Image
 							src={facebook}
-							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
 							alt="facebook icon"
 						/>
 						<Image
 							src={linkedin}
-							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
 							alt="linkedin icon"
 						/>
 						<Image
 							src={instagram}
-							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
 							alt="instagram icon"
 						/>
 						<Image
 							src={youtube}
-							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
 							alt="youtube icon"
 						/>
 					</div>
@@ -185,11 +185,15 @@ const TopHeader = () => {
 					</p>
 
 					<div className="flex flex-row pt-4 w-48 justify-around">
-						<Image src={whatsapp} className="w-8" alt="whatsapp icon" />
-						<Image src={facebook} className="w-8" alt="facebook icon" />
-						<Image src={linkedin} className="w-8" alt="linkedin icon" />
-						<Image src={instagram} className="w-8" alt="instagram icon" />
-						<Image src={youtube} className="w-8" alt="youtube icon" />
+						<Image src={whatsapp} className="w-8 lg:w-10" alt="whatsapp icon" />
+						<Image src={facebook} className="w-8 lg:w-10" alt="facebook icon" />
+						<Image src={linkedin} className="w-8 lg:w-10" alt="linkedin icon" />
+						<Image
+							src={instagram}
+							className="w-8 lg:w-10"
+							alt="instagram icon"
+						/>
+						<Image src={youtube} className="w-8 lg:w-10" alt="youtube icon" />
 					</div>
 				</div>
 			</nav>
