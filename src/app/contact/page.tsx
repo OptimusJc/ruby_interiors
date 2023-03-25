@@ -10,7 +10,7 @@ const Contact = () => {
 				</p>
 
 				<div className="flex justify-between items-center my-10 md:justify-around">
-					<div className="inline-flex flex-col justify-center items-center">
+					<div className="inline-flex flex-col justify-center items-center p-4 hover:bg-maroon-200">
 						<div className="location">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -40,7 +40,7 @@ const Contact = () => {
 						</a>
 					</div>
 
-					<div className="inline-flex flex-col justify-center items-center">
+					<div className="inline-flex flex-col justify-center items-center p-4 hover:bg-maroon-200">
 						<div className="mail">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +65,7 @@ const Contact = () => {
 						</a>
 					</div>
 
-					<div className="inline-flex flex-col justify-center items-center">
+					<div className="inline-flex flex-col justify-center items-center p-4 hover:bg-maroon-200">
 						<div className="contact">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -113,7 +113,7 @@ const Contact = () => {
 				</div>
 
 				<form className="mt-9 md:flex md:flex-col md:justify-center">
-					<div className="flex flex-col md:flex-row md:justify-between">
+					<div className="flex flex-col md:flex-row md:justify-between lg:justify-around">
 						<div>
 							<div>
 								<label htmlFor="fName" className="block text-sm font-medium">
@@ -126,7 +126,7 @@ const Contact = () => {
 										id="fName"
 										placeholder="First Name"
 										autoComplete="name"
-										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
 									/>
 								</div>
 							</div>
@@ -145,7 +145,7 @@ const Contact = () => {
 										id="lName"
 										placeholder="Last Name"
 										autoComplete="name"
-										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
 									/>
 								</div>
 							</div>
@@ -164,7 +164,7 @@ const Contact = () => {
 										type="email"
 										placeholder="Email Address"
 										autoComplete="email"
-										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
 									/>
 								</div>
 							</div>
@@ -182,7 +182,7 @@ const Contact = () => {
 										name="contact"
 										id="contact"
 										placeholder="Contact"
-										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
 									/>
 								</div>
 							</div>
@@ -200,16 +200,17 @@ const Contact = () => {
 									id="message"
 									name="message"
 									rows={4}
+									placeholder="Enter message"
 									className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 mb-8 bg-maroon-200 md:w-96 md:h-80"
 								/>
 							</div>
 						</div>
 					</div>
 
-					<div className="sm:col-span-2">
+					<div className="md:text-center">
 						<button
 							type="submit"
-							className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 w-auto"
+							className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 w-full md:w-72"
 						>
 							Send Message
 						</button>

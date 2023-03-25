@@ -21,10 +21,13 @@ const TopHeader = () => {
 				<div className="hidden md:block">
 					<p className="text-xs lg:text-sm">
 						<span className={styles.span}>call us: </span>
-						<a href='tel:+254791333689'>+254791333689</a> | <a href='tel:+254791333689'>+2547797982789</a>
+						<a href="tel:+254791333689">+254791333689</a> |{" "}
+						<a href="tel:+254791333689">+2547797982789</a>
 						<br />
 						<span className={styles.span}>email us: </span>
-						<a href="mailto:info@rubyinteriors.co.ke">info@rubyinteriors.co.ke</a>
+						<a href="mailto:info@rubyinteriors.co.ke">
+							info@rubyinteriors.co.ke
+						</a>
 					</p>
 				</div>
 
@@ -36,46 +39,74 @@ const TopHeader = () => {
 							width="112"
 							height="150"
 							alt="Logo Image"
-                            placeholder="blur"
+							placeholder="blur"
 						/>
 					</Link>
 				</div>
 
 				<div className="flex flex-row justify-between items-center">
-					<Button url="quotes" title="request quote" className="border-maroon-500 border-2 text-xs text-maroon-500 md:hidden"/>
+					<Button
+						url="quotes"
+						title="request quote"
+						className="border-maroon-500 border-2 text-xs text-maroon-500 md:hidden"
+					/>
 
-                    <div className={styles.checkDiv}>
-                        <input type="checkbox" className={styles.checkbox} id="checkInput" placeholder="checkbox" onClick={(e) => setCheck(!check)}/>
-                        <label htmlFor="checkInput">
-
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                strokeWidth={1.5}
-                                stroke="currentColor"
-                                className="w-8 h-8 ml-3 md:hidden"
-                                
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M3.75 9h16.5m-16.5 6.75h16.5"
-                                />
-                            </svg>
-                        </label>
-                    </div>
+					<div className={styles.checkDiv}>
+						<input
+							type="checkbox"
+							className={styles.checkbox}
+							id="checkInput"
+							placeholder="checkbox"
+							onClick={(e) => setCheck(!check)}
+						/>
+						<label htmlFor="checkInput">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								strokeWidth={1.5}
+								stroke="currentColor"
+								className="w-8 h-8 ml-3 md:hidden"
+							>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									d="M3.75 9h16.5m-16.5 6.75h16.5"
+								/>
+							</svg>
+						</label>
+					</div>
 					<div className="hidden w-40 justify-around md:flex">
-						<Image src={whatsapp} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="whatsapp icon" />
-						<Image src={facebook} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="facebook icon" />
-						<Image src={linkedin} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="linkedin icon" />
-						<Image src={instagram} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="instagram icon" />
-						<Image src={youtube} className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3" alt="youtube icon" />
+						<Image
+							src={whatsapp}
+							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							alt="whatsapp icon"
+						/>
+						<Image
+							src={facebook}
+							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							alt="facebook icon"
+						/>
+						<Image
+							src={linkedin}
+							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							alt="linkedin icon"
+						/>
+						<Image
+							src={instagram}
+							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							alt="instagram icon"
+						/>
+						<Image
+							src={youtube}
+							className="w-8 md:w-7 lg:h-auto lg:cursor-pointer py-3"
+							alt="youtube icon"
+						/>
 					</div>
 				</div>
 			</div>
 
-            {/* TODO: work on the menu state  */}
+			{/* TODO: work on the menu state  */}
 			<nav
 				className={[
 					"h-screen flex flex-col justify-between md:h-auto md:flex-row md:justify-start",
@@ -84,39 +115,73 @@ const TopHeader = () => {
 			>
 				<ul className="py-7 px-2 md:flex md:justify-between w-full md:py-1 lg:py-3">
 					<li className="py-2">
-						<Button url="/" title="Home" className="text-sm md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100" />
+						<Button
+							url="/"
+							title="Home"
+							className="text-sm md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100"
+						/>
 					</li>
 					<li className="py-2">
-						<Button url="wallpapers" title="Wallpapers" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
+						<Button
+							url="wallpapers"
+							title="Wallpapers"
+							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+						/>
 					</li>
 					<li className="py-2">
-						<Button url="window-blinds" title="Window Blinds" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
-						
+						<Button
+							url="window-blinds"
+							title="Window Blinds"
+							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+						/>
 					</li>
 					<li className="py-2">
-						<Button url="window-films" title="Window Films" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
-						
+						<Button
+							url="window-films"
+							title="Window Films"
+							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+						/>
 					</li>
 					<li className="py-2">
-						<Button url="wall-murals" title="wall-murals" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100" />
-						
+						<Button
+							url="wall-murals"
+							title="wall-murals"
+							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+						/>
 					</li>
 					<li className="py-2">
-						<Button url="contact-paper" title="Contact Paper" className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"/>
-					
+						<Button
+							url="contact-paper"
+							title="Contact Paper"
+							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+						/>
 					</li>
-                    <li className="py-2">
-						<Button title="Request Quotes" url="quotes" className="text-sm text-maroon-500 border-b-2 border-maroon-500 md:focus:bg-maroon-500 md:focus:text-white-100" />
+					<li className="py-2">
+						<Button
+							url="contact"
+							title="Contact Us"
+							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+						/>
+					</li>
+					<li className="py-2">
+						<Button
+							title="Request Quotes"
+							url="quotes"
+							className="text-sm text-maroon-500 border-b-2 border-maroon-500 md:focus:bg-maroon-500 md:focus:text-white-100"
+						/>
 					</li>
 				</ul>
 
 				<div className="flex flex-col justify-center items-center pb-7 md:hidden">
-				<p className="text-sm">
+					<p className="text-sm">
 						<span className={styles.span}>call us: </span>
-						<a href='tel:+254791333689'>+254791333689</a> | <a href='tel:+254791333689'>+2547797982789</a>
+						<a href="tel:+254791333689">+254791333689</a> |{" "}
+						<a href="tel:+254791333689">+2547797982789</a>
 						<br />
 						<span className={styles.span}>email us: </span>
-						<a href="mailto:info@rubyinteriors.co.ke">info@rubyinteriors.co.ke</a>
+						<a href="mailto:info@rubyinteriors.co.ke">
+							info@rubyinteriors.co.ke
+						</a>
 					</p>
 
 					<div className="flex flex-row pt-4 w-48 justify-around">
