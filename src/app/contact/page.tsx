@@ -9,7 +9,7 @@ const Contact = () => {
 					Our friendly team would love to hear from you.
 				</p>
 
-				<div className="flex justify-between my-10">
+				<div className="flex justify-between items-center my-10 md:justify-around">
 					<div className="inline-flex flex-col justify-center items-center">
 						<div className="location">
 							<svg
@@ -17,8 +17,8 @@ const Contact = () => {
 								fill="none"
 								viewBox="0 0 24 24"
 								strokeWidth={1.5}
-								stroke="currentColor"
-								className="w-7 h-7"
+								stroke="#872f30"
+								className="w-7 h-7 md:w-8 md:h-8"
 							>
 								<path
 									strokeLinecap="round"
@@ -34,7 +34,7 @@ const Contact = () => {
 						</div>
 						<a
 							href=""
-							className="text-xs capitalize w-24 break-words text-center"
+							className="text-xs capitalize w-24 break-words text-center mt-2 md:text-sm md:w-auto md:mt-4"
 						>
 							Paramount Plaza
 						</a>
@@ -47,8 +47,8 @@ const Contact = () => {
 								fill="none"
 								viewBox="0 0 24 24"
 								strokeWidth={1.5}
-								stroke="currentColor"
-								className="w-7 h-7"
+								stroke="#872f30"
+								className="w-7 h-7 md:w-8 md:h-8"
 							>
 								<path
 									strokeLinecap="round"
@@ -59,7 +59,7 @@ const Contact = () => {
 						</div>
 						<a
 							href="mailto:info@rubyinteriors.co.ke"
-							className="text-xs capitalize w-24 break-words text-center"
+							className="text-xs capitalize w-24 break-words text-center mt-2 md:text-sm md:w-auto md:mt-4"
 						>
 							info@rubyinteriors.co.ke
 						</a>
@@ -69,11 +69,11 @@ const Contact = () => {
 						<div className="contact">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
+								fill="#872f30"
 								viewBox="0 0 24 24"
 								strokeWidth={1.5}
-								stroke="currentColor"
-								className="w-7 h-7"
+								stroke="#872f30"
+								className="w-7 h-7 md:w-8 md:h-8"
 							>
 								<path
 									strokeLinecap="round"
@@ -84,16 +84,31 @@ const Contact = () => {
 						</div>
 						<a
 							href="tel:+2547791333689"
-							className="text-xs capitalize w-24 break-words text-center"
+							className="text-xs capitalize w-24 break-words text-center mt-2 md:text-sm md:w-auto md:mt-4"
 						>
 							0791333689
 						</a>{" "}
 						<a
 							href="tel:+254797982789"
-							className="text-xs capitalize w-24 break-words text-center"
+							className="text-xs capitalize w-24 break-words text-center md:text-sm md:w-auto"
 						>
 							0797982789
 						</a>
+					</div>
+				</div>
+
+				<div className="flex flex-col justify-center items-center ">
+					<h6 className="font-bold">Hours of Operation</h6>
+					<div className="flex justify-between mt-3">
+						<p className="text-xs w-28  break-words text-center md:w-auto md:border-r-2 md:px-4">
+							Monday - Friday: 9AM - 9PM
+						</p>
+						<p className="text-xs w-28 break-words text-center  md:w-auto md:border-r-2 md:px-4">
+							Saturday: 9AM - 5PM
+						</p>
+						<p className="text-xs w-28 break-words text-center  md:w-auto md:px-4">
+							Sunday: Closed
+						</p>
 					</div>
 				</div>
 
