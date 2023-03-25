@@ -55,7 +55,9 @@ export default function Home() {
 			{/* products and services section */}
 			<div className="text-center pt-12">
 				<div className="container">
-					<h3 className="font-bold text-2xl pb-6">Products & Services</h3>
+					<h3 className="font-bold text-2xl pb-6 lg:text-3xl">
+						Products & Services
+					</h3>
 
 					<div
 						className={[
@@ -173,8 +175,9 @@ export default function Home() {
 			</div>
 
 			{/* portfolio section */}
-			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat pt-12">
+			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat pt-12 text-center">
 				<div className="container">
+					<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Portfolio</h3>
 					<div className="pb-12 md:flex md:flex-wrap md:justify-around">
 						{/* overlay card */}
 						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
