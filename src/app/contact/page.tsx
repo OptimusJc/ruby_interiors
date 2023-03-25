@@ -1,7 +1,7 @@
 const Contact = () => {
 	return (
 		<div className="container">
-			<div className="mx-auto px-4 sm:px-6 lg:px-8">
+			<div className="mx-auto  lg:px-8">
 				<div className="max-w-3xl mx-auto py-12">
 					<div className="text-center">
 						<h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
@@ -123,7 +123,7 @@ const Contact = () => {
 						method="POST"
 					>
 						<div className="flex flex-col md:flex-row md:justify-evenly lg:justify-around">
-							<div className="w-5/12">
+							<div className="md:w-5/12">
 								<div>
 									<label htmlFor="fName" className="block text-sm font-medium">
 										First Name
@@ -156,6 +156,7 @@ const Contact = () => {
 											placeholder="Last Name"
 											autoComplete="name"
 											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
+											required
 										/>
 									</div>
 								</div>
@@ -175,6 +176,7 @@ const Contact = () => {
 											placeholder="Email Address"
 											autoComplete="email"
 											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
+											required
 										/>
 									</div>
 								</div>
@@ -193,12 +195,13 @@ const Contact = () => {
 											id="contact"
 											placeholder="Contact"
 											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-98"
+											required
 										/>
 									</div>
 								</div>
 							</div>
 
-							<div className="sm:col-span-2 w-5/12">
+							<div className="sm:col-span-2 md:w-5/12">
 								<label
 									htmlFor="message"
 									className="block text-sm font-medium text-gray-700"
@@ -212,6 +215,7 @@ const Contact = () => {
 										rows={4}
 										placeholder="Enter message"
 										className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 mb-8 bg-maroon-200 md:h-72"
+										required
 									/>
 								</div>
 							</div>
