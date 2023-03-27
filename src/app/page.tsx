@@ -5,6 +5,11 @@ import styles from "./home.module.css";
 import Button from "./components/button/Button";
 import hero_image from "../../public/desktop_hero.jpg";
 import image1 from "../../public/wallpaper.jpg";
+import kenya_orient from "../../public/client_logos/kenya_orient.png";
+import b_arcade from "../../public/client_logos/logo.png";
+import design40 from "../../public/client_logos/design40.png";
+import national_treasury from "../../public/client_logos/TNT_Logo_New_Compressed.png";
+import optiven from "../../public/client_logos/optiven-group-logo.png";
 
 export default function Home() {
 	return (
@@ -262,15 +267,46 @@ export default function Home() {
 			<div>
 				<div className="container">
 					<div>
-						<h3>Happy Clients</h3>
+						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">
+							Happy Clients
+						</h3>
 					</div>
 				</div>
 			</div>
 			{/* client brands section */}
-			<div>
+			<div className="bg-maroon-200 py-12">
 				<div className="container">
-					<div>
-						<h3>Our Clients</h3>
+					<div className="text-center">
+						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Clients</h3>
+
+						<div className="flex flex-col justify-evenly items-center h-96 md:flex-row md:h-32">
+							<Image
+								src={optiven}
+								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+								alt="optiven logo"
+							/>
+
+							<Image
+								src={kenya_orient}
+								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+								alt="kenya orient logo"
+							/>
+							<Image
+								src={design40}
+								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+								alt="design40 logo"
+							/>
+							<Image
+								src={national_treasury}
+								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+								alt="national treasury logo"
+							/>
+							<Image
+								src={b_arcade}
+								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+								alt="b-arcade logo"
+							/>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -278,11 +314,10 @@ export default function Home() {
 			<div>
 				<div className="container">
 					<div>
-						<h3>Blogs</h3>
+						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Blogs</h3>
 					</div>
 				</div>
 			</div>
-			1
 		</main>
 	);
 }
