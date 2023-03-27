@@ -1,5 +1,7 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import useEmblaCarousel from "embla-carousel-react";
 
 import styles from "./home.module.css";
 import Button from "./components/button/Button";
@@ -10,8 +12,11 @@ import b_arcade from "../../public/client_logos/logo.png";
 import design40 from "../../public/client_logos/design40.png";
 import national_treasury from "../../public/client_logos/TNT_Logo_New_Compressed.png";
 import optiven from "../../public/client_logos/optiven-group-logo.png";
+import Testimonial from "./components/testimonial/Testimonial";
 
 export default function Home() {
+	const [emblaRef] = useEmblaCarousel();
+
 	return (
 		<main>
 			{/* hero section */}
@@ -264,12 +269,28 @@ export default function Home() {
 				</div>
 			</div>
 			{/* happy clients section */}
-			<div>
-				<div className="container">
+			<div className="py-12">
+				<div className="container text-center">
 					<div>
 						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">
 							Happy Clients
 						</h3>
+
+						<div className="bg-white-200 lg:max-w-4xl lg:mx-auto xl:max-w-5xl">
+							<div className="embla overflow-hidden" ref={emblaRef}>
+								<div className="embla__container flex">
+									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
+										<Testimonial />
+									</div>
+									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
+										<Testimonial />
+									</div>
+									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
+										<Testimonial />
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
