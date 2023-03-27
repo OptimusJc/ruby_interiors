@@ -13,9 +13,11 @@ import design40 from "../../public/client_logos/design40.png";
 import national_treasury from "../../public/client_logos/TNT_Logo_New_Compressed.png";
 import optiven from "../../public/client_logos/optiven-group-logo.png";
 import Testimonial from "./components/testimonial/Testimonial";
+import Blog from "./components/blog/Blog";
 
 export default function Home() {
 	const [emblaRef] = useEmblaCarousel();
+	const [emblaRef1] = useEmblaCarousel();
 
 	return (
 		<main>
@@ -347,10 +349,38 @@ export default function Home() {
 				</div>
 			</div>
 			{/* blog section */}
-			<div>
+			<div className="py-12">
 				<div className="container">
 					<div>
-						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Blogs</h3>
+						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Blogs</h3>
+						<Link
+							href="#"
+							className="capitalize text-maroon-500 border-b-2 border-maroon-500"
+						>
+							View all blogs
+						</Link>
+
+						<div className="mt-6">
+							<div className="embla overflow-hidden" ref={emblaRef1}>
+								<div className="embla__container flex">
+									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis-7/12 lg:basis-5/12 xl:basis-4/12">
+										<Blog />
+									</div>
+
+									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis-7/12 lg:basis-5/12 xl:basis-4/12">
+										<Blog />
+									</div>
+
+									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis-7/12 lg:basis-5/12 xl:basis-4/12">
+										<Blog />
+									</div>
+
+									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis75/1 lg:basis-5/12 xl:basis-4/122">
+										<Blog />
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
