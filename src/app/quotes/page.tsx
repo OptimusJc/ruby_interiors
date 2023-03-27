@@ -2,7 +2,7 @@ const Quotes = () => {
 	return (
 		<div className="container">
 			<div className="mx-auto lg:px-4">
-				<div className="max-w-3xl mx-auto py-12 lg:max-w-5xl">
+				<div className="max-w-2xl mx-auto py-12 lg:max-w-5xl">
 					<div className="text-center">
 						<h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
 							Request Quote
@@ -11,7 +11,7 @@ const Quotes = () => {
 
 					{/* forms  */}
 					<form
-						className="mt-9 md:flex md:flex-col md:justify-center shadow-md shadow-white-200 p-4"
+						className="mt-9 md:flex md:flex-col md:justify-center shadow-md shadow-white-200 py-4"
 						action="#"
 						method="POST"
 					>
@@ -79,14 +79,14 @@ const Quotes = () => {
 										htmlFor="contact"
 										className="block text-sm font-medium text-gray-700"
 									>
-										Contact
+										Phone
 									</label>
 									<div className="my-3 md:my-2">
 										<input
 											type="tel"
 											name="contact"
 											id="contact"
-											placeholder="Contact"
+											placeholder="Phone Number"
 											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
 											required
 										/>
@@ -119,7 +119,7 @@ const Quotes = () => {
 								type="submit"
 								className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 w-full md:w-72"
 							>
-								Send Message
+								Request Quote
 							</button>
 						</div>
 					</form>

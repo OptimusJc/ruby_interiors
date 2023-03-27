@@ -38,7 +38,6 @@ export default function Home() {
 					</div>
 				</div>
 			</div>
-
 			{/* intro section */}
 			<div className="pt-12">
 				<div className="container">
@@ -51,7 +50,6 @@ export default function Home() {
 					</div>
 				</div>
 			</div>
-
 			{/* products and services section */}
 			<div className="text-center pt-12">
 				<div className="container">
@@ -173,7 +171,6 @@ export default function Home() {
 					</div>
 				</div>
 			</div>
-
 			{/* portfolio section */}
 			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat pt-12 text-center">
 				<div className="container">
@@ -261,6 +258,31 @@ export default function Home() {
 					</div>
 				</div>
 			</div>
+			{/* happy clients section */}
+			<div>
+				<div className="container">
+					<div>
+						<h3>Happy Clients</h3>
+					</div>
+				</div>
+			</div>
+			{/* client brands section */}
+			<div>
+				<div className="container">
+					<div>
+						<h3>Our Clients</h3>
+					</div>
+				</div>
+			</div>
+			{/* blog section */}
+			<div>
+				<div className="container">
+					<div>
+						<h3>Blogs</h3>
+					</div>
+				</div>
+			</div>
+			1
 		</main>
 	);
 }

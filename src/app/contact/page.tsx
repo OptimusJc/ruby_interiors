@@ -118,7 +118,7 @@ const Contact = () => {
 
 					{/* forms  */}
 					<form
-						className="mt-9 md:flex md:flex-col md:justify-center shadow-md shadow-white-200 p-4"
+						className="mt-9 md:flex md:flex-col md:justify-center shadow-md shadow-white-200 py-4"
 						action="#"
 						method="POST"
 					>
@@ -186,15 +186,15 @@ const Contact = () => {
 										htmlFor="contact"
 										className="block text-sm font-medium text-gray-700"
 									>
-										Contact
+										Phone
 									</label>
 									<div className="my-3 md:my-2">
 										<input
 											type="tel"
 											name="contact"
 											id="contact"
-											placeholder="Contact"
-											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-98"
+											placeholder="Phone Number"
+											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
 											required
 										/>
 									</div>
@@ -208,7 +208,7 @@ const Contact = () => {
 								>
 									Message
 								</label>
-								<div className="my-3 ">
+								<div className="my-3">
 									<textarea
 										id="message"
 										name="message"
