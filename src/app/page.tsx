@@ -280,13 +280,28 @@ export default function Home() {
 							<div className="embla overflow-hidden" ref={emblaRef}>
 								<div className="embla__container flex">
 									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
-										<Testimonial />
+										<Testimonial
+											content="The best services with expert installation service. A woow experience"
+											author="Nyara Matei, Public Relationship"
+										/>
 									</div>
 									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
-										<Testimonial />
+										<Testimonial
+											content="Thank you for the quick response on my short notice request. The work done was impeccable and I would definitely recommend you guys"
+											author="Stella Bosire, Former CEO, Kenya Medical Association"
+										/>
 									</div>
 									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
-										<Testimonial />
+										<Testimonial
+											content="I loved the wallpaper it was delivered on time, good quality too and response was quickly I'll want to shop more from you guys you are genuine and your wallpapers are amazing they are just exactly as the pictures. Thumbs up. I'll recommend anyone to buy from bespoke wallcovering I am a happy client"
+											author="Janet Gesare, Homeowner"
+										/>
+									</div>
+									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
+										<Testimonial
+											content="Your wallpapers are so heavenly... You are the best and I always appreciate it working with you guys. Thank you @bespoke wallcovering"
+											author="Muthoni Mumbi"
+										/>
 									</div>
 								</div>
 							</div>
