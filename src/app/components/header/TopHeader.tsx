@@ -50,6 +50,7 @@ const TopHeader = () => {
 						url="quotes"
 						title="request quote"
 						className="border-maroon-500 border-2 text-xs text-maroon-500 md:hidden"
+						onClick={() => setActive(!active)}
 					/>
 
 					<div className={styles.checkDiv}>
