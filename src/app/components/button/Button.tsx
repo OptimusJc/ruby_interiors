@@ -6,7 +6,7 @@ const Button: FC<{
 	url: string;
 	className: string;
 	onClick: any;
-}> = ({ title, url, className, onClick }) => {
+}> = ({ title, url, className, onClick = () => {} }) => {
 	return (
 		<Link
 			href={url}

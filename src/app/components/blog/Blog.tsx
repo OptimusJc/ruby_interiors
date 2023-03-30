@@ -3,7 +3,7 @@ import Button from "../button/Button";
 
 const Blog = () => {
 	return (
-		<div>
+		<>
 			<Link href="#" className=" md:w-52 lg:w-80 xl:w-96">
 				{/* card body */}
 				<div className="py-10 px-3 bg-white-200">
@@ -43,7 +43,7 @@ const Blog = () => {
 					</Link>
 				</div>
 			</Link>
-		</div>
+		</>
 	);
 };
 

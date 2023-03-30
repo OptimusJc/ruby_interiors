@@ -38,11 +38,12 @@ export default function Home() {
 								Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt
 								culpa distinctio reiciendis pariatur molestiae eaque harum.
 							</p>
-							<Button
-								url="quotes"
-								title="Request Quote"
-								className="text-sm bg-maroon-500 text-white-100"
-							/>
+							<Link
+								href="quotes"
+								className="font-medium capitalize rounded-sm p-3 md:p-2 text-sm bg-maroon-500 text-white-100"
+							>
+								Request Quote
+							</Link>
 						</div>
 						<div className={[styles.hero_image, "py-6 lg:py-auto"].join(" ")}>
 							<Image src={image1} alt="Wallpaper Image" />
