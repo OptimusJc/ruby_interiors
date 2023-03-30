@@ -22,7 +22,7 @@ const TopHeader = () => {
 					<p className="text-xs lg:text-sm">
 						<span className={styles.span}>call us: </span>
 						<a href="tel:+254791333689">+254791333689</a> |{" "}
-						<a href="tel:+254791333689">+2547797982789</a>
+						<a href="tel:+254791333689">+254797982789</a>
 						<br />
 						<span className={styles.span}>email us: </span>
 						<a href="mailto:info@rubyinteriors.co.ke">
@@ -77,11 +77,13 @@ const TopHeader = () => {
 						</label>
 					</div>
 					<div className="hidden w-40 justify-around md:flex lg:w-44">
-						<Image
-							src={whatsapp}
-							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
-							alt="whatsapp icon"
-						/>
+						<Link href="https://wa.me/0769535344">
+							<Image
+								src={whatsapp}
+								className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
+								alt="whatsapp icon"
+							/>
+						</Link>
 						<Image
 							src={facebook}
 							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
@@ -119,6 +121,7 @@ const TopHeader = () => {
 							url="/"
 							title="Home"
 							className="text-sm md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setCheck(!check)}
 						/>
 					</li>
 					<li className="py-2">
@@ -126,6 +129,7 @@ const TopHeader = () => {
 							url="wallpapers"
 							title="Wallpapers"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setCheck(!check)}
 						/>
 					</li>
 					<li className="py-2">
@@ -133,6 +137,7 @@ const TopHeader = () => {
 							url="window-blinds"
 							title="Window Blinds"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setCheck(!check)}
 						/>
 					</li>
 					<li className="py-2">
@@ -140,6 +145,7 @@ const TopHeader = () => {
 							url="window-films"
 							title="Window Films"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setCheck(!check)}
 						/>
 					</li>
 					<li className="py-2">
@@ -147,6 +153,7 @@ const TopHeader = () => {
 							url="wall-murals"
 							title="wall-murals"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setCheck(!check)}
 						/>
 					</li>
 					<li className="py-2">
@@ -161,6 +168,7 @@ const TopHeader = () => {
 							url="contact"
 							title="Contact Us"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setCheck(!check)}
 						/>
 					</li>
 					<li className="py-2">
@@ -168,6 +176,7 @@ const TopHeader = () => {
 							title="Request Quotes"
 							url="quotes"
 							className="text-sm text-maroon-500 border-b-2 border-maroon-500 md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setCheck(!check)}
 						/>
 					</li>
 				</ul>
