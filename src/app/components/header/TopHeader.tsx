@@ -13,11 +13,12 @@ import youtube from "../../../../public/youtube.svg";
 import instagram from "../../../../public/instagram.svg";
 
 const TopHeader = () => {
-	const [check, setCheck] = useState(false);
+	const [active, setActive] = useState(false);
 
 	return (
 		<div className="container">
 			<div className="flex flex-row justify-between md:items-center">
+				{/* top header contacts */}
 				<div className="hidden md:block">
 					<p className="text-xs lg:text-sm">
 						<span className={styles.span}>call us: </span>
@@ -30,7 +31,7 @@ const TopHeader = () => {
 						</a>
 					</p>
 				</div>
-
+				{/* logo */}
 				<div>
 					<Link href="/">
 						<Image
@@ -57,7 +58,7 @@ const TopHeader = () => {
 							className={styles.checkbox}
 							id="checkInput"
 							placeholder="checkbox"
-							onClick={(e) => setCheck(!check)}
+							onClick={() => setActive(!active)}
 						/>
 						<label htmlFor="checkInput">
 							<svg
@@ -110,10 +111,8 @@ const TopHeader = () => {
 
 			{/* TODO: work on the menu state  */}
 			<nav
-				className={[
-					"h-screen flex flex-col justify-between md:h-auto md:flex-row md:justify-start",
-					check ? "block" : "hidden",
-				].join(" ")}
+				className={`${active ? "" : "hidden"}
+					md:block h-screen flex flex-col justify-between md:h-auto md:flex-row md:justify-start`}
 			>
 				<ul className="py-7 px-2 md:flex md:justify-between w-full md:py-1 lg:py-3">
 					<li className="py-2">
@@ -121,7 +120,7 @@ const TopHeader = () => {
 							url="/"
 							title="Home"
 							className="text-sm md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100"
-							onClick={() => setCheck(!check)}
+							onClick={() => setActive(!active)}
 						/>
 					</li>
 					<li className="py-2">
@@ -129,7 +128,7 @@ const TopHeader = () => {
 							url="wallpapers"
 							title="Wallpapers"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
-							onClick={() => setCheck(!check)}
+							onClick={() => setActive(!active)}
 						/>
 					</li>
 					<li className="py-2">
@@ -137,7 +136,7 @@ const TopHeader = () => {
 							url="window-blinds"
 							title="Window Blinds"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
-							onClick={() => setCheck(!check)}
+							onClick={() => setActive(!active)}
 						/>
 					</li>
 					<li className="py-2">
@@ -145,7 +144,7 @@ const TopHeader = () => {
 							url="window-films"
 							title="Window Films"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
-							onClick={() => setCheck(!check)}
+							onClick={() => setActive(!active)}
 						/>
 					</li>
 					<li className="py-2">
@@ -153,7 +152,7 @@ const TopHeader = () => {
 							url="wall-murals"
 							title="wall-murals"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
-							onClick={() => setCheck(!check)}
+							onClick={() => setActive(!active)}
 						/>
 					</li>
 					<li className="py-2">
@@ -161,6 +160,7 @@ const TopHeader = () => {
 							url="contact-paper"
 							title="Contact Paper"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setActive(!active)}
 						/>
 					</li>
 					<li className="py-2">
@@ -168,7 +168,7 @@ const TopHeader = () => {
 							url="contact"
 							title="Contact Us"
 							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
-							onClick={() => setCheck(!check)}
+							onClick={() => setActive(!active)}
 						/>
 					</li>
 					<li className="py-2">
@@ -176,7 +176,7 @@ const TopHeader = () => {
 							title="Request Quotes"
 							url="quotes"
 							className="text-sm text-maroon-500 border-b-2 border-maroon-500 md:focus:bg-maroon-500 md:focus:text-white-100"
-							onClick={() => setCheck(!check)}
+							onClick={() => setActive(!active)}
 						/>
 					</li>
 				</ul>
