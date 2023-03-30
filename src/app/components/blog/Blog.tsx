@@ -34,11 +34,13 @@ const Blog = () => {
 						Fabricated upon order to fit your window.
 					</p>
 
-					<Button
+					<Link
 						title="Read More"
-						url="#"
+						href="#"
 						className="border-b-2 border-maroon-500 text-maroon-500 pb-1"
-					/>
+					>
+						Read More{" "}
+					</Link>
 				</div>
 			</Link>
 		</div>
