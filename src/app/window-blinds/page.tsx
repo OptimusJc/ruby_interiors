@@ -81,7 +81,7 @@ const WindowBlinds = () => {
 									<span>1</span>
 									<span>+</span>
 								</p>
-								<Button url="#" className="" title="Buy Now" />
+								<Link href="#">Buy Now</Link>
 							</div>
 						</div>
 					</div>
