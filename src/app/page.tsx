@@ -279,7 +279,7 @@ export default function Home() {
 							Happy Clients
 						</h3>
 
-						<div className="bg-white-200 lg:max-w-4xl lg:mx-auto xl:max-w-5xl">
+						<div className="bg-white-200 lg:max-w-7xl lg:mx-auto">
 							<div className="embla overflow-hidden" ref={emblaRef}>
 								<div className="embla__container flex">
 									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
