@@ -17,15 +17,6 @@ import Blog from "./components/blog/Blog";
 import axios from "axios";
 import testimonies from "./components/testimonial/testimony.json";
 
-export async function getData() {
-	try {
-		const res = await axios.get("http://localhost:1337/api/heroes");
-		console.log(res);
-	} catch (err) {
-		console.log(err);
-	}
-}
-
 const OPTIONS: EmblaOptionsType = {
 	slidesToScroll: 2,
 	containScroll: "trimSnaps",
@@ -34,7 +25,6 @@ const OPTIONS: EmblaOptionsType = {
 export default function Home() {
 	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
 	const [emblaRef1] = useEmblaCarousel();
-	// const [heroData, setHeroData] = useState([]);
 
 	return (
 		<main>
