@@ -1,10 +1,10 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import useEmblaCarousel from "embla-carousel-react";
+import useEmblaCarousel, { EmblaOptionsType } from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 
 import styles from "./home.module.css";
-import Button from "./components/button/Button";
 import hero_image from "../../public/desktop_hero.jpg";
 import image1 from "../../public/wallpaper.jpg";
 import kenya_orient from "../../public/client_logos/kenya_orient.png";
@@ -14,10 +14,27 @@ import national_treasury from "../../public/client_logos/TNT_Logo_New_Compressed
 import optiven from "../../public/client_logos/optiven-group-logo.png";
 import Testimonial from "./components/testimonial/Testimonial";
 import Blog from "./components/blog/Blog";
+import axios from "axios";
+import testimonies from "./components/testimonial/testimony.json";
+
+export async function getData() {
+	try {
+		const res = await axios.get("http://localhost:1337/api/heroes");
+		console.log(res);
+	} catch (err) {
+		console.log(err);
+	}
+}
+
+const OPTIONS: EmblaOptionsType = {
+	slidesToScroll: 2,
+	containScroll: "trimSnaps",
+};
 
 export default function Home() {
-	const [emblaRef] = useEmblaCarousel();
+	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
 	const [emblaRef1] = useEmblaCarousel();
+	// const [heroData, setHeroData] = useState([]);
 
 	return (
 		<main>
@@ -279,33 +296,19 @@ export default function Home() {
 							Happy Clients
 						</h3>
 
-						<div className="bg-white-200 lg:max-w-7xl lg:mx-auto">
-							<div className="embla overflow-hidden" ref={emblaRef}>
-								<div className="embla__container flex">
-									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
-										<Testimonial
-											content="The best services with expert installation service. A woow experience"
-											author="Nyara Matei, Public Relationship"
-										/>
-									</div>
-									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
-										<Testimonial
-											content="Thank you for the quick response on my short notice request. The work done was impeccable and I would definitely recommend you guys"
-											author="Stella Bosire, Former CEO, Kenya Medical Association"
-										/>
-									</div>
-									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
-										<Testimonial
-											content="I loved the wallpaper it was delivered on time, good quality too and response was quickly I'll want to shop more from you guys you are genuine and your wallpapers are amazing they are just exactly as the pictures. Thumbs up. I'll recommend anyone to buy from bespoke wallcovering I am a happy client"
-											author="Janet Gesare, Homeowner"
-										/>
-									</div>
-									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-1 md:basis-7/12">
-										<Testimonial
-											content="Your wallpapers are so heavenly... You are the best and I always appreciate it working with you guys. Thank you @bespoke wallcovering"
-											author="Muthoni Mumbi"
-										/>
-									</div>
+						<div className="embla bg-white-200 lg:max-w-7xl lg:mx-auto">
+							<div className="embla__viewport overflow-hidden" ref={emblaRef}>
+								<div className="embla__container flex items-center ">
+									{testimonies &&
+										testimonies.map((testimony) => {
+											return (
+												<Testimonial
+													key={testimony.id}
+													content={testimony.content}
+													author={testimony.author}
+												/>
+											);
+										})}
 								</div>
 							</div>
 						</div>
