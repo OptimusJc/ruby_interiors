@@ -1,8 +1,8 @@
 const Contact = () => {
 	return (
 		<div className="container">
-			<div className="mx-auto  lg:px-8">
-				<div className="max-w-3xl mx-auto py-12">
+			<div className="mx-auto  lg:px-4">
+				<div className="max-w-2xl mx-auto py-12 lg:max-w-5xl">
 					<div className="text-center">
 						<h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
 							Contact Us
@@ -135,7 +135,7 @@ const Contact = () => {
 											id="fName"
 											placeholder="First Name"
 											autoComplete="name"
-											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
+											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
 											required
 										/>
 									</div>
@@ -155,7 +155,7 @@ const Contact = () => {
 											id="lName"
 											placeholder="Last Name"
 											autoComplete="name"
-											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
+											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
 											required
 										/>
 									</div>
@@ -175,7 +175,7 @@ const Contact = () => {
 											type="email"
 											placeholder="Email Address"
 											autoComplete="email"
-											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
+											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
 											required
 										/>
 									</div>
@@ -194,7 +194,7 @@ const Contact = () => {
 											name="contact"
 											id="contact"
 											placeholder="Phone Number"
-											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3 lg:w-80"
+											className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
 											required
 										/>
 									</div>
@@ -208,7 +208,7 @@ const Contact = () => {
 								>
 									Message
 								</label>
-								<div className="my-3">
+								<div className="my-3 ">
 									<textarea
 										id="message"
 										name="message"
