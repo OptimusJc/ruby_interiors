@@ -24,7 +24,7 @@ const OPTIONS: EmblaOptionsType = {
 
 export default function Home() {
 	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
-	const [emblaRef1] = useEmblaCarousel();
+	const [emblaRef1] = useEmblaCarousel(OPTIONS);
 
 	return (
 		<main>
@@ -357,21 +357,13 @@ export default function Home() {
 						<div className="mt-6">
 							<div className="embla overflow-hidden" ref={emblaRef1}>
 								<div className="embla__container flex">
-									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis-7/12 lg:basis-5/12 xl:basis-4/12">
-										<Blog />
-									</div>
-
-									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis-7/12 lg:basis-5/12 xl:basis-4/12">
-										<Blog />
-									</div>
-
-									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis-7/12 lg:basis-5/12 xl:basis-4/12">
-										<Blog />
-									</div>
-
-									<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis75/1 lg:basis-5/12 xl:basis-4/122">
-										<Blog />
-									</div>
+									<Blog />
+									<Blog />
+									<Blog />
+									<Blog />
+									<Blog />
+									<Blog />
+									<Blog />
 								</div>
 							</div>
 						</div>
