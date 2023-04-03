@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import useEmblaCarousel, { EmblaOptionsType } from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-
 import styles from "./home.module.css";
+
+// client logos and background images
 import hero_image from "../../public/desktop_hero.jpg";
 import image1 from "../../public/wallpaper.jpg";
 import kenya_orient from "../../public/client_logos/kenya_orient.png";
@@ -12,9 +13,18 @@ import b_arcade from "../../public/client_logos/logo.png";
 import design40 from "../../public/client_logos/design40.png";
 import national_treasury from "../../public/client_logos/TNT_Logo_New_Compressed.png";
 import optiven from "../../public/client_logos/optiven-group-logo.png";
+
+// portfolio images
+import p_kenya_orient from "../../public/portfolio/Kenya Orient.jpg";
+import p_b_arcade from "../../public/portfolio/B-Arcade.jpg";
+import p_design40 from "../../public/portfolio/PSX_20220328_100349.jpg";
+import p_national_treasury from "../../public/portfolio/Treasury.jpg";
+import p_optiven from "../../public/portfolio/Optiven.jpg";
+import p_top_marine from "../../public/portfolio/Top Marine.jpg";
+
+// component imports
 import Testimonial from "./components/testimonial/Testimonial";
 import Blog from "./components/blog/Blog";
-import axios from "axios";
 import testimonies from "./components/testimonial/testimony.json";
 
 const OPTIONS: EmblaOptionsType = {
@@ -197,10 +207,14 @@ export default function Home() {
 					<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Portfolio</h3>
 					<div className="pb-12 md:flex md:flex-wrap md:justify-around">
 						{/* overlay card */}
-						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
 							{/* card head  */}
 							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
-							<Image src={hero_image} alt="lorem" />
+							<Image
+								src={p_optiven}
+								className="h-56 md:h-36 lg:h-64"
+								alt="optiven portfolio image"
+							/>
 
 							{/* card body */}
 							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
@@ -212,10 +226,14 @@ export default function Home() {
 								</p>
 							</div>
 						</div>
-						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
 							{/* card head  */}
 							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
-							<Image src={hero_image} alt="lorem" />
+							<Image
+								src={p_national_treasury}
+								className="h-56 md:h-36 lg:h-64"
+								alt="lorem"
+							/>
 
 							{/* card body */}
 							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
@@ -225,10 +243,14 @@ export default function Home() {
 								<p className="text-sm py-3">installed roller blinds</p>
 							</div>
 						</div>
-						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
 							{/* card head  */}
 							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
-							<Image src={hero_image} alt="lorem" />
+							<Image
+								src={p_top_marine}
+								className="h-56 md:h-36 lg:h-64"
+								alt="lorem"
+							/>
 
 							{/* card body */}
 							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
@@ -238,10 +260,10 @@ export default function Home() {
 								</p>
 							</div>
 						</div>
-						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
 							{/* card head  */}
 							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
-							<Image src={hero_image} alt="lorem" />
+							<Image src={p_kenya_orient} alt="lorem" />
 
 							{/* card body */}
 							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
@@ -251,10 +273,10 @@ export default function Home() {
 								<p className="text-sm py-3">installed vertical blinds</p>
 							</div>
 						</div>
-						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
 							{/* card head  */}
 							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
-							<Image src={hero_image} alt="lorem" />
+							<Image src={p_design40} alt="lorem" />
 
 							{/* card body */}
 							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
@@ -264,10 +286,10 @@ export default function Home() {
 								<p className="text-sm py-3">installed sheer roller blinds</p>
 							</div>
 						</div>
-						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96">
+						<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
 							{/* card head  */}
 							<span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
-							<Image src={hero_image} alt="lorem" />
+							<Image src={p_b_arcade} alt="lorem" />
 
 							{/* card body */}
 							<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
