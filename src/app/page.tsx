@@ -22,10 +22,19 @@ import p_national_treasury from "../../public/portfolio/Treasury.jpg";
 import p_optiven from "../../public/portfolio/Optiven.jpg";
 import p_top_marine from "../../public/portfolio/Top Marine.jpg";
 
+// products n services images
+import window_films from "../../public/products/Window Films.jpg";
+import window_blinds from "../../public/products/Window Blinds (2).jpg";
+import carpets from "../../public/products/Carpets.jpg";
+import wallpapers from "../../public/products/Wallpapers.jpg";
+import wall_murals from "../../public/products/Wall Murals.jpg";
+import contact_paper from "../../public/products/Contact Papers.jpg";
+
 // component imports
 import Testimonial from "./components/testimonial/Testimonial";
 import Blog from "./components/blog/Blog";
 import testimonies from "./components/testimonial/testimony.json";
+import images from "./images";
 
 const OPTIONS: EmblaOptionsType = {
 	slidesToScroll: 2,
@@ -97,7 +106,11 @@ export default function Home() {
 						<Link href="window-blinds" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
-								<Image src={hero_image} alt="lorem" />
+								<Image
+									src={window_blinds}
+									className="h-56 md:h-36 lg:h-64"
+									alt="lorem"
+								/>
 
 								{/* card body */}
 								<div className="my-4">
@@ -114,7 +127,11 @@ export default function Home() {
 						<Link href="window-films" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
-								<Image src={hero_image} alt="lorem" />
+								<Image
+									src={window_films}
+									className="h-56 md:h-36 lg:h-64"
+									alt="lorem"
+								/>
 
 								{/* card body */}
 								<div className="my-4">
@@ -132,7 +149,11 @@ export default function Home() {
 						<Link href="wallpapers" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
-								<Image src={hero_image} alt="lorem" />
+								<Image
+									src={wallpapers}
+									className="h-56 md:h-36 lg:h-64"
+									alt="lorem"
+								/>
 
 								{/* card body */}
 								<div className="my-4">
@@ -149,7 +170,11 @@ export default function Home() {
 						<Link href="wall-murals" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
-								<Image src={hero_image} alt="lorem" />
+								<Image
+									src={wall_murals}
+									className="h-56 md:h-36 lg:h-64"
+									alt="lorem"
+								/>
 
 								{/* card body */}
 								<div className="my-4">
@@ -166,7 +191,11 @@ export default function Home() {
 						<Link href="carpets" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
-								<Image src={hero_image} alt="lorem" />
+								<Image
+									src={carpets}
+									className="h-56 md:h-36 lg:h-64"
+									alt="lorem"
+								/>
 
 								{/* card body */}
 								<div className="my-4">
@@ -184,7 +213,11 @@ export default function Home() {
 						<Link href="contact-paper" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
 								{/* card head  */}
-								<Image src={hero_image} alt="lorem" />
+								<Image
+									src={contact_paper}
+									className="h-56 md:h-36 lg:h-64"
+									alt="lorem"
+								/>
 
 								{/* card body */}
 								<div className="my-4">
