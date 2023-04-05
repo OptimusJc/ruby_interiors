@@ -1,9 +1,9 @@
-"use  client";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import useEmblaCarousel, { EmblaOptionsType } from "embla-carousel-react";
 import { Thumb } from "./GalleryThumbsButton";
 import imageByIndex from "./imageByIndex";
-import Image from "next/image";
+import SlideShow from "./SlideShow";
+import styles from "./gallery.module.css";
 
 type PropType = {
 	slides: number[];
@@ -40,27 +40,14 @@ const Gallery: React.FC<PropType> = ({ slides, options }) => {
 	}, [emblaMainApi, onSelect]);
 
 	return (
-		<div className="embla">
-			<div className="embla__viewport" ref={emblaMainRef}>
-				<div className="embla__container">
-					{slides.map((index) => (
-						<div className="embla__slide" key={index}>
-							<div className="embla__slide__number">
-								<span>{index + 1}</span>
-							</div>
-							<Image
-								className="embla__slide__img"
-								src={imageByIndex(index)}
-								alt="Your alt text"
-							/>
-						</div>
-					))}
-				</div>
-			</div>
-
-			<div className="embla-thumbs">
-				<div className="embla-thumbs__viewport" ref={emblaThumbsRef}>
-					<div className="embla-thumbs__container">
+		<div className="bg-maroon-200 ">
+			<SlideShow embla_ref={emblaMainRef} slides={slides} />
+			<div
+				// className={styles["embla-thumbs"]}
+				className="border-2"
+			>
+				<div className={styles["embla-thumbs__viewport"]} ref={emblaThumbsRef}>
+					<div className={styles["embla-thumbs__container"]}>
 						{slides.map((index) => (
 							<Thumb
 								onClick={() => onThumbClick(index)}
