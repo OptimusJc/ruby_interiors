@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Blog } from "@/app/utils/PropTypes";
+import { Blogs } from "@/app/utils/PropTypes";
 
-const Blog: React.FC<Blog> = ({ title, date, excerpt }) => {
+const Blog: React.FC<Blogs> = ({ title, date, excerpt }) => {
 	return (
 		<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis-7/12 lg:basis-5/12 xl:basis-4/12">
 			{/* card body */}
