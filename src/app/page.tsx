@@ -34,16 +34,35 @@ import contact_paper from "../../public/products/Contact Papers.jpg";
 import Testimonial from "./components/testimonial/Testimonial";
 import Blog from "./components/blog/Blog";
 import testimonies from "./components/testimonial/testimony.json";
-import images from "./images";
+
+import { useEffect, useState } from "react";
+import { Blogs } from "./utils/PropTypes";
 
 const OPTIONS: EmblaOptionsType = {
 	slidesToScroll: 2,
 	containScroll: "trimSnaps",
 };
 
-export default function Home() {
+const Home = () => {
 	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
 	const [emblaRef1] = useEmblaCarousel(OPTIONS);
+	const [blogs, setBlogs] = useState<Blogs[]>([]);
+
+	useEffect(() => {
+		const fetchBlogs = async () => {
+			const res = await fetch(
+				"http://rubyinteriors.co.ke/wp-json/wp/v2/posts?_fields=id,date,slug,title,content,excerpt,status"
+			);
+			const blogs = await res.json();
+			console.log(blogs);
+
+			setBlogs(blogs);
+		};
+
+		fetchBlogs();
+	}, []);
+
+	console.log(blogs);
 
 	return (
 		<main>
@@ -412,13 +431,16 @@ export default function Home() {
 						<div className="mt-6">
 							<div className="embla overflow-hidden" ref={emblaRef1}>
 								<div className="embla__container flex">
-									<Blog />
-									<Blog />
-									<Blog />
-									<Blog />
-									<Blog />
-									<Blog />
-									<Blog />
+									{/* {fetchedBlogs?.map((blog) => {
+										return (
+											<Blog
+												key={blog.id}
+												title={blog.title}
+												date={blog.date}
+												excerpt={blog.excerpt}
+											/>
+										);
+									})} */}
 								</div>
 							</div>
 						</div>
@@ -427,4 +449,6 @@ export default function Home() {
 			</div>
 		</main>
 	);
-}
+};
+
+export default Home;
