@@ -1,39 +1,97 @@
 "use client";
-import Link from "next/link";
-import Image from "next/image";
-import image from "../../../public/desktop_hero.jpg";
-import Gallery from "../components/gallery/Gallery";
 import { EmblaOptionsType } from "embla-carousel-react";
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import image from "../../../public/desktop_hero.jpg";
 
-import axios from "../utils/Axios";
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
 import Requests from "../utils/Requests";
-import SlideShow from "../components/gallery/SlideShow";
+import { Product } from "../utils/PropTypes";
 
 const OPTIONS: EmblaOptionsType = {};
-const SLIDE_COUNT = 6;
-const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
 
-interface Product {
-	id: number;
-	productPrice: number;
-	productDescription: string;
-	productTitle: string;
-}
+const responsive = {
+	superLargeDesktop: {
+		// the naming can be any, depends on you.
+		breakpoint: { max: 4000, min: 3000 },
+		items: 5,
+	},
+	desktop: {
+		breakpoint: { max: 3000, min: 1024 },
+		items: 3,
+	},
+	tablet: {
+		breakpoint: { max: 1024, min: 464 },
+		items: 2,
+	},
+	mobile: {
+		breakpoint: { max: 464, min: 0 },
+		items: 1,
+	},
+};
 
 const WindowFilms: React.FC = () => {
-	const [products, setProducts] = useState<Product[]>([]);
+	const [products, setProducts] = useState<any[]>([]);
+	const [finalCurrent, setFinalCurrent] = useState<Product>();
+	let [productListFinal, setProductListFinal] = useState<any[]>([]);
 
-	const fetchData = async () => {
-		const res = await axios.get(Requests.fetchProducts);
-		const data = await res.data.data[0].attributes.productComponent;
-
-		setProducts(data);
+	const fetchProducts = async () => {
+		try {
+			const res = await fetch(
+				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchProducts}`
+			);
+			const data = await res.json();
+			setProducts(data.data[0].attributes.productComponent);
+		} catch (err) {
+			console.log(err);
+		}
 	};
 
 	useEffect(() => {
-		fetchData();
+		fetchProducts();
 	}, []);
+
+	if (!products.length) {
+		return <div className="text-center text-2xl">loading...</div>;
+	}
+
+	// if (!productList.length) {
+	// 	return <div>Loading productsList</div>;
+	// }
+
+	let current = products[0];
+	let productList = products?.filter((e) => e !== current);
+	// productListFinal = productList;
+	let list: any[];
+
+	const buttonHandler = (e: any) => {
+		productList.push(current);
+
+		for (let product of productList) {
+			// console.log(product.productTitle);
+
+			if (product.id === Number(e.target.alt)) {
+				let temp = product;
+				current = temp;
+
+				list = productList.filter((e) => e !== product);
+				// console.log(productList);
+			}
+		}
+
+		setProductListFinal(list);
+		setFinalCurrent(current);
+	};
+
+	for (let l of productListFinal) {
+		console.log(l.productTitle);
+	}
+
+	// if (!productListFinal.length) {
+	// 	return <div>Loading productsListFinal</div>;
+	// }
 
 	return (
 		<div>
@@ -66,23 +124,45 @@ const WindowFilms: React.FC = () => {
 					</ul>
 
 					<div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
-						<Image
-							src={image}
-							alt="image"
-							className="py-5 lg:py-0 lg:mr-12 xl:max-w-3xl"
-						/>
-						{/* <SlideShow embla_ref={emblaMainRef} slides={slides} /> */}
+						<div className="w-full h-full relative">
+							<Image
+								src={
+									finalCurrent
+										? `${process.env.NEXT_PUBLIC_BASE_URL}${finalCurrent?.productImage.data.attributes.url}`
+										: `${process.env.NEXT_PUBLIC_BASE_URL}${current?.productImage.data.attributes.url}`
+								}
+								width={600}
+								height={600}
+								alt="image"
+								className="py-5 lg:py-0 lg:mr-12 xl:max-w-3xl"
+							/>
+						</div>
 
 						<div className="lg:max-w-xl xl:max-w-2xl">
-							<h3 className="text-xl font-bold mb-4">
-								{products[0]?.productTitle}
+							<h3 className="text-2xl font-bold mb-4">
+								{finalCurrent
+									? finalCurrent.productTitle
+									: current?.productTitle}
 							</h3>
-							<p>{products[0]?.productDescription}</p>
+							<p>
+								{finalCurrent
+									? finalCurrent.productDescription
+									: current?.productDescription}
+							</p>
+							<h2 className="font-bold text-lg pt-5 pb-3">
+								{finalCurrent
+									? finalCurrent.productFunction
+									: current?.productFunction}
+							</h2>
+							<p>
+								{finalCurrent
+									? finalCurrent.productFunctionDescription
+									: current?.productFunctionDescription}
+							</p>
 						</div>
 					</div>
 
 					{/* gallery section */}
-
 					<div>
 						<div className="pb-12 pt-6 flex flex-col justify-between lg:items-end">
 							{/* amount */}
@@ -90,7 +170,9 @@ const WindowFilms: React.FC = () => {
 								<p className="mr-12">Amount/Meter</p>
 								<p className="text-2xl">
 									<span>ksh</span>
-									{products[0]?.productPrice}
+									{finalCurrent
+										? finalCurrent.productPrice
+										: current?.productPrice}
 								</p>
 							</div>
 							{/* counter and button */}
@@ -105,7 +187,7 @@ const WindowFilms: React.FC = () => {
 									</button>
 								</div>
 								<Link
-									className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4"
+									className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
 									href="#"
 								>
 									buy now
@@ -114,9 +196,62 @@ const WindowFilms: React.FC = () => {
 						</div>
 					</div>
 
-					{/* gallery section */}
 					<div>
-						<Gallery slides={SLIDES} options={OPTIONS} />
+						<Carousel
+							responsive={responsive}
+							swipeable={false}
+							draggable={true}
+							showDots={true}
+							ssr={true} // means to render carousel on server-side.
+							infinite={true}
+							autoPlay={false}
+							autoPlaySpeed={100}
+							keyBoardControl={true}
+							customTransition="all .5"
+							transitionDuration={500}
+							containerClass="carousel-container"
+							removeArrowOnDeviceType={["tablet", "mobile"]}
+							dotListClass="custom-dot-list-style"
+							itemClass="carousel-item-padding-40-px"
+						>
+							{productListFinal.length
+								? productListFinal?.map((product) => {
+										return (
+											<button
+												type="button"
+												title={product.productTitle}
+												className="boder-2 w-36 h-36"
+												key={product.id}
+												onClick={buttonHandler}
+											>
+												<Image
+													src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.productImage.data.attributes.url}`}
+													alt={product.id}
+													width={500}
+													height={500}
+												/>
+											</button>
+										);
+								  })
+								: productList?.map((product) => {
+										return (
+											<button
+												type="button"
+												title={product.productTitle}
+												className="boder-2 w-36 h-36"
+												key={product.id}
+												onClick={buttonHandler}
+											>
+												<Image
+													src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.productImage.data.attributes.url}`}
+													alt={product.id}
+													width={500}
+													height={500}
+												/>
+											</button>
+										);
+								  })}
+						</Carousel>
 					</div>
 				</div>
 			</div>
