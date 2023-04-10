@@ -37,6 +37,7 @@ import testimonies from "./components/testimonial/testimony.json";
 
 import { useEffect, useState } from "react";
 import { Blogs } from "./utils/PropTypes";
+import { FloatingWhatsApp } from "react-floating-whatsapp";
 
 const OPTIONS: EmblaOptionsType = {
 	slidesToScroll: 2,
@@ -254,6 +255,12 @@ const Home = () => {
 						</Link>
 					</div>
 				</div>
+			</div>
+			<div>
+				<FloatingWhatsApp
+					phoneNumber="+254 769 535 344"
+					accountName="Ruby Interiors"
+				/>
 			</div>
 			{/* portfolio section */}
 			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat pt-12 text-center">
