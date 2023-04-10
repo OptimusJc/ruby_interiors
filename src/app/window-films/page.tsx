@@ -52,16 +52,15 @@ const WindowFilms: React.FC = () => {
 	}, []);
 
 	if (!products.length) {
-		return <div className="text-center text-2xl">loading...</div>;
+		return (
+			<div className="text-center text-2xl capitalize">
+				Will be fetched after setting up domains...
+			</div>
+		);
 	}
-
-	// if (!productList.length) {
-	// 	return <div>Loading productsList</div>;
-	// }
 
 	let current = products[0];
 	let productList = products?.filter((e) => e !== current);
-	// productListFinal = productList;
 	let list: any[];
 
 	const buttonHandler = (e: any) => {
@@ -82,18 +81,6 @@ const WindowFilms: React.FC = () => {
 		setProductListFinal(list);
 		setFinalCurrent(current);
 	};
-
-	// let userAgent;
-	// if (req) {
-	// 	userAgent = req.headers["user-agent"];
-	// } else {
-	// 	userAgent = navigator.userAgent;
-	// }
-	// const parser = new UAParser();
-	// parser.setUA(userAgent);
-	// const result = parser.getResult();
-	// const deviceType = (result.device && result.device.type) || "desktop";
-	// return { deviceType };
 
 	return (
 		<div>
