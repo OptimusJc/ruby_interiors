@@ -45,7 +45,10 @@ const OPTIONS: EmblaOptionsType = {
 };
 
 const OPTIONS1: EmblaOptionsType = {
-	draggable: true,
+	// draggable: true,
+	slidesToScroll: 2,
+	containScroll: "trimSnaps",
+	loop: true,
 };
 
 const Home = () => {
@@ -261,7 +264,7 @@ const Home = () => {
 			</div>
 			<div>
 				<FloatingWhatsApp
-					phoneNumber="+254 791 333 689"
+					phoneNumber="+254 722 855 529"
 					accountName="Ruby Interiors"
 				/>
 			</div>
