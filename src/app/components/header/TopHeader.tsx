@@ -79,33 +79,53 @@ const TopHeader = () => {
 						</label>
 					</div>
 					<div className="hidden w-40 justify-around md:flex lg:w-44">
-						<Link href="https://wa.me/0769535344">
+						<Link href="https://wa.me/+254791333689" target="_blank">
 							<Image
 								src={whatsapp}
 								className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
 								alt="whatsapp icon"
 							/>
 						</Link>
-						<Image
-							src={facebook}
-							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
-							alt="facebook icon"
-						/>
-						<Image
-							src={linkedin}
-							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
-							alt="linkedin icon"
-						/>
-						<Image
-							src={instagram}
-							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
-							alt="instagram icon"
-						/>
-						<Image
-							src={youtube}
-							className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
-							alt="youtube icon"
-						/>
+						<Link
+							href="https://web.facebook.com/RubyInteriorsLtd/?_rdc=1&_rdr"
+							target="_blank"
+						>
+							<Image
+								src={facebook}
+								className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
+								alt="facebook icon"
+							/>
+						</Link>
+						<Link
+							href="https://www.linkedin.com/in/ruby-interiors-ke-2420a7211/?originalSubdomain=ke"
+							target="_blank"
+						>
+							<Image
+								src={linkedin}
+								className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
+								alt="linkedin icon"
+							/>
+						</Link>
+						<Link
+							href="https://www.instagram.com/rubyinteriors.co.ke/"
+							target="_blank"
+						>
+							<Image
+								src={instagram}
+								className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
+								alt="instagram icon"
+							/>
+						</Link>
+						<Link
+							href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw"
+							target="_blank"
+						>
+							<Image
+								src={youtube}
+								className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
+								alt="youtube icon"
+							/>
+						</Link>
 					</div>
 				</div>
 			</div>
@@ -195,15 +215,53 @@ const TopHeader = () => {
 					</p>
 
 					<div className="flex flex-row pt-4 w-48 justify-around">
-						<Image src={whatsapp} className="w-8 lg:w-10" alt="whatsapp icon" />
-						<Image src={facebook} className="w-8 lg:w-10" alt="facebook icon" />
-						<Image src={linkedin} className="w-8 lg:w-10" alt="linkedin icon" />
-						<Image
-							src={instagram}
-							className="w-8 lg:w-10"
-							alt="instagram icon"
-						/>
-						<Image src={youtube} className="w-8 lg:w-10" alt="youtube icon" />
+						<Link
+							href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw"
+							target="_blank"
+						>
+							<Image
+								src={whatsapp}
+								className="w-8 lg:w-10"
+								alt="whatsapp icon"
+							/>
+						</Link>
+						<Link
+							href="https://web.facebook.com/RubyInteriorsLtd/?_rdc=1&_rdr"
+							target="_blank"
+						>
+							<Image
+								src={facebook}
+								className="w-8 lg:w-10"
+								alt="facebook icon"
+							/>
+						</Link>
+						<Link
+							href="https://www.linkedin.com/in/ruby-interiors-ke-2420a7211/?originalSubdomain=ke"
+							target="_blank"
+						>
+							<Image
+								src={linkedin}
+								className="w-8 lg:w-10"
+								alt="linkedin icon"
+							/>
+						</Link>
+						<Link
+							href="https://www.instagram.com/rubyinteriors.co.ke/"
+							target="_blank"
+						>
+							<Image
+								src={instagram}
+								className="w-8 lg:w-10"
+								alt="instagram icon"
+							/>
+						</Link>
+
+						<Link
+							href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw"
+							target="_blank"
+						>
+							<Image src={youtube} className="w-8 lg:w-10" alt="youtube icon" />
+						</Link>
 					</div>
 				</div>
 			</nav>
