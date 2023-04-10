@@ -13,22 +13,20 @@ import { Product } from "../utils/PropTypes";
 const OPTIONS: EmblaOptionsType = {};
 
 const responsive = {
-	superLargeDesktop: {
-		// the naming can be any, depends on you.
-		breakpoint: { max: 4000, min: 3000 },
-		items: 5,
-	},
 	desktop: {
 		breakpoint: { max: 3000, min: 1024 },
 		items: 3,
+		paritialVisibilityGutter: 60,
 	},
 	tablet: {
 		breakpoint: { max: 1024, min: 464 },
 		items: 2,
+		paritialVisibilityGutter: 50,
 	},
 	mobile: {
 		breakpoint: { max: 464, min: 0 },
 		items: 1,
+		paritialVisibilityGutter: 30,
 	},
 };
 
@@ -85,13 +83,17 @@ const WindowFilms: React.FC = () => {
 		setFinalCurrent(current);
 	};
 
-	for (let l of productListFinal) {
-		console.log(l.productTitle);
-	}
-
-	// if (!productListFinal.length) {
-	// 	return <div>Loading productsListFinal</div>;
+	// let userAgent;
+	// if (req) {
+	// 	userAgent = req.headers["user-agent"];
+	// } else {
+	// 	userAgent = navigator.userAgent;
 	// }
+	// const parser = new UAParser();
+	// parser.setUA(userAgent);
+	// const result = parser.getResult();
+	// const deviceType = (result.device && result.device.type) || "desktop";
+	// return { deviceType };
 
 	return (
 		<div>
@@ -190,7 +192,7 @@ const WindowFilms: React.FC = () => {
 									className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
 									href="#"
 								>
-									buy now
+									buy now rn{" "}
 								</Link>
 							</div>
 						</div>
@@ -198,37 +200,28 @@ const WindowFilms: React.FC = () => {
 
 					<div>
 						<Carousel
+							ssr
+							partialVisbile
+							// deviceType={deviceType}
+							itemClass="image-item"
 							responsive={responsive}
-							swipeable={false}
-							draggable={true}
-							showDots={true}
-							ssr={true} // means to render carousel on server-side.
-							infinite={true}
-							autoPlay={false}
-							autoPlaySpeed={100}
-							keyBoardControl={true}
-							customTransition="all .5"
-							transitionDuration={500}
-							containerClass="carousel-container"
-							removeArrowOnDeviceType={["tablet", "mobile"]}
-							dotListClass="custom-dot-list-style"
-							itemClass="carousel-item-padding-40-px"
+							className="bg-white-200"
 						>
-							{productListFinal.length
+							{productListFinal?.length
 								? productListFinal?.map((product) => {
 										return (
 											<button
 												type="button"
-												title={product.productTitle}
-												className="boder-2 w-36 h-36"
 												key={product.id}
+												title={product.productTitle}
+												className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 												onClick={buttonHandler}
 											>
 												<Image
 													src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.productImage.data.attributes.url}`}
 													alt={product.id}
-													width={500}
-													height={500}
+													width={600}
+													height={600}
 												/>
 											</button>
 										);
@@ -238,15 +231,15 @@ const WindowFilms: React.FC = () => {
 											<button
 												type="button"
 												title={product.productTitle}
-												className="boder-2 w-36 h-36"
+												className="h-full w-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 												key={product.id}
 												onClick={buttonHandler}
 											>
 												<Image
 													src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.productImage.data.attributes.url}`}
 													alt={product.id}
-													width={500}
-													height={500}
+													width={600}
+													height={600}
 												/>
 											</button>
 										);
