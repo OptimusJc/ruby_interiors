@@ -45,7 +45,7 @@ const OPTIONS: EmblaOptionsType = {
 
 const Home = () => {
 	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
-	const [emblaRef1] = useEmblaCarousel(OPTIONS);
+	const [emblaRef1] = useEmblaCarousel();
 	const [blogs, setBlogs] = useState<Blogs[]>([]);
 
 	useEffect(() => {
@@ -54,15 +54,17 @@ const Home = () => {
 				"http://rubyinteriors.co.ke/wp-json/wp/v2/posts?_fields=id,date,slug,title,content,excerpt,status"
 			);
 			const blogs = await res.json();
-			console.log(blogs);
-
 			setBlogs(blogs);
 		};
 
 		fetchBlogs();
 	}, []);
 
-	console.log(blogs);
+	let finalBlogs = blogs?.filter((e) => e !== blogs[0]);
+
+	if (!blogs.length) {
+		<div>Loading blogs</div>;
+	}
 
 	return (
 		<main>
@@ -422,7 +424,7 @@ const Home = () => {
 					<div>
 						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Blogs</h3>
 						<Link
-							href="#"
+							href="blogs"
 							className="capitalize text-maroon-500 border-b-2 border-maroon-500"
 						>
 							View all blogs
@@ -431,16 +433,16 @@ const Home = () => {
 						<div className="mt-6">
 							<div className="embla overflow-hidden" ref={emblaRef1}>
 								<div className="embla__container flex">
-									{/* {fetchedBlogs?.map((blog) => {
+									{finalBlogs?.map((blog) => {
 										return (
 											<Blog
 												key={blog.id}
-												title={blog.title}
+												title={blog.title.rendered}
 												date={blog.date}
-												excerpt={blog.excerpt}
+												excerpt={blog.excerpt.rendered}
 											/>
 										);
-									})} */}
+									})}
 								</div>
 							</div>
 						</div>
