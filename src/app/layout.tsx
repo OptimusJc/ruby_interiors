@@ -9,10 +9,6 @@ export const metadata = {
 	keywords: [], // seo keywords
 	description:
 		"Ruby Interiors offers high-quality, beautiful, and affordable decor options for your home.",
-	// http-equiv: {
-	// 	"Content-Security-Policy",
-	// 	content: "upgrade-insecure-requests"
-	// }
 };
 
 const poppins = Poppins({

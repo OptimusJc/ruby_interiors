@@ -7,11 +7,6 @@ export interface Product {
 	productFunctionDescription: string;
     productImage: any;
 }
-
-// export interface Title {
-// 	rendered: string;
-// }
-
 export interface Blogs {
 	title: any;
 	// rendered: string;

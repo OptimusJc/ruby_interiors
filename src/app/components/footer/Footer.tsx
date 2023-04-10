@@ -21,9 +21,9 @@ const Footer = () => {
 		<div className="pt-5">
 			<div className="container">
 				<div className="md:flex md:justify-between">
-					<div className="basis-1/4">
+					<div className="basis-1/4 mb-4">
 						<Image src={logo} alt="footer logo" className="w-40" />
-						<p className="text-sm my-4">
+						<p className="text-sm py-4">
 							Ruby Interiors Ltd was incorporated in the year 2015 and we have
 							been in operations since then. We team up with interior designers
 							and architects in Kenya to make sure that these are deployed in a
@@ -31,22 +31,23 @@ const Footer = () => {
 						</p>
 					</div>
 					{/* map section */}
-					<div className="basis-1/4">
-						<h6 className="font-bold uppercase mb-3">location</h6>
-						<div>
-							<iframe
-								src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8271784604617!2d36.81925791528452!3d-1.2771384359777802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f172bbafc8b55%3A0xe5d9d1e3521c17a4!2sParamount%20Plaza!5e0!3m2!1sen!2ske!4v1681106101053!5m2!1sen!2ske"
-								width="600"
-								height="450"
-								className="border-0"
-								// allowfullscreen=""
-								loading="lazy"
-								// referrerpolicy="no-referrer-when-downgrade"
-							></iframe>
-						</div>
+					<div className="basis-1/4 pb-4">
+						<h6 className="font-bold uppercase">location</h6>
+						<p className="text-base py-5 text-maroon-500 text-center lg:text-start">
+							Click on directions icon/view larger map to visit us
+						</p>
+
+						<iframe
+							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8271784604617!2d36.81925791528452!3d-1.2771384359777802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f172bbafc8b55%3A0xe5d9d1e3521c17a4!2sParamount%20Plaza!5e0!3m2!1sen!2ske!4v1681106101053!5m2!1sen!2ske"
+							width="600"
+							height="450"
+							className="border-0 w-80 lg:w-96 lg:h-80"
+							loading="lazy"
+							// referrerpolicy="no-referrer-when-downgrade"
+						></iframe>
 					</div>
 					{/* site links */}
-					<div className="basis-1/4">
+					<div className="basis-1/4 pb-4">
 						<h6 className="font-bold uppercase mb-3">site links</h6>
 						<ul className="text-sm mb-4">
 							<li className="py-2 lg:py-1">
