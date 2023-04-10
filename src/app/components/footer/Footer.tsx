@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,6 +11,12 @@ import youtube from "../../../../public/youtube.svg";
 import instagram from "../../../../public/instagram.svg";
 
 const Footer = () => {
+	const lat = -1.27707;
+	const long = 36.82164;
+	const showInMapClicked = () => {
+		window.open("https://maps.google.com?q=" + lat + "," + long);
+	};
+
 	return (
 		<div className="pt-5">
 			<div className="container">
@@ -22,10 +30,22 @@ const Footer = () => {
 							functional and aesthetically appealing manner.
 						</p>
 					</div>
+					{/* map section */}
 					<div className="basis-1/4">
 						<h6 className="font-bold uppercase mb-3">location</h6>
-						<Image src={logo} alt="live location" />
+						<div>
+							<iframe
+								src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8271784604617!2d36.81925791528452!3d-1.2771384359777802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f172bbafc8b55%3A0xe5d9d1e3521c17a4!2sParamount%20Plaza!5e0!3m2!1sen!2ske!4v1681106101053!5m2!1sen!2ske"
+								width="600"
+								height="450"
+								className="border-0"
+								// allowfullscreen=""
+								loading="lazy"
+								// referrerpolicy="no-referrer-when-downgrade"
+							></iframe>
+						</div>
 					</div>
+					{/* site links */}
 					<div className="basis-1/4">
 						<h6 className="font-bold uppercase mb-3">site links</h6>
 						<ul className="text-sm mb-4">
@@ -69,7 +89,11 @@ const Footer = () => {
 					</div>
 					{/* icons section */}
 					<div className="md:flex md:justify-between lg:justify-around">
-						<a href="#" className="inline-flex justify-between items-center">
+						<a
+							href="#"
+							className="inline-flex justify-between items-center"
+							onClick={showInMapClicked}
+						>
 							<div className="location bg-white-100 p-3 md:p-2 lg:p-4">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -116,7 +140,7 @@ const Footer = () => {
 									/>
 								</svg>
 							</div>
-							<p className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto">
+							<p className="text-sm lowercase pl-4 md:pl-3 md:w-32 break-words lg:w-auto">
 								info@rubyinteriors.co.ke
 							</p>
 						</a>
