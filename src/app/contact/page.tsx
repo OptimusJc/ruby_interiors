@@ -1,4 +1,12 @@
+"use client";
+
 const Contact = () => {
+	const lat = -1.27707;
+	const long = 36.82164;
+	const showInMapClicked = () => {
+		window.open("https://maps.google.com?q=" + lat + "," + long);
+	};
+
 	return (
 		<div className="container">
 			<div className="mx-auto  lg:px-4">
@@ -13,60 +21,63 @@ const Contact = () => {
 					</div>
 
 					<div className="flex justify-between items-center my-10 md:justify-around lg:justify-center">
-						<div className="inline-flex flex-col justify-center items-center lg:p-4 hover:bg-maroon-200 lg:mr-10">
-							<div className="location">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									fill="none"
-									viewBox="0 0 24 24"
-									strokeWidth={1.5}
-									stroke="#872f30"
-									className="w-7 h-7 md:w-8 md:h-8"
-								>
-									<path
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-									/>
-									<path
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-									/>
-								</svg>
+						<a
+							href=""
+							className="text-xs capitalize w-24 break-words text-center mt-2   md:text-sm md:w-auto md:mt-4 lg:p-6 hover:bg-maroon-200 lg:mr-10"
+							onClick={showInMapClicked}
+						>
+							<div className="inline-flex flex-col justify-center items-center ">
+								<div className="location pb-4">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										fill="none"
+										viewBox="0 0 24 24"
+										strokeWidth={1.5}
+										stroke="#872f30"
+										className="w-7 h-7 md:w-8 md:h-8"
+									>
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
+										/>
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
+										/>
+									</svg>
+								</div>
+								<p>Paramount Plaza</p>
 							</div>
-							<a
-								href=""
-								className="text-xs capitalize w-24 break-words text-center mt-2 md:text-sm md:w-auto md:mt-4"
-							>
-								Paramount Plaza
-							</a>
-						</div>
+						</a>
 
-						<div className="inline-flex flex-col justify-center items-center lg:p-4 hover:bg-maroon-200 lg:mr-10">
-							<div className="mail">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									fill="none"
-									viewBox="0 0 24 24"
-									strokeWidth={1.5}
-									stroke="#872f30"
-									className="w-7 h-7 md:w-8 md:h-8"
-								>
-									<path
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
-									/>
-								</svg>
+						<a
+							href="mailto:info@rubyinteriors.co.ke"
+							className="text-xs capitalize mt-2 md:text-sm  md:mt-4"
+						>
+							<div className="inline-flex flex-col justify-center items-center lg:p-4 hover:bg-maroon-200 lg:mr-10">
+								<div className="mail pb-4">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										fill="none"
+										viewBox="0 0 24 24"
+										strokeWidth={1.5}
+										stroke="#872f30"
+										className="w-7 h-7 md:w-8 md:h-8"
+									>
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+										/>
+									</svg>
+								</div>
+								<p className="w-24 break-words text-center md:w-auto">
+									info@rubyinteriors.co.ke
+								</p>
 							</div>
-							<a
-								href="mailto:info@rubyinteriors.co.ke"
-								className="text-xs capitalize w-24 break-words text-center mt-2 md:text-sm md:w-auto md:mt-4"
-							>
-								info@rubyinteriors.co.ke
-							</a>
-						</div>
+						</a>
 
 						<div className="inline-flex flex-col justify-center items-center lg:p-4 hover:bg-maroon-200 lg:mr-10">
 							<div className="contact">
