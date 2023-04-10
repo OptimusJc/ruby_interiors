@@ -8,13 +8,13 @@ export interface Product {
     productImage: any;
 }
 
-export interface Title {
-	rendered: string;
-}
+// export interface Title {
+// 	rendered: string;
+// }
 
 export interface Blogs {
-	title: Title;
-	rendered: string;
+	title: any;
+	// rendered: string;
 	date: string;
 	excerpt: any;
 	content?: any;

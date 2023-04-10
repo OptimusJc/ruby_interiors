@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Blogs } from "@/app/utils/PropTypes";
 
-const Blog: React.FC<Blogs> = ({ title, date, excerpt }) => {
+const Blog = ({ title, date, excerpt }: Blogs) => {
 	return (
 		<div className="embla__slide min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 mr-4 md:mr-7 lg:mr-6 md:basis-7/12 lg:basis-5/12 xl:basis-4/12">
 			{/* card body */}
@@ -26,11 +26,10 @@ const Blog: React.FC<Blogs> = ({ title, date, excerpt }) => {
 					</span>
 					<span>{date}</span>
 				</p>
-				<p className="text-sm pt-3 pb-6">{excerpt}</p>
-
+				<p className="text-sm pt-3 pb-6">{excerpt.replace(/\"/g, "")}</p>
 				<Link
 					title="Read More"
-					href="#"
+					href={`/blogs/${title}`}
 					className="border-b-2 border-maroon-500 text-maroon-500 pb-1"
 				>
 					Read More{" "}

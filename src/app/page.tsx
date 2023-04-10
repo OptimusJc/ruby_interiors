@@ -437,8 +437,8 @@ const Home = () => {
 										return (
 											<Blog
 												key={blog.id}
-												title={blog.title}
-												rendered={blog.title.rendered}
+												title={blog.title.rendered}
+												// rendered={blog.title.rendered}
 												date={blog.date}
 												excerpt={blog.excerpt.rendered}
 											/>
