@@ -44,20 +44,23 @@ const OPTIONS: EmblaOptionsType = {
 	containScroll: "trimSnaps",
 };
 
+const OPTIONS1: EmblaOptionsType = {
+	draggable: true,
+};
+
 const Home = () => {
 	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
-	const [emblaRef1] = useEmblaCarousel();
+	const [emblaRef1] = useEmblaCarousel(OPTIONS1);
 	const [blogs, setBlogs] = useState<Blogs[]>([]);
 
+	const fetchBlogs = async () => {
+		const res = await fetch(
+			"http://rubyinteriors.co.ke/wp-json/wp/v2/posts?_fields=id,date,slug,title,content,excerpt,status"
+		);
+		const blogs = await res.json();
+		setBlogs(blogs);
+	};
 	useEffect(() => {
-		const fetchBlogs = async () => {
-			const res = await fetch(
-				"http://rubyinteriors.co.ke/wp-json/wp/v2/posts?_fields=id,date,slug,title,content,excerpt,status"
-			);
-			const blogs = await res.json();
-			setBlogs(blogs);
-		};
-
 		fetchBlogs();
 	}, []);
 
@@ -439,21 +442,21 @@ const Home = () => {
 
 						<div className="mt-6">
 							<div className="embla overflow-hidden" ref={emblaRef1}>
+								{/* <Suspense fallback={<div>Loadig blogs...</div>}> */}
 								<div className="embla__container flex">
-									<Suspense fallback={<div>Loadig blogs...</div>}>
-										{finalBlogs?.map((blog) => {
-											return (
-												<Blog
-													key={blog.id}
-													title={blog.title.rendered}
-													// rendered={blog.title.rendered}
-													date={blog.date}
-													excerpt={blog.excerpt.rendered}
-												/>
-											);
-										})}
-									</Suspense>
+									{finalBlogs?.map((blog) => {
+										return (
+											<Blog
+												key={blog.id}
+												title={blog.title.rendered}
+												// rendered={blog.title.rendered}
+												date={blog.date}
+												excerpt={blog.excerpt.rendered}
+											/>
+										);
+									})}
 								</div>
+								{/* </Suspense> */}
 							</div>
 						</div>
 					</div>
