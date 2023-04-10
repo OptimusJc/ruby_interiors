@@ -1,7 +1,7 @@
 const API_KEY = process.env.API_KEY;
 
 const Requests = {
-    fetchProducts: "/api/products?populate=deep",
+    fetchProducts: "/api/categories?populate=deep",
     fetchContacts: "/api/contact",
     
 }

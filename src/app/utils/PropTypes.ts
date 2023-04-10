@@ -1,11 +1,11 @@
 export interface Product {
 	id: number;
-	productPrice: number;
-	productTitle: string;
+	price: number;
+	title: string;
 	productDescription: string;
-	productFunction: string;
-	productFunctionDescription: string;
-    productImage: any;
+	functionTitle: string;
+	functionDescription: string;
+    image: any;
 }
 export interface Blogs {
 	title: any;

@@ -35,7 +35,7 @@ import Testimonial from "./components/testimonial/Testimonial";
 import Blog from "./components/blog/Blog";
 import testimonies from "./components/testimonial/testimony.json";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Blogs } from "./utils/PropTypes";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
 
@@ -258,7 +258,7 @@ const Home = () => {
 			</div>
 			<div>
 				<FloatingWhatsApp
-					phoneNumber="+254 769 535 344"
+					phoneNumber="+254 791 333 689"
 					accountName="Ruby Interiors"
 				/>
 			</div>
@@ -440,17 +440,19 @@ const Home = () => {
 						<div className="mt-6">
 							<div className="embla overflow-hidden" ref={emblaRef1}>
 								<div className="embla__container flex">
-									{finalBlogs?.map((blog) => {
-										return (
-											<Blog
-												key={blog.id}
-												title={blog.title.rendered}
-												// rendered={blog.title.rendered}
-												date={blog.date}
-												excerpt={blog.excerpt.rendered}
-											/>
-										);
-									})}
+									<Suspense fallback={<div>Loadig blogs...</div>}>
+										{finalBlogs?.map((blog) => {
+											return (
+												<Blog
+													key={blog.id}
+													title={blog.title.rendered}
+													// rendered={blog.title.rendered}
+													date={blog.date}
+													excerpt={blog.excerpt.rendered}
+												/>
+											);
+										})}
+									</Suspense>
 								</div>
 							</div>
 						</div>
