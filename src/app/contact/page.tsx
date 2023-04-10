@@ -22,6 +22,7 @@ const Contact = () => {
 
 					<div className="flex justify-between items-center my-10 md:justify-around lg:justify-center">
 						<a
+							target="_blank"
 							href=""
 							className="text-xs capitalize w-24 break-words text-center mt-2   md:text-sm md:w-auto md:mt-4 lg:p-6 hover:bg-maroon-200 lg:mr-10"
 							onClick={showInMapClicked}
@@ -54,6 +55,7 @@ const Contact = () => {
 
 						<a
 							href="mailto:info@rubyinteriors.co.ke"
+							target="_blank"
 							className="text-xs capitalize mt-2 md:text-sm  md:mt-4"
 						>
 							<div className="inline-flex flex-col justify-center items-center lg:p-4 hover:bg-maroon-200 lg:mr-10">
