@@ -191,33 +191,47 @@ const Footer = () => {
 						</p>
 						{/* link section  */}
 						<div className="flex justify-around w-48 mt-4 md:flex lg:w-44">
-							<Image
-								src={whatsapp}
-								className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
-								alt="whatsapp icon"
-							/>
-							<Link href="https://www.facebook.com/RubyInteriorsLtd/?_rdc=2&_rdr">
+							<Link href="https://wa.me/+254791333689" target="_blank">
+								<Image
+									src={whatsapp}
+									className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
+									alt="whatsapp icon"
+								/>
+							</Link>
+							<Link
+								href="https://www.facebook.com/RubyInteriorsLtd/?_rdc=2&_rdr"
+								target="_blank"
+							>
 								<Image
 									src={facebook}
 									className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
 									alt="facebook icon"
 								/>
 							</Link>
-							<Link href="https://www.linkedin.com/in/ruby-interiors-ke-2420a7211/?originalSubdomain=ke">
+							<Link
+								href="https://www.linkedin.com/in/ruby-interiors-ke-2420a7211/?originalSubdomain=ke"
+								target="_blank"
+							>
 								<Image
 									src={linkedin}
 									className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
 									alt="linkedin icon"
 								/>
 							</Link>
-							<Link href="https://www.instagram.com/rubyinteriors.co.ke/">
+							<Link
+								href="https://www.instagram.com/rubyinteriors.co.ke/"
+								target="_blank"
+							>
 								<Image
 									src={instagram}
 									className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
 									alt="instagram icon"
 								/>
 							</Link>
-							<Link href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw">
+							<Link
+								href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw"
+								target="_blank"
+							>
 								<Image
 									src={youtube}
 									className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
