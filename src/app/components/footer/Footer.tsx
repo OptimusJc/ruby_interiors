@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import logo from "../../../../public/ruby_logo.webp";
+import logo from "../../../../public/refined_logo.jpeg";
 import whatsapp from "../../../../public/whatsapp.svg";
 import facebook from "../../../../public/facebook.svg";
 import linkedin from "../../../../public/linkedin.svg";
@@ -33,15 +33,15 @@ const Footer = () => {
 					{/* map section */}
 					<div className="basis-1/4 pb-4">
 						<h6 className="font-bold uppercase">location</h6>
-						<p className="text-base py-5 text-maroon-500 text-center lg:text-start">
-							Click on directions icon/view larger map to visit us
+						<p className="text-base p-2 my-3 text-white-100 bg-maroon-500 text-center md:text-start md:font-medium">
+							Click on view larger map to visit us
 						</p>
 
 						<iframe
 							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8271784604617!2d36.81925791528452!3d-1.2771384359777802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f172bbafc8b55%3A0xe5d9d1e3521c17a4!2sParamount%20Plaza!5e0!3m2!1sen!2ske!4v1681106101053!5m2!1sen!2ske"
 							width="600"
 							height="450"
-							className="border-0 w-80 lg:w-96 lg:h-80"
+							className="border-0 w-80 md:h-56 lg:w-96 lg:h-80"
 							loading="lazy"
 							// referrerpolicy="no-referrer-when-downgrade"
 						></iframe>
