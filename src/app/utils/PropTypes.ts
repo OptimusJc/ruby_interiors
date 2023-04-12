@@ -30,14 +30,13 @@ export interface PortfolioType {
 	id?: number;
 	portfolioTitle: string;
 	portfolioText: string;
-	
-	portfolioImage: {
-		data: {
-			attributes: {
-				name: string;
-				url: string;
-			}
-		}
-	}
+	// portfolioImage: {
+	// 	data: {
+	// 		attributes: {
+	// 			name?: string;
+	// 			url?: string;
+	// 		}
+	// 	}
+	// }
 
 }

@@ -1,11 +1,15 @@
-import { PortfolioType } from "@/app/utils/PropTypes";
 import Image from "next/image";
 
-const Portfolio: React.FC<PortfolioType> = ({
+const Portfolio = ({
 	url,
 	portfolioTitle,
 	portfolioText,
 	name,
+}: {
+	url: string;
+	portfolioTitle: string;
+	portfolioText: string;
+	name: string;
 }) => {
 	return (
 		<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
