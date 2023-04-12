@@ -142,7 +142,7 @@ const WindowFilms: React.FC = () => {
 										? finalCurrent.productDescription
 										: current?.productDescription}
 								</p>
-								<h2 className="font-bold text-lg pt-5 pb-3">
+								<h2 className="font-bold text-lg pt-5 pb-3 capitalize">
 									{finalCurrent
 										? finalCurrent.functionTitle
 										: current?.functionTitle}
