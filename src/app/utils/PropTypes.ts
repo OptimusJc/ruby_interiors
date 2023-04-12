@@ -25,3 +25,19 @@ export interface OptionalImages {
 		url: string;
 	}
 }
+
+export interface PortfolioType {
+	id?: number;
+	portfolioTitle: string;
+	portfolioText: string;
+	name: string;
+	url: string;
+	// portfolioImage: {
+	// 	data: {
+	// 		attributes: {
+				
+	// 		}
+	// 	}
+	// }
+
+}
