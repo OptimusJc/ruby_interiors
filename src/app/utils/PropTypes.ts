@@ -19,7 +19,7 @@ export interface Blogs {
 }
 
 export interface OptionalImages {
-	id: number;
+	id: any;
 	attributes: {
 		name: string;
 		url: string;
