@@ -28,15 +28,9 @@ export interface OptionalImages {
 
 export interface PortfolioType {
 	id?: number;
-	portfolioTitle: string;
-	portfolioText: string;
-	portfolioImage: {
-		data: {
-			attributes: {
-				name?: string;
-				url?: string;
-			}
-		}
-	}
-
+	title: string;
+	description: string;
+	image?: any;
+	name: string;
+	url: string;
 }

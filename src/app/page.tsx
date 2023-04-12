@@ -44,7 +44,7 @@ const OPTIONS1: EmblaOptionsType = {
 const Home: React.FC = () => {
 	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
 	const [emblaRef1] = useEmblaCarousel(OPTIONS1);
-	const [portfolios, setPortfolios] = useState([]);
+	const [portfolios, setPortfolios] = useState<PortfolioType[]>([]);
 
 	// let finalBlogs = blogs?.filter((e) => e !== blogs[0]);
 
@@ -273,14 +273,14 @@ const Home: React.FC = () => {
 						{/* overlay card */}
 
 						<Suspense fallback={<div>Loading portfolio images...</div>}>
-							{portfolios.map((portfolio: PortfolioType) => {
+							{portfolios.map((portfolio) => {
 								return (
 									<Portfolio
 										key={portfolio.id}
-										name={portfolio.portfolioImage.data.attributes.name}
-										url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.portfolioImage.data.attributes.url}`}
-										portfolioText={portfolio.portfolioText}
-										portfolioTitle={portfolio.portfolioTitle}
+										name={portfolio.image.data.attributes.name}
+										url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
+										description={portfolio.description}
+										title={portfolio.title}
 									/>
 								);
 							})}

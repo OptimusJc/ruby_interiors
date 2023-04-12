@@ -1,16 +1,7 @@
+import { PortfolioType } from "@/app/utils/PropTypes";
 import Image from "next/image";
 
-const Portfolio = ({
-	url,
-	portfolioTitle,
-	portfolioText,
-	name,
-}: {
-	url: string;
-	portfolioTitle: string;
-	portfolioText: string;
-	name: string;
-}) => {
+const Portfolio = ({ title, description, url, name }: PortfolioType) => {
 	return (
 		<div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
 			{/* card head  */}
@@ -25,8 +16,8 @@ const Portfolio = ({
 
 			{/* card body */}
 			<div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
-				<h4 className="font-bold text-base xl:text-xl">{portfolioTitle}</h4>
-				<p className="text-sm py-3">{portfolioText}</p>
+				<h4 className="font-bold text-base xl:text-xl">{title}</h4>
+				<p className="text-sm py-3">{description}</p>
 			</div>
 		</div>
 	);
