@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import useEmblaCarousel, { EmblaOptionsType } from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import styles from "./home.module.css";
+// import styles from "./home.module.css";
 
 // client logos and background images
 import hero_image from "../../public/desktop_hero.jpg";
-import image1 from "../../public/wallpaper.jpg";
+import aside_hero_image from "../../public/hero-image.jpeg";
 import kenya_orient from "../../public/client_logos/kenya_orient.png";
 import b_arcade from "../../public/client_logos/logo.png";
 import design40 from "../../public/client_logos/design40.png";
@@ -51,56 +51,58 @@ const OPTIONS1: EmblaOptionsType = {
 	loop: true,
 };
 
-const Home = () => {
+const Home: React.FC = () => {
 	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
 	const [emblaRef1] = useEmblaCarousel(OPTIONS1);
 	const [blogs, setBlogs] = useState<Blogs[]>([]);
 
-	const fetchBlogs = async () => {
-		const res = await fetch(
-			"http://rubyinteriors.co.ke/wp-json/wp/v2/posts?_fields=id,date,slug,title,content,excerpt,status"
-		);
-		const blogs = await res.json();
-		setBlogs(blogs);
-	};
-	useEffect(() => {
-		fetchBlogs();
-	}, []);
-
 	let finalBlogs = blogs?.filter((e) => e !== blogs[0]);
 
-	if (!blogs.length) {
-		<div>Loading blogs</div>;
-	}
+	// if (!blogs.length) {
+	// 	<div>Loading blogs</div>;
+	// }
+
+	// const fetchBlogs = async () => {
+	// 	try {
+	// 		const res = await fetch("http://rubyinteriors.co.ke/wp-json/wp/v2/posts");
+	// 		const blogs = await res.json();
+	// 		setBlogs(blogs);
+	// 	} catch (error) {
+	// 		console.log(error);
+	// 	}
+	// };
+	// useEffect(() => {
+	// 	fetchBlogs();
+	// }, []);
 
 	return (
 		<main>
 			{/* hero section */}
 			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat">
 				<div className="container">
-					<div
-						className={[
-							styles.hero_section,
-							"md:flex md:flex-row md:items-center md:justify-around md:px-10 xl:py-20",
-						].join(" ")}
-					>
-						<div className={[styles.heroText, "py-6 px-2"].join(" ")}>
+					<div className="md:flex md:flex-row md:items-center md:justify-around md:px-10 md:py-14 xl:py-20">
+						<div className="py-6 px-2">
 							<h1 className="text-2xl font-bold lg:text-4xl">
-								Transform your home
+								Transform your space
 							</h1>
 							<p className="text-sm py-2 pb-8 md:w-4/6">
-								Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt
-								culpa distinctio reiciendis pariatur molestiae eaque harum.
+								Our designs must inspire and elevate the hearts and minds of all
+								those who lay eyes on it
 							</p>
 							<Link
 								href="quotes"
-								className="font-medium capitalize rounded-sm p-3 md:p-2 text-sm bg-maroon-500 text-white-100"
+								className="font-medium capitalize rounded-sm p-4 text-sm md:p-3 lg:p-4 bg-maroon-500 text-white-100"
 							>
 								Request Quote
 							</Link>
 						</div>
-						<div className={[styles.hero_image, "py-6 lg:py-auto"].join(" ")}>
-							<Image src={image1} alt="Wallpaper Image" />
+						<div className="py-6 md:w-full lg:w-auto lg:py-auto">
+							<Image
+								src={aside_hero_image}
+								width={500}
+								height={500}
+								alt="Wallpaper Image"
+							/>
 						</div>
 					</div>
 				</div>
@@ -109,7 +111,7 @@ const Home = () => {
 			<div className="pt-12">
 				<div className="container">
 					<div className="intro md:flex md:justify-center">
-						<p className="text-lg font-semibold py-10 italic text-center md:w-72 border-y-2 lg:w-80">
+						<p className="text-lg font-semibold py-10 italic  border-y-2 text-center md:w-72 md:text-base lg:text-lg lg:w-80">
 							Ruby Interiors offers high-quality, beautiful, and affordable
 							decor options for your home. We believe that every home deserves
 							to have a facelift.
@@ -124,12 +126,7 @@ const Home = () => {
 						Products & Services
 					</h3>
 
-					<div
-						className={[
-							"md:flex md:flex-wrap md:justify-around",
-							styles.cards,
-						].join(" ")}
-					>
+					<div className="md:flex md:flex-wrap md:justify-around">
 						{/* card  */}
 						<Link href="window-blinds" className="mt-6 md:w-52 lg:w-80 xl:w-96">
 							<div>
@@ -264,7 +261,7 @@ const Home = () => {
 			</div>
 			<div>
 				<FloatingWhatsApp
-					phoneNumber="+254 722 855 529"
+					phoneNumber="+254 797 982 789"
 					accountName="Ruby Interiors"
 				/>
 			</div>
@@ -445,21 +442,23 @@ const Home = () => {
 
 						<div className="mt-6">
 							<div className="embla overflow-hidden" ref={emblaRef1}>
-								{/* <Suspense fallback={<div>Loadig blogs...</div>}> */}
 								<div className="embla__container flex">
-									{finalBlogs?.map((blog) => {
+									<Suspense fallback={<div>Loadig blogs...</div>}>
+										{/* {finalBlogs?.map((blog) => {
 										return (
-											<Blog
-												key={blog.id}
-												title={blog.title.rendered}
-												// rendered={blog.title.rendered}
-												date={blog.date}
-												excerpt={blog.excerpt.rendered}
-											/>
-										);
-									})}
+											<div key={blog.id}>
+													<Blog
+														key={blog.id}
+														title={blog.title.rendered}
+														// rendered={blog.title.rendered}
+														date={blog.date}
+														excerpt={blog.excerpt.rendered}
+													/>
+													</div>
+													);
+												})} */}
+									</Suspense>
 								</div>
-								{/* </Suspense> */}
 							</div>
 						</div>
 					</div>
