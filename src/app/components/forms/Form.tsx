@@ -1,11 +1,16 @@
 "use client";
-import { useFormik, ErrorMessage } from "formik";
+import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRef } from "react";
 import emailjs from "@emailjs/browser";
 
-const BasicForm = ({ button_name }) => {
-	const form = useRef();
+type BasicFormProps = {
+	title: string;
+};
+
+const BasicForm: React.FC<BasicFormProps> = (props) => {
+	const { title } = props;
+	const form = useRef<HTMLFormElement | string>("");
 
 	const formik = useFormik({
 		initialValues: {
@@ -193,7 +198,7 @@ const BasicForm = ({ button_name }) => {
 					type="submit"
 					className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 w-full md:w-72"
 				>
-					{button_name}
+					{title}
 				</button>
 			</div>
 		</form>

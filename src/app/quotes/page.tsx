@@ -12,7 +12,7 @@ const Quotes = () => {
 					</div>
 
 					{/* forms  */}
-					<Form button_name="Request Quote" />
+					<Form title="Request Quote" />
 				</div>
 			</div>
 		</div>
