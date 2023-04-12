@@ -11,7 +11,7 @@ const Button: FC<{
 		<Link
 			href={url}
 			className={[
-				"font-medium capitalize rounded-sm p-3 md:p-2",
+				"font-medium capitalize rounded-sm p-3 text-sm md:p-2 lg:p-4  hover:bg-maroon-200 active:bg-maroon-500 focus:bg-maroon-500",
 				className,
 			].join(" ")}
 			onClick={onClick}

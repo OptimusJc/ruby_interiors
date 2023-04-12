@@ -19,7 +19,7 @@ const TopHeader = () => {
 		<div className="container">
 			<div className="flex flex-row justify-between md:items-center">
 				{/* top header contacts */}
-				<div className="hidden md:block">
+				<div className="hidden md:block md:w-52 lg:w-auto">
 					<p className="text-xs lg:text-sm">
 						<span className={styles.span}>call us: </span>
 						<a href="tel:+254791333689">+254791333689</a> |{" "}
@@ -49,7 +49,7 @@ const TopHeader = () => {
 					<Button
 						url="quotes"
 						title="request quote"
-						className="border-maroon-500 border-2 text-xs text-maroon-500 md:hidden"
+						className="border-maroon-500 border-2 text-xs text-maroon-500 md:mr-5 lg:hidden"
 						onClick={() => setActive(!active)}
 					/>
 
@@ -135,12 +135,12 @@ const TopHeader = () => {
 				className={`${active ? "" : "hidden"}
 					md:block h-screen flex flex-col justify-between md:h-auto md:flex-row md:justify-start`}
 			>
-				<ul className="py-7 px-2 md:flex md:justify-between w-full md:py-1 lg:py-3">
+				<ul className="py-7 px-2 w-full md:px-0 md:flex md:justify-between md:py-1 lg:py-3">
 					<li className="py-2">
 						<Button
 							url="/"
 							title="Home"
-							className="text-sm md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100"
+							className="md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
 					</li>
@@ -148,7 +148,7 @@ const TopHeader = () => {
 						<Button
 							url="wallpapers"
 							title="Wallpapers"
-							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
 					</li>
@@ -156,7 +156,7 @@ const TopHeader = () => {
 						<Button
 							url="window-blinds"
 							title="Window Blinds"
-							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
 					</li>
@@ -164,7 +164,7 @@ const TopHeader = () => {
 						<Button
 							url="window-films"
 							title="Window Films"
-							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
 					</li>
@@ -172,7 +172,7 @@ const TopHeader = () => {
 						<Button
 							url="wall-murals"
 							title="wall-murals"
-							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
 					</li>
@@ -180,23 +180,31 @@ const TopHeader = () => {
 						<Button
 							url="contact-paper"
 							title="Contact Paper"
-							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
 					</li>
 					<li className="py-2">
+						<Button
+							url="carpets"
+							title="Carpets"
+							className="md:focus:bg-maroon-500 md:focus:text-white-100"
+							onClick={() => setActive(!active)}
+						/>
+					</li>
+					<li className="py-2 md:hidden lg:block">
 						<Button
 							url="contact"
 							title="Contact Us"
-							className="text-sm md:focus:bg-maroon-500 md:focus:text-white-100"
+							className=" md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
 					</li>
-					<li className="py-2">
+					<li className="py-2 md:hidden lg:block">
 						<Button
 							title="Request Quotes"
 							url="quotes"
-							className="text-sm text-maroon-500 border-b-2 border-maroon-500 md:focus:bg-maroon-500 md:focus:text-white-100"
+							className="text-maroon-500 border-b-2 border-maroon-500 md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
 					</li>
