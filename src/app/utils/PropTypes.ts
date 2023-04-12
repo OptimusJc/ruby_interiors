@@ -6,6 +6,7 @@ export interface Product {
 	functionTitle: string;
 	functionDescription: string;
     image: any;
+	optionalImages?: string[];
 }
 export interface Blogs {
 	title: any;
@@ -15,4 +16,12 @@ export interface Blogs {
 	content?: any;
 	id?: number;
 	status?: string;
+}
+
+export interface OptionalImages {
+	id: number;
+	attributes: {
+		name: string;
+		url: string;
+	}
 }
