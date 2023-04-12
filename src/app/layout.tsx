@@ -32,6 +32,7 @@ export default function RootLayout({
 			<body className="bg-white-100">
 				<Header />
 				{children}
+
 				<Footer />
 			</body>
 		</html>
