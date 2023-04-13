@@ -19,7 +19,7 @@ const Blogs = async () => {
 			</h1>
 
 			<div className="md:flex md:flex-wrap justify-around">
-				{blogs.map((blog) => {
+				{blogs.map((blog: any) => {
 					const par1 = "<p>";
 					const par2 = "</p>";
 					const hellip = "[&hellip;]";
