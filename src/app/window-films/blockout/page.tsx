@@ -87,7 +87,7 @@ const BlockoutProtection: React.FC = () => {
 						<li>
 							<Link
 								href="window-films"
-								className="px-4 py-1 border-r-2 bg-maroon-200 lg:px-6 lg:py-2"
+								className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
 							>
 								Frosted Films
 							</Link>
@@ -95,7 +95,7 @@ const BlockoutProtection: React.FC = () => {
 						<li>
 							<Link
 								href="window-films/partial"
-								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2"
+								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Partial Privacy
 							</Link>
@@ -103,7 +103,7 @@ const BlockoutProtection: React.FC = () => {
 						<li>
 							<Link
 								href="window-films/solar"
-								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2"
+								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Solar Protection
 							</Link>
@@ -111,7 +111,7 @@ const BlockoutProtection: React.FC = () => {
 						<li>
 							<Link
 								href="window-films/blockout"
-								className="px-4 py-1 lg:px-6 lg:py-2"
+								className="px-4 py-1 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Blockout Protection
 							</Link>
