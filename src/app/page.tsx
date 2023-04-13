@@ -26,7 +26,7 @@ import Blog from "./components/blog/Blog";
 import testimonies from "./components/testimonial/testimony.json";
 
 import { Suspense, useEffect, useState } from "react";
-import { PortfolioType } from "./utils/PropTypes";
+import { Blogs, PortfolioType } from "./utils/PropTypes";
 import Portfolio from "./components/portfolio/Portfolio";
 
 const OPTIONS: EmblaOptionsType = {
@@ -43,27 +43,28 @@ const OPTIONS1: EmblaOptionsType = {
 
 const Home: React.FC = () => {
 	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
-	const [emblaRef1] = useEmblaCarousel(OPTIONS1);
+	const [emblaRef1] = useEmblaCarousel(OPTIONS);
+	const [blogs, setBlogs] = useState<Blogs[]>([]);
 	const [portfolios, setPortfolios] = useState<PortfolioType[]>([]);
 
-	// let finalBlogs = blogs?.filter((e) => e !== blogs[0]);
+	let finalBlogs = blogs?.filter((e) => e !== blogs[0]);
 
-	// if (!blogs.length) {
-	// 	<div>Loading blogs</div>;
-	// }
+	if (!blogs.length) {
+		<div>Loading blogs</div>;
+	}
 
-	// const fetchBlogs = async () => {
-	// 	try {
-	// 		const res = await fetch("http://rubyinteriors.co.ke/wp-json/wp/v2/posts");
-	// 		const blogs = await res.json();
-	// 		setBlogs(blogs);
-	// 	} catch (error) {
-	// 		console.log(error);
-	// 	}
-	// };
-	// useEffect(() => {
-	// 	fetchBlogs();
-	// }, []);
+	const fetchBlogs = async () => {
+		try {
+			const res = await fetch("http://rubyinteriors.co.ke/wp-json/wp/v2/posts");
+			const blogs = await res.json();
+			setBlogs(blogs);
+		} catch (error) {
+			console.log(error);
+		}
+	};
+	useEffect(() => {
+		fetchBlogs();
+	}, []);
 
 	const fetchPortfolio = async () => {
 		try {
@@ -368,19 +369,26 @@ const Home: React.FC = () => {
 							<div className="embla overflow-hidden" ref={emblaRef1}>
 								<div className="embla__container flex">
 									<Suspense fallback={<div>Loadig blogs...</div>}>
-										{/* {finalBlogs?.map((blog) => {
-										return (
-											<div key={blog.id}>
-													<Blog
-														key={blog.id}
-														title={blog.title.rendered}
-														// rendered={blog.title.rendered}
-														date={blog.date}
-														excerpt={blog.excerpt.rendered}
-													/>
-													</div>
-													);
-												})} */}
+										{finalBlogs?.map((blog) => {
+											const par1 = "<p>";
+											const par2 = "</p>";
+											const hellip = "[&hellip;]";
+
+											const parFiltered1 = blog.excerpt.rendered.replace(
+												par1,
+												""
+											);
+											const parFiltered2 = parFiltered1.replace(par2, "");
+											const finalBlogExcerpt = parFiltered2.replace(hellip, "");
+											return (
+												<Blog
+													key={blog.id}
+													title={blog.title.rendered}
+													date={blog.date}
+													excerpt={finalBlogExcerpt}
+												/>
+											);
+										})}
 									</Suspense>
 								</div>
 							</div>

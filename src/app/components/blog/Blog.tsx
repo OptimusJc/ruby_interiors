@@ -27,13 +27,13 @@ const Blog = ({ title, date, excerpt }: Blogs) => {
 					<span>{date}</span>
 				</p>
 				<p className="text-sm pt-3 pb-6">{excerpt.replace(/\"/g, "")}</p>
-				<Link
+				{/* <Link
 					title="Read More"
 					href={`/blogs/${title}`}
 					className="border-b-2 border-maroon-500 text-maroon-500 pb-1"
 				>
 					Read More{" "}
-				</Link>
+				</Link> */}
 			</div>
 		</div>
 	);
