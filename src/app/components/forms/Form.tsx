@@ -1,16 +1,28 @@
 "use client";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useRef } from "react";
-import emailjs from "@emailjs/browser";
+import axios from "axios";
+import { useState } from "react";
 
 type BasicFormProps = {
 	title: string;
 };
 
+type Email = {
+	message: string;
+	contact: string;
+	email: string;
+	firstName: string;
+	lastName: string;
+};
+
 const BasicForm: React.FC<BasicFormProps> = (props) => {
 	const { title } = props;
-	const form = useRef<HTMLFormElement | string>("");
+
+	const [responseMessage, setResponseMessage] = useState({
+		isSuccessful: false,
+		message: "",
+	});
 
 	const formik = useFormik({
 		initialValues: {
@@ -31,31 +43,57 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 				.required("Required"),
 			message: Yup.string().required("Message cannot be empty"),
 		}),
-		onSubmit: (values) => {
+		onSubmit: async (values) => {
 			console.log(JSON.stringify(values, null, 2));
-			const value = JSON.stringify(values, null, 2);
 
-			emailjs
-				.sendForm(
-					"service_pe5a9ba",
-					"template_nk00mha",
-					form.current,
-					"g8my1uBmUgFUxFi8-"
-				)
-				.then(
-					(result) => {
-						console.log(result.text);
-					},
-					(error) => {
-						console.log(error.text);
-					}
+			try {
+				const req = await sendEmail(
+					values.email,
+					values.firstName,
+					values.lastName,
+					values.contact,
+					values.message
 				);
+				if (req.status === 250) {
+					setResponseMessage({
+						isSuccessful: true,
+						message: "Thank you for your message.",
+					});
+				}
+			} catch (e) {
+				console.log(e);
+				setResponseMessage({
+					isSuccessful: false,
+					message: "Oops something went wrong. Please try again.",
+				});
+			}
 		},
 	});
 
+	console.log(responseMessage);
+
+	const sendEmail = async (
+		email: string,
+		firstName: string,
+		lastName: string,
+		message: string,
+		contact: string
+	) => {
+		return axios({
+			method: "post",
+			url: "/api/hello",
+			data: {
+				email: email,
+				firstName: firstName,
+				lastName: lastName,
+				message: message,
+				contact: contact,
+			},
+		});
+	};
+
 	return (
 		<form
-			ref={form}
 			className="mt-9 md:flex md:flex-col md:justify-center shadow-md shadow-white-200 py-4"
 			action="https://formsubmit.co/otienoj.cruz@gmail.com"
 			method="POST"

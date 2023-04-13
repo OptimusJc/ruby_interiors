@@ -131,7 +131,7 @@ const Contact = () => {
 					</div>
 
 					{/* forms  */}
-					<Form button_name="Send Message" />
+					<Form title="Send Message" />
 				</div>
 			</div>
 		</div>
