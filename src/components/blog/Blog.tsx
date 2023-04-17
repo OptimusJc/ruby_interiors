@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Blogs } from "@/app/utils/PropTypes";
+import { Blogs } from "../../utils/PropTypes";
 
 const Blog = ({ title, date, excerpt }: Blogs) => {
 	return (
