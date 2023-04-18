@@ -355,7 +355,7 @@ const Home: React.FC = () => {
 			</div>
 
 			{/* blog section */}
-			<div className="py-12">
+			{/* <div className="py-12">
 				<div className="container">
 					<div>
 						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Blogs</h3>
@@ -396,7 +396,7 @@ const Home: React.FC = () => {
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> */}
 		</main>
 	);
 };
