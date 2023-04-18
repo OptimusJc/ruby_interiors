@@ -273,19 +273,19 @@ const Home: React.FC = () => {
 					<div className="pb-12 md:flex md:flex-wrap md:justify-around">
 						{/* overlay card */}
 
-						<Suspense fallback={<div>Loading portfolio images...</div>}>
-							{portfolios.map((portfolio) => {
-								return (
-									<Portfolio
-										key={portfolio.id}
-										name={portfolio.image.data.attributes.name}
-										url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
-										description={portfolio.description}
-										title={portfolio.title}
-									/>
-								);
-							})}
-						</Suspense>
+						{/* <Suspense fallback={<div>Loading portfolio images...</div>}> */}
+						{portfolios.map((portfolio) => {
+							return (
+								<Portfolio
+									key={portfolio.id}
+									name={portfolio.image.data.attributes.name}
+									url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
+									description={portfolio.description}
+									title={portfolio.title}
+								/>
+							);
+						})}
+						{/* </Suspense> */}
 					</div>
 				</div>
 			</div>

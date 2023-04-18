@@ -23,6 +23,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/components/layouts/Layout.tsx", "src/components/errorBoundary/ErrorBoundary.js",],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/components/layouts/Layout.tsx", "src/components/errorBoundary/ErrorBoundary.js", "src/components/error/Error.js",],
   "exclude": ["node_modules"]
 }
