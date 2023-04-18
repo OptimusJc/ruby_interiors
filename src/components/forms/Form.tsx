@@ -3,12 +3,19 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { sendContactForm } from "../../../lib/api";
 
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 type BasicFormProps = {
 	title: string;
 };
 
 const BasicForm: React.FC<BasicFormProps> = (props) => {
 	const { title } = props;
+	const notify = () =>
+		toast.success("Successfully Sent!", {
+			position: toast.POSITION.TOP_CENTER,
+		});
 
 	const formik = useFormik({
 		enableReinitialize: true,
@@ -32,10 +39,9 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 			message: Yup.string().required("Message cannot be empty"),
 		}),
 		onSubmit: async (values, { resetForm }) => {
-			console.log(JSON.stringify(values, null, 2));
-
 			try {
 				await sendContactForm(values);
+				notify();
 				resetForm({
 					values: {
 						firstName: "",
@@ -198,6 +204,7 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 				>
 					{title}
 				</button>
+				<ToastContainer />
 			</div>
 		</form>
 	);
