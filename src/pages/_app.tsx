@@ -1,11 +1,23 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
-import RootLayout from "@/components/layouts/Layout";
+import { Poppins } from "next/font/google";
+
+const poppins = Poppins({
+	weight: ["400", "700"],
+	subsets: ["latin"],
+});
 
 export default function App({ Component, pageProps }: AppProps) {
 	return (
-		<RootLayout>
-			<Component {...pageProps} />
-		</RootLayout>
+		<>
+			<style jsx global>
+				{`
+					html {
+						font-family: ${poppins.style.fontFamily};
+					}
+				`}
+			</style>
+			<Component {...pageProps} />;
+		</>
 	);
 }
