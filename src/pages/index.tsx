@@ -29,8 +29,6 @@ import { Suspense, useEffect, useState } from "react";
 import { Blogs, PortfolioType } from "../utils/PropTypes";
 import Portfolio from "../components/portfolio/Portfolio";
 
-import { FloatingWhatsApp } from "react-floating-whatsapp";
-
 const OPTIONS: EmblaOptionsType = {
 	slidesToScroll: 2,
 	containScroll: "trimSnaps",

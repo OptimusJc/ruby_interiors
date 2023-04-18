@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,7 +7,6 @@ import facebook from "../../../public/facebook.svg";
 import linkedin from "../../../public/linkedin.svg";
 import youtube from "../../../public/youtube.svg";
 import instagram from "../../../public/instagram.svg";
-import { FloatingWhatsApp } from "react-floating-whatsapp";
 
 const Footer = () => {
 	const lat = -1.27707;
@@ -19,14 +16,8 @@ const Footer = () => {
 	};
 
 	return (
-		<div className="pt-5">
+		<div>
 			<div className="container">
-				<div>
-					<FloatingWhatsApp
-						phoneNumber="+254 797 982 789"
-						accountName="Ruby Interiors"
-					/>
-				</div>
 				<div className="md:flex md:justify-between">
 					<div className="basis-1/4 mb-4">
 						<Image src={logo} alt="footer logo" className="w-40" />
@@ -37,7 +28,7 @@ const Footer = () => {
 							functional and aesthetically appealing manner.
 						</p>
 					</div>
-					{/* map section */}
+
 					<div className="basis-1/4 pb-4">
 						<h6 className="font-bold uppercase">location</h6>
 						<p className="text-base p-2 my-3 text-white-100 bg-maroon-500 text-center md:text-start md:font-medium">
@@ -50,9 +41,11 @@ const Footer = () => {
 							height="450"
 							className="border-0 w-80 md:h-56 lg:w-96 lg:h-80"
 							loading="lazy"
+							title="google maps"
+							// referrerpolicy="no-referrer-when-downgrade"
 						></iframe>
 					</div>
-					{/* site links */}
+
 					<div className="basis-1/4 pb-4">
 						<h6 className="font-bold uppercase mb-3">site links</h6>
 						<ul className="text-sm mb-4">
@@ -95,10 +88,11 @@ const Footer = () => {
 							visits with samples.
 						</p>
 					</div>
-					{/* icons section */}
+
 					<div className="md:flex md:justify-between lg:justify-around">
 						<a
 							href="#"
+							target="_blank"
 							className="inline-flex justify-between items-center"
 							onClick={showInMapClicked}
 						>
@@ -191,12 +185,11 @@ const Footer = () => {
 						</div>
 					</div>
 
-					{/* white part of footer  */}
 					<div className="p-8 mt-4 text-maroon-500 bg-white-100 flex flex-col items-center">
 						<p className="font-medium text-center">
 							<span>&copy;2023</span>rubyinteriors.co.ke. All rights reserved
 						</p>
-						{/* link section  */}
+
 						<div className="flex justify-around w-48 mt-4 md:flex lg:w-44">
 							<Link href="https://wa.me/+254791333689" target="_blank">
 								<Image

@@ -72,4 +72,7 @@ const postStk = async (req, res) => {
 		});
 };
 
+createToken();
+// postStk();
+
 // module.exports = { createToken, postStk };

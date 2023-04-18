@@ -1,4 +1,4 @@
-import { PortfolioType } from "@/app/utils/PropTypes";
+import { PortfolioType } from "../../utils/PropTypes";
 import Image from "next/image";
 
 const Portfolio = ({ title, description, url, name }: PortfolioType) => {
