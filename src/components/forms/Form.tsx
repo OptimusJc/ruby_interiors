@@ -11,6 +11,7 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 	const { title } = props;
 
 	const formik = useFormik({
+		enableReinitialize: true,
 		initialValues: {
 			firstName: "",
 			lastName: "",
@@ -30,11 +31,21 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 				.required("Required"),
 			message: Yup.string().required("Message cannot be empty"),
 		}),
-		onSubmit: async (values) => {
+		onSubmit: async (values, { resetForm }) => {
 			console.log(JSON.stringify(values, null, 2));
 
 			try {
 				await sendContactForm(values);
+				resetForm({
+					values: {
+						firstName: "",
+						lastName: "",
+						email: "",
+						contact: "",
+						message: "",
+						subject: "",
+					},
+				});
 			} catch (error) {
 				console.log(error);
 			}
