@@ -273,19 +273,19 @@ const Home: React.FC = () => {
 					<div className="pb-12 md:flex md:flex-wrap md:justify-around">
 						{/* overlay card */}
 
-						{/* <Suspense fallback={<div>Loading portfolio images...</div>}> */}
-						{portfolios.map((portfolio) => {
-							return (
-								<Portfolio
-									key={portfolio.id}
-									name={portfolio.image.data.attributes.name}
-									url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
-									description={portfolio.description}
-									title={portfolio.title}
-								/>
-							);
-						})}
-						{/* </Suspense> */}
+						<Suspense fallback={<div>Loading portfolio images...</div>}>
+							{portfolios.map((portfolio) => {
+								return (
+									<Portfolio
+										key={portfolio.id}
+										name={portfolio.image.data.attributes.name}
+										url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
+										description={portfolio.description}
+										title={portfolio.title}
+									/>
+								);
+							})}
+						</Suspense>
 					</div>
 				</div>
 			</div>
@@ -369,28 +369,28 @@ const Home: React.FC = () => {
 						<div className="mt-6">
 							<div className="embla overflow-hidden" ref={emblaRef1}>
 								<div className="embla__container flex">
-									{/* <Suspense fallback={<div>Loadig blogs...</div>}> */}
-									{finalBlogs?.map((blog) => {
-										const par1 = "<p>";
-										const par2 = "</p>";
-										const hellip = "[&hellip;]";
+									<Suspense fallback={<div>Loadig blogs...</div>}>
+										{finalBlogs?.map((blog) => {
+											const par1 = "<p>";
+											const par2 = "</p>";
+											const hellip = "[&hellip;]";
 
-										const parFiltered1 = blog.excerpt.rendered.replace(
-											par1,
-											""
-										);
-										const parFiltered2 = parFiltered1.replace(par2, "");
-										const finalBlogExcerpt = parFiltered2.replace(hellip, "");
-										return (
-											<Blog
-												key={blog.id}
-												title={blog.title.rendered}
-												date={blog.date}
-												excerpt={finalBlogExcerpt}
-											/>
-										);
-									})}
-									{/* </Suspense> */}
+											const parFiltered1 = blog.excerpt.rendered.replace(
+												par1,
+												""
+											);
+											const parFiltered2 = parFiltered1.replace(par2, "");
+											const finalBlogExcerpt = parFiltered2.replace(hellip, "");
+											return (
+												<Blog
+													key={blog.id}
+													title={blog.title.rendered}
+													date={blog.date}
+													excerpt={finalBlogExcerpt}
+												/>
+											);
+										})}
+									</Suspense>
 								</div>
 							</div>
 						</div>
