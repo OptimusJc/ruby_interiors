@@ -145,7 +145,7 @@ const TopHeader = () => {
 					</li>
 					<li className="py-2">
 						<Button
-							url="wallpapers"
+							url="/wallpapers"
 							title="Wallpapers"
 							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
@@ -153,7 +153,7 @@ const TopHeader = () => {
 					</li>
 					<li className="py-2">
 						<Button
-							url="window-blinds"
+							url="/window-blinds"
 							title="Window Blinds"
 							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
@@ -161,7 +161,7 @@ const TopHeader = () => {
 					</li>
 					<li className="py-2">
 						<Button
-							url="window-films"
+							url="/window-films"
 							title="Window Films"
 							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
@@ -169,7 +169,7 @@ const TopHeader = () => {
 					</li>
 					<li className="py-2">
 						<Button
-							url="wall-murals"
+							url="/wall-murals"
 							title="wall-murals"
 							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
@@ -177,7 +177,7 @@ const TopHeader = () => {
 					</li>
 					<li className="py-2">
 						<Button
-							url="contact-paper"
+							url="/contact-paper"
 							title="Contact Paper"
 							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
@@ -185,7 +185,7 @@ const TopHeader = () => {
 					</li>
 					<li className="py-2">
 						<Button
-							url="carpets"
+							url="/carpets"
 							title="Carpets"
 							className="md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
@@ -193,7 +193,7 @@ const TopHeader = () => {
 					</li>
 					<li className="py-2 md:hidden lg:block">
 						<Button
-							url="contact"
+							url="/contact"
 							title="Contact Us"
 							className=" md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
@@ -201,8 +201,8 @@ const TopHeader = () => {
 					</li>
 					<li className="py-2 md:hidden lg:block">
 						<Button
+							url="/quotes"
 							title="Request Quotes"
-							url="quotes"
 							className="text-maroon-500 border-b-2 border-maroon-500 md:focus:bg-maroon-500 md:focus:text-white-100"
 							onClick={() => setActive(!active)}
 						/>
