@@ -5,7 +5,7 @@ import Loading from "../../components/loading/Loading";
 import { Blogs } from "@/utils/PropTypes";
 import { GetStaticProps } from "next";
 
-const BlogPosts: React.FC<Blogs> = ({ blogs }) => {
+const BlogPosts: React.FC = ({ blogs }: any) => {
 	return (
 		<div className="p-3">
 			<h1 className="font-bold text-4xl text-center mb-5">
