@@ -1,7 +1,7 @@
 import Footer from "../footer/Footer";
 import Header from "../header/Header";
 
-const Layout = ({ children }) => {
+const Layout = ({ children }: { children: any }) => {
 	return (
 		<div>
 			<Header />
