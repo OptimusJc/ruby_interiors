@@ -7,6 +7,7 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
+import globalPayment from "../../utils/globalPayment";
 
 const responsive = {
 	desktop: {
@@ -30,6 +31,7 @@ const WindowFilms: React.FC = () => {
 	const [products, setProducts] = useState<any[]>([]);
 	const [finalCurrent, setFinalCurrent] = useState<Product>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
+	const [count, setCount] = useState<number>(1);
 
 	const fetchProducts = async () => {
 		try {
@@ -78,6 +80,18 @@ const WindowFilms: React.FC = () => {
 		setProductListFinal(list);
 		setFinalCurrent(current);
 	};
+
+	const inc = () => {
+		setCount(count + 1);
+		console.log("Clicked");
+	};
+
+	const dec = () => {
+		setCount(count - 1);
+		console.log("clicked");
+	};
+
+	console.log(count);
 
 	return (
 		<div>
@@ -169,11 +183,17 @@ const WindowFilms: React.FC = () => {
 								{/* counter and button */}
 								<div className="flex justify-between items-center">
 									<div className="font-bold lg:mr-12">
-										<button className="rounded-2xl p-5 shadow-lg shadow-maroon-200">
+										<button
+											className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
+											onClick={(e) => console.log(e)}
+										>
 											-
 										</button>
-										<span className="p-4">1</span>
-										<button className="rounded-2xl p-5 shadow-lg shadow-maroon-200">
+										<span className="p-4">{count}</span>
+										<button
+											className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
+											onClick={inc}
+										>
 											+
 										</button>
 									</div>

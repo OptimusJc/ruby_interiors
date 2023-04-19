@@ -83,6 +83,32 @@ const Wallpapers: React.FC = () => {
 		<div>
 			<div className="container text-sm">
 				<div>
+					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
+						<li>
+							<Link
+								href="/wallpapers"
+								className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
+							>
+								Standard
+							</Link>
+						</li>
+						<li>
+							<Link
+								href="/wallpapers/discounted"
+								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
+							>
+								Discounted
+							</Link>
+						</li>
+						<li>
+							<Link
+								href="/wallpapers/premium"
+								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
+							>
+								Premium
+							</Link>
+						</li>
+					</ul>
 					<Suspense fallback={<div>Data not found!</div>}>
 						<div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
 							<div className="w-full h-full relative">
@@ -147,23 +173,24 @@ const Wallpapers: React.FC = () => {
 							<Carousel
 								ssr
 								partialVisbile
+								// deviceType={deviceType}
 								itemClass="image-item"
 								responsive={responsive}
 								className="bg-white-200"
 							>
 								{imageArrayFinal?.length
-									? imageArrayFinal?.map((singleData: OptionalImages) => {
+									? imageArrayFinal?.map((product) => {
 											return (
 												<button
 													type="button"
-													key={singleData.id}
-													title={singleData.attributes.name}
+													key={product.id}
+													title={product.attributes.name}
 													className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${singleData?.attributes.url}`}
-														alt={singleData.id}
+														src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.attributes.url}`}
+														alt={product.id}
 														width={600}
 														height={600}
 													/>

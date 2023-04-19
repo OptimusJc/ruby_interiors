@@ -2,7 +2,8 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { Poppins } from "next/font/google";
-import { FloatingWhatsApp } from "react-floating-whatsapp";
+
+import Layout from "@/components/layout/Layout";
 
 const poppins = Poppins({
 	weight: ["400", "700"],
@@ -21,13 +22,9 @@ export default function App({ Component, pageProps }: AppProps) {
 				`}
 			</style>
 			<div>
-				<Component {...pageProps} />;
-				<div>
-					<FloatingWhatsApp
-						phoneNumber="+254 722 855 529"
-						accountName="Ruby Interiors"
-					/>
-				</div>
+				<Layout>
+					<Component {...pageProps} />;
+				</Layout>
 			</div>
 		</>
 		// </ErrorBoundary>

@@ -1,6 +1,4 @@
 import { Html, Head, Main, NextScript } from "next/document";
-import Header from "../components/header/Header";
-import Footer from "../components/footer/Footer";
 
 export const metadata = {
 	applicationName: "Ruby Interiors Ltd",
@@ -20,10 +18,8 @@ export default function Document() {
 				></meta>
 			</Head>
 			<body>
-				<Header />
 				<Main />
 				<NextScript />
-				<Footer />
 			</body>
 		</Html>
 	);

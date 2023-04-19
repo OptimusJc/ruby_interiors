@@ -86,7 +86,7 @@ const PartialPrivacy: React.FC = () => {
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
 						<li>
 							<Link
-								href="window-films"
+								href="/window-films"
 								className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
 							>
 								Frosted Films
@@ -94,7 +94,7 @@ const PartialPrivacy: React.FC = () => {
 						</li>
 						<li>
 							<Link
-								href="window-films/partial"
+								href="/window-films/partial"
 								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Partial Privacy
@@ -102,7 +102,7 @@ const PartialPrivacy: React.FC = () => {
 						</li>
 						<li>
 							<Link
-								href="window-films/solar"
+								href="/window-films/solar"
 								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Solar Protection
@@ -110,7 +110,7 @@ const PartialPrivacy: React.FC = () => {
 						</li>
 						<li>
 							<Link
-								href="window-films/blockout"
+								href="/window-films/blockout"
 								className="px-4 py-1 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Blockout Protection

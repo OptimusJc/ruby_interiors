@@ -30,6 +30,7 @@ const WindowFilms: React.FC = () => {
 	const [products, setProducts] = useState<any[]>([]);
 	const [finalCurrent, setFinalCurrent] = useState<Product>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
+	const [count, setCount] = useState<number>(1);
 
 	const fetchProducts = async () => {
 		try {
@@ -79,6 +80,14 @@ const WindowFilms: React.FC = () => {
 		setFinalCurrent(current);
 	};
 
+	const increament = () => {
+		return setCount(count + 1);
+	};
+
+	const decreament = () => {
+		return setCount(count - 1);
+	};
+
 	return (
 		<div>
 			<div className="container text-sm">
@@ -86,7 +95,7 @@ const WindowFilms: React.FC = () => {
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
 						<li>
 							<Link
-								href="window-films"
+								href="/window-films"
 								className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
 							>
 								Frosted Films
@@ -94,7 +103,7 @@ const WindowFilms: React.FC = () => {
 						</li>
 						<li>
 							<Link
-								href="window-films/partial"
+								href="/window-films/partial"
 								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Partial Privacy
@@ -102,7 +111,7 @@ const WindowFilms: React.FC = () => {
 						</li>
 						<li>
 							<Link
-								href="window-films/solar"
+								href="/window-films/solar"
 								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Solar Protection
@@ -110,7 +119,7 @@ const WindowFilms: React.FC = () => {
 						</li>
 						<li>
 							<Link
-								href="window-films/blockout"
+								href="/window-films/blockout"
 								className="px-4 py-1 lg:px-6 lg:py-2 focus:bg-maroon-200"
 							>
 								Blockout Protection
@@ -169,11 +178,17 @@ const WindowFilms: React.FC = () => {
 								{/* counter and button */}
 								<div className="flex justify-between items-center">
 									<div className="font-bold lg:mr-12">
-										<button className="rounded-2xl p-5 shadow-lg shadow-maroon-200">
+										<button
+											className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
+											onClick={decreament}
+										>
 											-
 										</button>
-										<span className="p-4">1</span>
-										<button className="rounded-2xl p-5 shadow-lg shadow-maroon-200">
+										<span className="p-4">{count}</span>
+										<button
+											className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
+											onClick={increament}
+										>
 											+
 										</button>
 									</div>
@@ -181,7 +196,7 @@ const WindowFilms: React.FC = () => {
 										className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
 										href="#"
 									>
-										buy now rn{" "}
+										buy now
 									</Link>
 								</div>
 							</div>

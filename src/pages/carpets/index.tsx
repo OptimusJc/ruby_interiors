@@ -86,7 +86,7 @@ const Carpets: React.FC = () => {
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
 						<li>
 							<Link
-								href="carpets/turf"
+								href="/carpets/turf"
 								className="px-4 py-1 border-r-2 bg-maroon-200 lg:px-6 lg:py-2"
 							>
 								Turf Grass
@@ -94,7 +94,7 @@ const Carpets: React.FC = () => {
 						</li>
 						<li>
 							<Link
-								href="carpets/wall-to-wall"
+								href="/carpets/wall-to-wall"
 								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2"
 							>
 								Wall to Wall

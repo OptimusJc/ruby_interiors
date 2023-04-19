@@ -7,6 +7,7 @@ import facebook from "../../../public/facebook.svg";
 import linkedin from "../../../public/linkedin.svg";
 import youtube from "../../../public/youtube.svg";
 import instagram from "../../../public/instagram.svg";
+import { FloatingWhatsApp } from "react-floating-whatsapp";
 
 const Footer = () => {
 	const lat = -1.27707;
@@ -18,6 +19,12 @@ const Footer = () => {
 	return (
 		<div>
 			<div className="container">
+				<div>
+					<FloatingWhatsApp
+						phoneNumber="+254 722 855 529"
+						accountName="Ruby Interiors"
+					/>
+				</div>
 				<div className="md:flex md:justify-between">
 					<div className="basis-1/4 mb-4">
 						<Image src={logo} alt="footer logo" className="w-40" />
