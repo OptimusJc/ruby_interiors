@@ -2,6 +2,10 @@ import { Blogs } from "../../../utils/PropTypes";
 import Link from "next/link";
 
 const BlogPost = ({ article }: { article: Blogs }) => {
+	let content = article.content.rendered.replace(/(<([^>]+)>)/gi, "");
+	let content2 = content.replace(/class="[^"]*elementor[^"]*"/g, "");
+	let content3 = content2.replace(/[^"]*elementor[^"]*="/g, "");
+
 	return (
 		<div>
 			<div className="container">
@@ -12,7 +16,7 @@ const BlogPost = ({ article }: { article: Blogs }) => {
 						</h1>
 
 						<article>
-							<p className="py-2">{article.content.rendered}</p>
+							<p className="py-2">{content3}</p>
 							<Link href="/blogs" className="text-maroon-500 border-b-2 py-1 ">
 								Go back
 							</Link>

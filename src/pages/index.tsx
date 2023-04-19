@@ -5,7 +5,7 @@ import useEmblaCarousel, { EmblaOptionsType } from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 
 // client logos and background images
-import aside_hero_image from "../../public/hero-image.jpeg";
+import aside_hero_image from "../../public/new-hero-image.jpeg";
 import kenya_orient from "../../public/client_logos/kenya_orient.png";
 import b_arcade from "../../public/client_logos/logo.png";
 import design40 from "../../public/client_logos/design40.png";
