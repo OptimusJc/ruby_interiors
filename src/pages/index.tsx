@@ -28,6 +28,7 @@ import testimonies from "../components/testimonial/testimony.json";
 import { Suspense, useEffect, useState } from "react";
 import { Blogs, PortfolioType } from "../utils/PropTypes";
 import Portfolio from "../components/portfolio/Portfolio";
+import Loading from "@/components/loading/Loading";
 
 const OPTIONS: EmblaOptionsType = {
 	slidesToScroll: 2,
@@ -355,7 +356,7 @@ const Home: React.FC = () => {
 			</div>
 
 			{/* blog section */}
-			{/* <div className="py-12">
+			<div className="py-12">
 				<div className="container">
 					<div>
 						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Blogs</h3>
@@ -369,8 +370,8 @@ const Home: React.FC = () => {
 						<div className="mt-6">
 							<div className="embla overflow-hidden" ref={emblaRef1}>
 								<div className="embla__container flex">
-									<Suspense fallback={<div>Loadig blogs...</div>}>
-										{finalBlogs?.map((blog) => {
+									{finalBlogs &&
+										finalBlogs?.map((blog) => {
 											const par1 = "<p>";
 											const par2 = "</p>";
 											const hellip = "[&hellip;]";
@@ -382,21 +383,27 @@ const Home: React.FC = () => {
 											const parFiltered2 = parFiltered1.replace(par2, "");
 											const finalBlogExcerpt = parFiltered2.replace(hellip, "");
 											return (
-												<Blog
-													key={blog.id}
-													title={blog.title.rendered}
-													date={blog.date}
-													excerpt={finalBlogExcerpt}
-												/>
+												<>
+													<Suspense
+														fallback={<Loading content="blogs" />}
+														key={blog.id}
+													>
+														<Blog
+															title={blog.title.rendered}
+															id={blog.id}
+															date={blog.date}
+															excerpt={finalBlogExcerpt}
+														/>
+													</Suspense>
+												</>
 											);
 										})}
-									</Suspense>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div> */}
+			</div>
 		</main>
 	);
 };
