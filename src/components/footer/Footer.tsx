@@ -21,7 +21,7 @@ const Footer = () => {
 			<div className="container">
 				<div>
 					<FloatingWhatsApp
-						phoneNumber="+254 722 855 529"
+						phoneNumber="+254 797 982 789"
 						accountName="Ruby Interiors"
 					/>
 				</div>

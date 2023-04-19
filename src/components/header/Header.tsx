@@ -81,7 +81,7 @@ const Header = () => {
 						</div>
 
 						<div className="hidden w-40 justify-around md:flex lg:w-44">
-							<Link href="https://wa.me/+254791333689" target="_blank">
+							<Link href="https://wa.me/+254797982789" target="_blank">
 								<Image
 									src={whatsapp}
 									className="w-8 md:w-7 lg:w-8 lg:cursor-pointer py-3"
@@ -225,10 +225,7 @@ const Header = () => {
 						</p>
 
 						<div className="flex flex-row pt-4 w-48 justify-around">
-							<Link
-								href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw"
-								target="_blank"
-							>
+							<Link href="https://wa.me/+254797982789" target="_blank">
 								<Image
 									src={whatsapp}
 									className="w-8 lg:w-10"
