@@ -39,7 +39,7 @@ const Wallpapers: React.FC = () => {
 			);
 			const data = await res.json();
 
-			setProducts(data.data[7].attributes.productInfo);
+			setProducts(data.data[11].attributes.productInfo);
 		} catch (err) {
 			console.log(err);
 		}
@@ -115,8 +115,8 @@ const Wallpapers: React.FC = () => {
 								<Image
 									src={
 										finalTemp
-											? `${process.env.NEXT_PUBLIC_BASE_URL}${finalTemp?.attributes.url}`
-											: `${process.env.NEXT_PUBLIC_BASE_URL}${products[0]?.image.data.attributes.url}`
+											? `${finalTemp?.attributes.url}`
+											: `${products[0]?.image.data.attributes.url}`
 									}
 									width={600}
 									height={600}
@@ -189,7 +189,7 @@ const Wallpapers: React.FC = () => {
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.attributes.url}`}
+														src={`${product?.attributes.url}`}
 														alt={product.id}
 														width={600}
 														height={600}
@@ -208,7 +208,7 @@ const Wallpapers: React.FC = () => {
 														onClick={buttonHandler}
 													>
 														<Image
-															src={`${process.env.NEXT_PUBLIC_BASE_URL}${singleData?.attributes.url}`}
+															src={`${singleData?.attributes.url}`}
 															alt={singleData.id}
 															width={600}
 															height={600}

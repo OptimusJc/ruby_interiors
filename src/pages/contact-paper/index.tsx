@@ -89,8 +89,8 @@ const WindowFilms: React.FC = () => {
 								<Image
 									src={
 										finalTemp
-											? `${process.env.NEXT_PUBLIC_BASE_URL}${finalTemp?.attributes.url}`
-											: `${process.env.NEXT_PUBLIC_BASE_URL}${products[0]?.image.data.attributes.url}`
+											? `${finalTemp?.attributes.url}`
+											: `${products[0]?.image.data.attributes.url}`
 									}
 									width={600}
 									height={600}
@@ -162,7 +162,7 @@ const WindowFilms: React.FC = () => {
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${singleData?.attributes.url}`}
+														src={`${singleData?.attributes.url}`}
 														alt={singleData.id}
 														width={600}
 														height={600}
@@ -181,7 +181,7 @@ const WindowFilms: React.FC = () => {
 														onClick={buttonHandler}
 													>
 														<Image
-															src={`${process.env.NEXT_PUBLIC_BASE_URL}${singleData?.attributes.url}`}
+															src={`${singleData?.attributes.url}`}
 															alt={singleData.id}
 															width={600}
 															height={600}

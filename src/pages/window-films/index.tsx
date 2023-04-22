@@ -2,11 +2,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
+import ModalContent from "@/components/modal/ModalContent";
 
 const responsive = {
 	desktop: {
@@ -31,6 +33,8 @@ const WindowFilms: React.FC = () => {
 	const [finalCurrent, setFinalCurrent] = useState<Product>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
 	const [count, setCount] = useState<number>(1);
+	const [total, setTotal] = useState<number>(0);
+	const [showModal, setShowModal] = useState<boolean>(false);
 
 	const fetchProducts = async () => {
 		try {
@@ -81,11 +85,20 @@ const WindowFilms: React.FC = () => {
 	};
 
 	const increament = () => {
-		return setCount(count + 1);
+		setCount((count) => count + 1);
 	};
 
 	const decreament = () => {
-		return setCount(count - 1);
+		if (count > 1) {
+			setCount((count) => count - 1);
+		}
+	};
+
+	const getPrice = () => {
+		const result = finalCurrent
+			? finalCurrent.price * count
+			: current.price * count;
+		setTotal(result);
 	};
 
 	return (
@@ -132,8 +145,8 @@ const WindowFilms: React.FC = () => {
 								<Image
 									src={
 										finalCurrent
-											? `${process.env.NEXT_PUBLIC_BASE_URL}${finalCurrent?.image.data.attributes.url}`
-											: `${process.env.NEXT_PUBLIC_BASE_URL}${current?.image.data.attributes.url}`
+											? `${finalCurrent?.image.data.attributes.url}`
+											: `${current?.image.data.attributes.url}`
 									}
 									width={600}
 									height={600}
@@ -175,6 +188,15 @@ const WindowFilms: React.FC = () => {
 										{finalCurrent ? finalCurrent.price : current?.price}
 									</p>
 								</div>
+								<div className="font-bold flex justify-between my-4">
+									<p className="mr-12">Total</p>
+									<p className="text-2xl">
+										<span>ksh</span>
+										{finalCurrent
+											? finalCurrent.price * count
+											: current.price * count}
+									</p>
+								</div>
 								{/* counter and button */}
 								<div className="flex justify-between items-center">
 									<div className="font-bold lg:mr-12">
@@ -192,12 +214,18 @@ const WindowFilms: React.FC = () => {
 											+
 										</button>
 									</div>
-									<Link
+									<button
 										className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
-										href="#"
+										onClick={() => setShowModal(true)}
 									>
 										buy now
-									</Link>
+									</button>
+
+									{showModal &&
+										createPortal(
+											<ModalContent onClose={() => setShowModal(false)} />,
+											document.body
+										)}
 								</div>
 							</div>
 						</div>
@@ -222,7 +250,7 @@ const WindowFilms: React.FC = () => {
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.image.data.attributes.url}`}
+														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
 														width={600}
 														height={600}
@@ -240,7 +268,7 @@ const WindowFilms: React.FC = () => {
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.image.data.attributes.url}`}
+														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
 														width={600}
 														height={600}

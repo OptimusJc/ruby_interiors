@@ -123,8 +123,8 @@ const PartialPrivacy: React.FC = () => {
 								<Image
 									src={
 										finalCurrent
-											? `${process.env.NEXT_PUBLIC_BASE_URL}${finalCurrent?.image.data.attributes.url}`
-											: `${process.env.NEXT_PUBLIC_BASE_URL}${current?.image.data.attributes.url}`
+											? `${finalCurrent?.image.data.attributes.url}`
+											: `${current?.image.data.attributes.url}`
 									}
 									width={600}
 									height={600}
@@ -207,7 +207,7 @@ const PartialPrivacy: React.FC = () => {
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.image.data.attributes.url}`}
+														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
 														width={600}
 														height={600}
@@ -225,7 +225,7 @@ const PartialPrivacy: React.FC = () => {
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.image.data.attributes.url}`}
+														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
 														width={600}
 														height={600}

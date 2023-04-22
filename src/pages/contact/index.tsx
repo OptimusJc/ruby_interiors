@@ -8,6 +8,7 @@ const Contact = () => {
 		window.open("https://maps.google.com?q=" + lat + "," + long);
 	};
 
+	// TODO: contact index 5
 	return (
 		<div className="container">
 			<div className="mx-auto  lg:px-4">

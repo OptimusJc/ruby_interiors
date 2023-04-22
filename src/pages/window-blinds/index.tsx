@@ -7,7 +7,6 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
-import globalPayment from "../../utils/globalPayment";
 
 const responsive = {
 	desktop: {
@@ -27,7 +26,7 @@ const responsive = {
 	},
 };
 
-const WindowFilms: React.FC = () => {
+const WindowBlinds: React.FC = () => {
 	const [products, setProducts] = useState<any[]>([]);
 	const [finalCurrent, setFinalCurrent] = useState<Product>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
@@ -40,7 +39,7 @@ const WindowFilms: React.FC = () => {
 			);
 			const data = await res.json();
 
-			setProducts(data.data[2].attributes.productInfo);
+			setProducts(data.data[7].attributes.productInfo);
 		} catch (err) {
 			console.log(err);
 		}
@@ -66,14 +65,11 @@ const WindowFilms: React.FC = () => {
 		productList.push(current);
 
 		for (let product of productList) {
-			// console.log(product.productTitle);
-
 			if (product.id === Number(e.target.alt)) {
 				let temp = product;
 				current = temp;
 
 				list = productList.filter((e) => e !== product);
-				// console.log(productList);
 			}
 		}
 
@@ -83,15 +79,13 @@ const WindowFilms: React.FC = () => {
 
 	const inc = () => {
 		setCount(count + 1);
-		console.log("Clicked");
 	};
 
 	const dec = () => {
 		setCount(count - 1);
-		console.log("clicked");
 	};
 
-	console.log(count);
+	console.log(finalCurrent);
 
 	return (
 		<div>
@@ -100,34 +94,10 @@ const WindowFilms: React.FC = () => {
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
 						<li>
 							<Link
-								href="window-films"
+								href="/window-blinds/vertical-blinds"
 								className="px-4 py-1 border-r-2 bg-maroon-200 lg:px-6 lg:py-2"
 							>
-								Frosted Films
-							</Link>
-						</li>
-						<li>
-							<Link
-								href="window-films/partial"
-								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2"
-							>
-								Partial Privacy
-							</Link>
-						</li>
-						<li>
-							<Link
-								href="window-films/solar"
-								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2"
-							>
-								Solar Protection
-							</Link>
-						</li>
-						<li>
-							<Link
-								href="window-films/blockout"
-								className="px-4 py-1 lg:px-6 lg:py-2"
-							>
-								Blockout Protection
+								Vertical Blinds
 							</Link>
 						</li>
 					</ul>
@@ -137,14 +107,52 @@ const WindowFilms: React.FC = () => {
 								<Image
 									src={
 										finalCurrent
-											? `${process.env.NEXT_PUBLIC_BASE_URL}${finalCurrent?.image.data.attributes.url}`
-											: `${process.env.NEXT_PUBLIC_BASE_URL}${current?.image.data.attributes.url}`
+											? `${finalCurrent?.image.data.attributes.url}`
+											: `${current?.image.data.attributes.url}`
 									}
 									width={600}
 									height={600}
 									alt="image"
 									className="py-5 lg:py-0 lg:mr-12 xl:max-w-3xl"
 								/>
+								<div className="h-46 w-96 mt-4">
+									<h4 className="font-bold text-lg">Swatches:</h4>
+									<Carousel
+										ssr
+										showDots
+										partialVisbile
+										itemClass="image-item"
+										responsive={responsive}
+										className="bg-white-200"
+									>
+										{finalCurrent
+											? finalCurrent?.swatches?.data.map((product) => {
+													return (
+														<div key={product?.id} className="mx-1">
+															<Image
+																src={`${product?.attributes.url}`}
+																alt={product.id}
+																width={120}
+																height={120}
+															/>
+														</div>
+													);
+											  })
+											: products[0].swatches.data.map((product: any) => {
+													console.log(product);
+													return (
+														<div key={product?.id} className="mx-1">
+															<Image
+																src={`${product?.attributes?.url}`}
+																alt={product.id}
+																width={120}
+																height={120}
+															/>
+														</div>
+													);
+											  })}
+									</Carousel>
+								</div>
 							</div>
 
 							<div className="lg:max-w-xl xl:max-w-2xl">
@@ -201,7 +209,7 @@ const WindowFilms: React.FC = () => {
 										className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
 										href="#"
 									>
-										buy now rn{" "}
+										buy now
 									</Link>
 								</div>
 							</div>
@@ -216,7 +224,7 @@ const WindowFilms: React.FC = () => {
 								responsive={responsive}
 								className="bg-white-200"
 							>
-								{productListFinal?.length
+								{productListFinal.length
 									? productListFinal?.map((product) => {
 											return (
 												<button
@@ -227,7 +235,7 @@ const WindowFilms: React.FC = () => {
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.image.data.attributes.url}`}
+														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
 														width={600}
 														height={600}
@@ -245,7 +253,7 @@ const WindowFilms: React.FC = () => {
 													onClick={buttonHandler}
 												>
 													<Image
-														src={`${process.env.NEXT_PUBLIC_BASE_URL}${product?.image.data.attributes.url}`}
+														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
 														width={600}
 														height={600}
@@ -262,4 +270,4 @@ const WindowFilms: React.FC = () => {
 	);
 };
 
-export default WindowFilms;
+export default WindowBlinds;
