@@ -7,6 +7,7 @@ export interface Product {
 	functionDescription: string;
     image: any;
 	optionalImages?: string[];
+	swatches?: Swatches;
 }
 export interface Blogs {
 	title: any;
@@ -24,6 +25,10 @@ export interface OptionalImages {
 		name: string;
 		url: string;
 	}
+}
+
+export interface Swatches {
+	data: any[];
 }
 
 export interface PortfolioType {

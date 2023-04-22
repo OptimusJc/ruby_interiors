@@ -29,6 +29,7 @@ import { Suspense, useEffect, useState } from "react";
 import { Blogs, PortfolioType } from "../utils/PropTypes";
 import Portfolio from "../components/portfolio/Portfolio";
 import Loading from "@/components/loading/Loading";
+import Requests from "@/utils/Requests";
 
 const OPTIONS: EmblaOptionsType = {
 	slidesToScroll: 2,
@@ -70,7 +71,7 @@ const Home: React.FC = () => {
 	const fetchPortfolio = async () => {
 		try {
 			const res = await fetch(
-				"http://localhost:1337/api/portfolio?populate=deep"
+				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchPortfolio}`
 			);
 			const portfolios = await res.json();
 			setPortfolios(portfolios.data.attributes.portfolioItem);
@@ -78,6 +79,7 @@ const Home: React.FC = () => {
 			console.log(error);
 		}
 	};
+	console.log(portfolios[0]);
 	useEffect(() => {
 		fetchPortfolio();
 	}, []);
@@ -275,12 +277,13 @@ const Home: React.FC = () => {
 						{/* overlay card */}
 
 						{/* <Suspense fallback={<div>Loading portfolio images...</div>}> */}
-						{portfolios.map((portfolio) => {
+						{portfolios?.map((portfolio) => {
 							return (
 								<Portfolio
 									key={portfolio.id}
-									name={portfolio.image.data.attributes.name}
-									url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
+									name={portfolio.image.data?.attributes?.name}
+									// url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
+									url={portfolio.image.data?.attributes?.url}
 									description={portfolio.description}
 									title={portfolio.title}
 								/>

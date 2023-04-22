@@ -27,7 +27,7 @@ const Header = () => {
 							<a href="tel:+254791333689">+254797982789</a>
 							<br />
 							<span>email us: </span>
-							<a href="mailto:info@rubyinteriors.co.ke">
+							<a href="mailto:info@rubyinteriors.co.ke" className="lowercase">
 								info@rubyinteriors.co.ke
 							</a>
 						</p>
