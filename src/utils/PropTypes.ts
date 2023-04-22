@@ -39,3 +39,9 @@ export interface PortfolioType {
 	name: string;
 	url: string;
 }
+
+export interface Testimony {
+	author_name: string;
+	text: string;
+	rating: number;
+}

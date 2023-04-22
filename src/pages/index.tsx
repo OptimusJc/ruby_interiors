@@ -23,10 +23,10 @@ import contact_paper from "../../public/products/Contact Papers.jpg";
 // component imports
 import Testimonial from "../components/testimonial/Testimonial";
 import Blog from "../components/blog/Blog";
-import testimonies from "../components/testimonial/testimony.json";
+import testimonies from "../components/testimonial/reviews.json";
 
 import { Suspense, useEffect, useState } from "react";
-import { Blogs, PortfolioType } from "../utils/PropTypes";
+import { Blogs, PortfolioType, Testimony } from "../utils/PropTypes";
 import Portfolio from "../components/portfolio/Portfolio";
 import Loading from "@/components/loading/Loading";
 import Requests from "@/utils/Requests";
@@ -305,12 +305,13 @@ const Home: React.FC = () => {
 							<div className="embla__viewport overflow-hidden" ref={emblaRef}>
 								<div className="embla__container flex items-center ">
 									{testimonies &&
-										testimonies.map((testimony) => {
+										testimonies.result.reviews.map((testimony: Testimony) => {
 											return (
 												<Testimonial
-													key={testimony.id}
-													content={testimony.content}
-													author={testimony.author}
+													key={testimony.author_name}
+													text={testimony.text}
+													author_name={testimony.author_name}
+													rating={testimony.rating}
 												/>
 											);
 										})}

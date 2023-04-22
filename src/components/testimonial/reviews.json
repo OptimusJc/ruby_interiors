@@ -1,0 +1,405 @@
+{
+
+    "html_attributions": [],
+    "result": {
+        "address_components": [
+            {
+                "long_name": "Globe Roundabout",
+                "short_name": "Globe Roundabout",
+                "types": [
+                    "premise"
+                ]
+            },
+            {
+                "long_name": "Murang'a Road",
+                "short_name": "Murang'a Rd",
+                "types": [
+                    "route"
+                ]
+            },
+            {
+                "long_name": "Ngara West",
+                "short_name": "Ngara West",
+                "types": [
+                    "sublocality_level_1",
+                    "sublocality",
+                    "political"
+                ]
+            },
+            {
+                "long_name": "Nairobi",
+                "short_name": "Nairobi",
+                "types": [
+                    "locality",
+                    "political"
+                ]
+            },
+            {
+                "long_name": "Nairobi County",
+                "short_name": "Nairobi County",
+                "types": [
+                    "administrative_area_level_1",
+                    "political"
+                ]
+            },
+            {
+                "long_name": "Kenya",
+                "short_name": "KE",
+                "types": [
+                    "country",
+                    "political"
+                ]
+            }
+        ],
+        "adr_address": "Paramount Plaza, Kipande, Globe Roundabout, <span class=\"street-address\">Murang&#39;a Rd</span>, <span class=\"locality\">Nairobi</span>, <span class=\"country-name\">Kenya</span>",
+        "business_status": "OPERATIONAL",
+        "current_opening_hours": {
+            "open_now": false,
+            "periods": [
+                {
+                    "close": {
+                        "date": "2023-04-24",
+                        "day": 1,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "date": "2023-04-24",
+                        "day": 1,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "date": "2023-04-25",
+                        "day": 2,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "date": "2023-04-25",
+                        "day": 2,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "date": "2023-04-26",
+                        "day": 3,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "date": "2023-04-26",
+                        "day": 3,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "date": "2023-04-27",
+                        "day": 4,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "date": "2023-04-27",
+                        "day": 4,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "date": "2023-04-28",
+                        "day": 5,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "date": "2023-04-28",
+                        "day": 5,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "date": "2023-04-22",
+                        "day": 6,
+                        "time": "1500"
+                    },
+                    "open": {
+                        "date": "2023-04-22",
+                        "day": 6,
+                        "time": "0800"
+                    }
+                }
+            ],
+            "weekday_text": [
+                "Monday: 8:00 AM – 5:00 PM",
+                "Tuesday: 8:00 AM – 5:00 PM",
+                "Wednesday: 8:00 AM – 5:00 PM",
+                "Thursday: 8:00 AM – 5:00 PM",
+                "Friday: 8:00 AM – 5:00 PM",
+                "Saturday: 8:00 AM – 3:00 PM",
+                "Sunday: Closed"
+            ]
+        },
+        "delivery": true,
+        "formatted_address": "Paramount Plaza, Kipande, Globe Roundabout, Murang'a Rd, Nairobi, Kenya",
+        "formatted_phone_number": "0791 333689",
+        "geometry": {
+            "location": {
+                "lat": -1.2771151,
+                "lng": 36.8214569
+            },
+            "viewport": {
+                "northeast": {
+                    "lat": -1.275835069708498,
+                    "lng": 36.8228523302915
+                },
+                "southwest": {
+                    "lat": -1.278533030291502,
+                    "lng": 36.8201543697085
+                }
+            }
+        },
+        "icon": "https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/shopping-71.png",
+        "icon_background_color": "#4B96F3",
+        "icon_mask_base_uri": "https://maps.gstatic.com/mapfiles/place_api/icons/v2/shopping_pinlet",
+        "international_phone_number": "+254 791 333689",
+        "name": "Ruby Interiors Limited",
+        "opening_hours": {
+            "open_now": false,
+            "periods": [
+                {
+                    "close": {
+                        "day": 1,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "day": 1,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "day": 2,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "day": 2,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "day": 3,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "day": 3,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "day": 4,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "day": 4,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "day": 5,
+                        "time": "1700"
+                    },
+                    "open": {
+                        "day": 5,
+                        "time": "0800"
+                    }
+                },
+                {
+                    "close": {
+                        "day": 6,
+                        "time": "1500"
+                    },
+                    "open": {
+                        "day": 6,
+                        "time": "0800"
+                    }
+                }
+            ],
+            "weekday_text": [
+                "Monday: 8:00 AM – 5:00 PM",
+                "Tuesday: 8:00 AM – 5:00 PM",
+                "Wednesday: 8:00 AM – 5:00 PM",
+                "Thursday: 8:00 AM – 5:00 PM",
+                "Friday: 8:00 AM – 5:00 PM",
+                "Saturday: 8:00 AM – 3:00 PM",
+                "Sunday: Closed"
+            ]
+        },
+        "photos": [
+            {
+                "height": 800,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jmWDoKzj-_Ad9Qw2hCLNO662a8qLk1imOQe1kEwXqVxSOlnv0EwaZdUWZ8aINxtYB0Zo81B2WHzjEi4kKA5z2ygG9gBBqNnL-KxBCitqql7IHRDCP_ZpLvEkcK0fS4A5M241mAWvWCgeCMUVdCPf_5eYzKOXKUIfdfWfVs9_h-zIdSD",
+                "width": 800
+            },
+            {
+                "height": 1080,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jnYYOB2VfCKDdXiB7Um4oZm7iE-hkO2-6iAqtK2jCdsQUSSsn3I0Wt7zrgQM7LdKK032-6s5H8UfrpvtySavIwrQACE8ZNsYxu9VlyRy1vdUh58aQxNpdhY9IO7GvwZOGRWOk0z-wARY9DrTR2SkzestLRCLSw9vbxaOonKbaD02d7E",
+                "width": 1080
+            },
+            {
+                "height": 3144,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jkAVBgExRDxOlfBca0vgZTxPf2oMCk7t3OOlLOmjjrDf2NNYHG_tsYJKb2an76bfnH-i9gWk-v4W3u4rei-pczP59ZWavIa_XKw2ynLZqBRQDnIyR2IQVjcrGE3lvwCeo6WDwgu54BRJ4WCj82tm_3rmE1rdo_ylQpEQd0s-1_SKOKv",
+                "width": 4192
+            },
+            {
+                "height": 800,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jlDFmwgvxORhveG05UeLFSbR-FjJrg7X73xOR_rIbv9aueA-cIphoXpC9Ab7u6HC_IkMHLR_rScglng8J2LX0E3bXS7_eyujoa7bPcVYnj_denVZlEq_xU9DNnpzXNAXEl9Mw-bSR05wdQBlFo9e5nPllHy3ovc3y4F5fVB3lbpvwMW",
+                "width": 800
+            },
+            {
+                "height": 2448,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jkIriuACBpe6pYXgahQ_GQfUb8rqVFZ2y2FJyEKgTKgvMEay-xkBUO2VtLVaq2o4VBGQftN9hjCJtnK2dPZ_J0DhEvuDGpNswl6C7tP9cO6QWqLAefXf8XetCyLpledT5S9lbce-A0JWpZbppgrznmEabuVqAhdB0FZuFOfV3SkynzJ",
+                "width": 3264
+            },
+            {
+                "height": 626,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jknnbq_m9Kw_NPjCFGszsu7AhQ36fb772lU1ayEOH1ahH7tw3hBO0TC2rvI7Vb1WYJc_Vm_UoXPMGV7AFlEKkLlihlnT__FvsSoRreBwm4XTsSAV08-0w7f72EW_9Dy4dvUYIJ7ncGCW8Xf_gFaFZGVuT2zKtFCRIX9noQohtHP0DKB",
+                "width": 712
+            },
+            {
+                "height": 3468,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jnT3iU7o2hDjjW7i-LSt16y-6UiUAqIJ4_56Cj9z_RXhPwKxURHgkl4cwx907pvccpnsR_ZfXoC4uKW0-zS-5ILU6PjSeybT7HMGw_hu9wma21CG3_NlV7yXljB71FT4WfgI1MAT3abGk8edNoPmzy8442RlVaCfq3f5Vfgcbd_0xtr",
+                "width": 4624
+            },
+            {
+                "height": 368,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jl_oFWAYBFmE-gu9EQH6nzS2TnuioLMn-Div1hBk6a-y4doblq7JOMf7Y3KtAv0w7duP1Y20B1YJzW08MYVRXZNYHXA_O18VThnS9SXUITlczOAW2Hru7y67SRRO25Ro5fAThEZPrOxYqv-xRsZ8sniEyYOxYwKyXUFkkMfu5RflTae",
+                "width": 400
+            },
+            {
+                "height": 1067,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jkISicxYHN9zNwnYKFaH5IxNGwqToiXwilvqIT2WvLGqdNjiz34P8RKsRYLakJLjuTkYXTYiJ3-OogPT2FlKWuPR3VZ7MPgFyzDq11qh_QMQLTomzGX_1gjrZVHQuBIrG7lEbL_2eTkGZbBeY-cLfNjVzEAYcZa7vkX0Nxh0iKsq-vk",
+                "width": 1600
+            },
+            {
+                "height": 714,
+                "html_attributions": [
+                    "<a href=\"https://maps.google.com/maps/contrib/107297685748901479006\">Ruby Interiors Limited</a>"
+                ],
+                "photo_reference": "AUjq9jnniR2uee1NSNTixotSPHMho4NYx-DktD49H8a98tN5dN9h8Sz-E9ud7paKpOEAL448R5JnxAj1ZHUWnHL5tUIFx-uQ0JWze2iJz_uRRgMCbTHkyeloCJufZSrnoJn_8dkH7dfQMDkhsJxCty9vNKPs9bx41Z6kieoF9SHsYTOKynfy",
+                "width": 731
+            }
+        ],
+        "place_id": "ChIJB-DCENcQLxgRSsf75dsVhK8",
+        "plus_code": {
+            "compound_code": "PRFC+5H Nairobi, Kenya",
+            "global_code": "6GCRPRFC+5H"
+        },
+        "rating": 4.5,
+        "reference": "ChIJB-DCENcQLxgRSsf75dsVhK8",
+        "reviews": [
+            {
+                "author_name": "Melissa Magoma",
+                "author_url": "https://www.google.com/maps/contrib/114039917553328944812/reviews",
+                "language": "en",
+                "original_language": "en",
+                "profile_photo_url": "https://lh3.googleusercontent.com/a-/ACB-R5QkTV1nXIqhzvFJXZzHBl7kk7Zv9NofRSY48_KLrg=s128-c0x00000000-cc-rp-mo",
+                "rating": 5,
+                "relative_time_description": "6 months ago",
+                "text": "Amazing work on window films, professional staff and great communication.",
+                "time": 1664207312,
+                "translated": false
+            },
+            {
+                "author_name": "william Kanyiri",
+                "author_url": "https://www.google.com/maps/contrib/118081607652311852372/reviews",
+                "language": "en",
+                "original_language": "en",
+                "profile_photo_url": "https://lh3.googleusercontent.com/a-/ACB-R5S7xks3boTHswl5B7JOUaGn8P1yniK2WRGxi1DxdA=s128-c0x00000000-cc-rp-mo-ba4",
+                "rating": 5,
+                "relative_time_description": "6 months ago",
+                "text": "The most reliable dealers of window blinds and wall cover products.",
+                "time": 1664197906,
+                "translated": false
+            },
+            {
+                "author_name": "Reginah Kamau",
+                "author_url": "https://www.google.com/maps/contrib/107608842432083482122/reviews",
+                "language": "en",
+                "original_language": "en",
+                "profile_photo_url": "https://lh3.googleusercontent.com/a-/ACB-R5RNzeCRqs_8epa8ufTOe-pN8B5xvUN18fNhbI4a8w=s128-c0x00000000-cc-rp-mo",
+                "rating": 5,
+                "relative_time_description": "3 years ago",
+                "text": "Ruby interiors does window blinds amazingly and professionally.\nWallpapers too you have the best quality.How i love being in my new office you have just worked on.\nI would refer anyone to you guys.Good job",
+                "time": 1578664468,
+                "translated": false
+            },
+            {
+                "author_name": "Allee 2016",
+                "author_url": "https://www.google.com/maps/contrib/106462843029902553568/reviews",
+                "language": "en",
+                "original_language": "en",
+                "profile_photo_url": "https://lh3.googleusercontent.com/a/AGNmyxbPr-8PPtR33pUNYUMxSKeORN3Ij47Jpw1LECdJ=s128-c0x00000000-cc-rp-mo-ba2",
+                "rating": 5,
+                "relative_time_description": "5 months ago",
+                "text": "Your No one interior shop in Nairobi,Kenya.",
+                "time": 1667638510,
+                "translated": false
+            },
+            {
+                "author_name": "Kabirū Maina",
+                "author_url": "https://www.google.com/maps/contrib/115306371818088452949/reviews",
+                "language": "en",
+                "original_language": "en",
+                "profile_photo_url": "https://lh3.googleusercontent.com/a-/ACB-R5SXQKQU4gzQEtMxC2B9BZYjybfL9Tsa9sxDLf3qFA=s128-c0x00000000-cc-rp-mo-ba4",
+                "rating": 4,
+                "relative_time_description": "6 months ago",
+                "text": "Well stocked, good products",
+                "time": 1665472511,
+                "translated": false
+            }
+        ],
+        "types": [
+            "car_repair",
+            "home_goods_store",
+            "store",
+            "point_of_interest",
+            "establishment"
+        ],
+        "url": "https://maps.google.com/?cid=12647257687763699530",
+        "user_ratings_total": 40,
+        "utc_offset": 180,
+        "vicinity": "Globe Roundabout, Paramount Plaza, Kipande, Murang'a Road, Nairobi",
+        "website": "http://www.rubyinteriors.co.ke/"
+    },
+    "status": "OK"
+}
