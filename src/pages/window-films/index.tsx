@@ -8,7 +8,7 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
-import ModalContent from "@/components/modal/ModalContent";
+// import ModalContent from "@/components/modal/ModalContent";
 
 const responsive = {
 	desktop: {
@@ -221,11 +221,11 @@ const WindowFilms: React.FC = () => {
 										buy now
 									</button>
 
-									{showModal &&
+									{/* {showModal &&
 										createPortal(
 											<ModalContent onClose={() => setShowModal(false)} />,
 											document.body
-										)}
+										)} */}
 								</div>
 							</div>
 						</div>
