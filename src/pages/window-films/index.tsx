@@ -31,7 +31,7 @@ const responsive = {
 const WindowFilms: React.FC = () => {
   const [products, setProducts] = useState<any[]>([]);
   const [finalCurrent, setFinalCurrent] = useState<Product>();
-  //   let [productListFinal, setProductListFinal] = useState<any[]>([]);
+  let [productListFinal, setProductListFinal] = useState<any[]>([]);
   const [count, setCount] = useState<number>(1);
   const [total, setTotal] = useState<number>(0);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -53,14 +53,8 @@ const WindowFilms: React.FC = () => {
     fetchProducts();
   }, []);
 
-  console.log(products.length);
-
   if (!products.length) {
-    return (
-      <div className="text-center text-2xl capitalize">
-        Will be fetched after setting up domains...
-      </div>
-    );
+    return <div className="text-center text-sm">loading data...</div>;
   }
   const handleCheck = (e: any) => {
     products &&
@@ -74,37 +68,21 @@ const WindowFilms: React.FC = () => {
   let current = results[0];
   let productList = results?.filter((e) => e !== current);
   let list: any[];
-  let productListFinal: any[] = [];
 
   const buttonHandler = (e: any) => {
     productList.push(current);
     for (let item of productList) {
       if (item.id === Number(e.target.alt)) {
+        console.log(item.id, e.target.alt);
         let temp = item;
         current = temp;
         list = productList.filter((e) => e !== item);
+        console.log(list);
       }
-      setFinalCurrent(current);
     }
+    setProductListFinal(list);
+    setFinalCurrent(current);
   };
-  //   const buttonHandler = (e: any) => {
-  //     productList.push(current);
-
-  //     for (let product of productList) {
-  //       // console.log(product.productTitle);
-
-  // if (product.id === Number(e.target.alt)) {
-  //   let temp = product;
-  //   current = temp;
-
-  //   list = productList.filter((e) => e !== product);
-  //   console.log(productList);
-  // }
-  //     }
-
-  //     setProductListFinal(list);
-  //     setFinalCurrent(current);
-  //   };
 
   const increament = () => {
     setCount((count) => count + 1);
@@ -116,12 +94,12 @@ const WindowFilms: React.FC = () => {
     }
   };
 
-  //   const getPrice = () => {
-  //     const result = finalCurrent
-  //       ? finalCurrent.price * count
-  //       : current.price * count;
-  //     setTotal(result);
-  //   };
+  const getPrice = () => {
+    const result = finalCurrent
+      ? finalCurrent.price * count
+      : current.price * count;
+    setTotal(result);
+  };
 
   return (
     <div>
@@ -148,7 +126,16 @@ const WindowFilms: React.FC = () => {
             <div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
               <div className="w-full h-full relative">
                 <Image
-                  src={current?.image.data.attributes.url}
+                  src={
+                    current
+                      ? `${current?.image.data.attributes.url}`
+                      : `${
+                          products &&
+                          products[0].attributes.productInfo[0].image.data
+                            .attributes.url
+                        }`
+                  }
+                  //   {current?.image.data.attributes.url}
                   width={600}
                   height={600}
                   alt="image"
@@ -158,13 +145,39 @@ const WindowFilms: React.FC = () => {
 
               <div className="lg:max-w-xl xl:max-w-2xl">
                 <h3 className="text-2xl font-bold mb-4 capitalize">
-                  {current?.title}
+                  {current
+                    ? `${current?.title}`
+                    : `${
+                        products && products[0].attributes.productInfo[0].title
+                      }`}
                 </h3>
-                <p>{current?.productDescription}</p>
+                <p>
+                  {" "}
+                  {current
+                    ? `${current?.productDescription}`
+                    : `${
+                        products &&
+                        products[0].attributes.productInfo[0].productDescription
+                      }`}
+                </p>
                 <h2 className="font-bold text-lg pt-5 pb-3 capitalize">
-                  {current?.functionTitle}
+                  {current
+                    ? `${current?.functionTitle}`
+                    : `${
+                        products &&
+                        products[0].attributes.productInfo[0].functionTitle
+                      }`}
                 </h2>
-                <p>{current?.functionDescription}</p>
+                <p>
+                  {" "}
+                  {current
+                    ? `${current?.functionDescription}`
+                    : `${
+                        products &&
+                        products[0].attributes.productInfo[0]
+                          .functionDescription
+                      }`}
+                </p>
               </div>
             </div>
 
@@ -174,14 +187,24 @@ const WindowFilms: React.FC = () => {
                   <p className="mr-12">Amount/Meter</p>
                   <p className="text-2xl">
                     <span>ksh</span>
-                    {current?.price}
+                    {current
+                      ? `${current?.price}`
+                      : `${
+                          products &&
+                          products[0].attributes.productInfo[0].price
+                        }`}
                   </p>
                 </div>
                 <div className="font-bold flex justify-between my-4">
                   <p className="mr-12">Total</p>
                   <p className="text-2xl">
                     <span>ksh</span>
-                    {current?.price * count}
+                    {current
+                      ? `${current?.price * count}`
+                      : `${
+                          products &&
+                          products[0].attributes.productInfo[0].price * count
+                        }`}
                   </p>
                 </div>
                 <div className="flex justify-between items-center">

@@ -2,11 +2,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
+// import ModalContent from "@/components/modal/ModalContent";
 
 const responsive = {
   desktop: {
@@ -30,15 +32,18 @@ const Carpets: React.FC = () => {
   const [products, setProducts] = useState<any[]>([]);
   const [finalCurrent, setFinalCurrent] = useState<Product>();
   let [productListFinal, setProductListFinal] = useState<any[]>([]);
+  const [count, setCount] = useState<number>(1);
+  const [total, setTotal] = useState<number>(0);
+  const [showModal, setShowModal] = useState<boolean>(false);
+  const [results, setResults] = useState<any[]>([]);
 
   const fetchProducts = async () => {
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchProducts}`
+        `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchCarpets}`
       );
       const data = await res.json();
-
-      setProducts(data.data[5].attributes.productInfo);
+      setProducts(data.data);
     } catch (err) {
       console.log(err);
     }
@@ -49,34 +54,51 @@ const Carpets: React.FC = () => {
   }, []);
 
   if (!products.length) {
-    return (
-      <div className="text-center text-2xl capitalize">
-        Will be fetched after setting up domains...
-      </div>
-    );
+    return <div className="text-center text-sm">loading data...</div>;
   }
+  const handleCheck = (e: any) => {
+    products &&
+      products.map((product: any) => {
+        if (product.id == Number(e.target.id)) {
+          setResults(product.attributes.productInfo);
+        }
+      });
+  };
 
-  let current = products[0];
-  let productList = products?.filter((e) => e !== current);
+  let current = results[0];
+  let productList = results?.filter((e) => e !== current);
   let list: any[];
 
   const buttonHandler = (e: any) => {
     productList.push(current);
-
-    for (let product of productList) {
-      // console.log(product.productTitle);
-
-      if (product.id === Number(e.target.alt)) {
-        let temp = product;
+    for (let item of productList) {
+      if (item.id === Number(e.target.alt)) {
+        console.log(item.id, e.target.alt);
+        let temp = item;
         current = temp;
-
-        list = productList.filter((e) => e !== product);
-        // console.log(productList);
+        list = productList.filter((e) => e !== item);
+        console.log(list);
       }
     }
-
     setProductListFinal(list);
     setFinalCurrent(current);
+  };
+
+  const increament = () => {
+    setCount((count) => count + 1);
+  };
+
+  const decreament = () => {
+    if (count > 1) {
+      setCount((count) => count - 1);
+    }
+  };
+
+  const getPrice = () => {
+    const result = finalCurrent
+      ? finalCurrent.price * count
+      : current.price * count;
+    setTotal(result);
   };
 
   return (
@@ -84,32 +106,36 @@ const Carpets: React.FC = () => {
       <div className="container text-sm">
         <div>
           <ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
-            <li>
-              <Link
-                href="/carpets/turf"
-                className="px-4 py-1 border-r-2 bg-maroon-200 lg:px-6 lg:py-2"
-              >
-                Turf Grass
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/carpets/wall-to-wall"
-                className="px-4 py-1 border-r-2 lg:px-6 lg:py-2"
-              >
-                Wall to Wall
-              </Link>
-            </li>
+            {products &&
+              products.map((product: any) => {
+                return (
+                  <li onClick={handleCheck} key={product.id}>
+                    <Link
+                      href="/carpets"
+                      className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
+                      id={product.id}
+                    >
+                      {product.attributes.subCategory}
+                    </Link>
+                  </li>
+                );
+              })}
           </ul>
+
           <Suspense fallback={<div>Data not found!</div>}>
             <div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
               <div className="w-full h-full relative">
                 <Image
                   src={
-                    finalCurrent
-                      ? `${finalCurrent?.image.data.attributes.url}`
-                      : `${current?.image.data.attributes.url}`
+                    current
+                      ? `${current?.image.data.attributes.url}`
+                      : `${
+                          products &&
+                          products[0].attributes.productInfo[0].image.data
+                            .attributes.url
+                        }`
                   }
+                  //   {current?.image.data.attributes.url}
                   width={600}
                   height={600}
                   alt="image"
@@ -119,54 +145,90 @@ const Carpets: React.FC = () => {
 
               <div className="lg:max-w-xl xl:max-w-2xl">
                 <h3 className="text-2xl font-bold mb-4 capitalize">
-                  {finalCurrent ? finalCurrent.title : current?.title}
+                  {current
+                    ? `${current?.title}`
+                    : `${
+                        products && products[0].attributes.productInfo[0].title
+                      }`}
                 </h3>
                 <p>
-                  {finalCurrent
-                    ? finalCurrent.productDescription
-                    : current?.productDescription}
+                  {" "}
+                  {current
+                    ? `${current?.productDescription}`
+                    : `${
+                        products &&
+                        products[0].attributes.productInfo[0].productDescription
+                      }`}
                 </p>
-                <h2 className="font-bold text-lg pt-5 pb-3">
-                  {finalCurrent
-                    ? finalCurrent.functionTitle
-                    : current?.functionTitle}
+                <h2 className="font-bold text-lg pt-5 pb-3 capitalize">
+                  {current
+                    ? `${current?.functionTitle}`
+                    : `${
+                        products &&
+                        products[0].attributes.productInfo[0].functionTitle
+                      }`}
                 </h2>
                 <p>
-                  {finalCurrent
-                    ? finalCurrent.functionDescription
-                    : current?.functionDescription}
+                  {" "}
+                  {current
+                    ? `${current?.functionDescription}`
+                    : `${
+                        products &&
+                        products[0].attributes.productInfo[0]
+                          .functionDescription
+                      }`}
                 </p>
               </div>
             </div>
 
-            {/* gallery section */}
             <div>
               <div className="pb-12 pt-6 flex flex-col justify-between lg:items-end">
-                {/* amount */}
                 <div className="font-bold flex justify-between my-4">
                   <p className="mr-12">Amount/Meter</p>
                   <p className="text-2xl">
                     <span>ksh</span>
-                    {finalCurrent ? finalCurrent.price : current?.price}
+                    {current
+                      ? `${current?.price}`
+                      : `${
+                          products &&
+                          products[0].attributes.productInfo[0].price
+                        }`}
                   </p>
                 </div>
-                {/* counter and button */}
+                <div className="font-bold flex justify-between my-4">
+                  <p className="mr-12">Total</p>
+                  <p className="text-2xl">
+                    <span>ksh</span>
+                    {current
+                      ? `${current?.price * count}`
+                      : `${
+                          products &&
+                          products[0].attributes.productInfo[0].price * count
+                        }`}
+                  </p>
+                </div>
                 <div className="flex justify-between items-center">
                   <div className="font-bold lg:mr-12">
-                    <button className="rounded-2xl p-5 shadow-lg shadow-maroon-200">
+                    <button
+                      className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
+                      onClick={decreament}
+                    >
                       -
                     </button>
-                    <span className="p-4">1</span>
-                    <button className="rounded-2xl p-5 shadow-lg shadow-maroon-200">
+                    <span className="p-4">{count}</span>
+                    <button
+                      className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
+                      onClick={increament}
+                    >
                       +
                     </button>
                   </div>
-                  <Link
+                  <button
                     className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
-                    href="#"
+                    onClick={() => setShowModal(true)}
                   >
-                    buy now rn{" "}
-                  </Link>
+                    buy now
+                  </button>
                 </div>
               </div>
             </div>
