@@ -182,7 +182,8 @@ const WindowBlinds: React.FC = () => {
 														</div>
 													);
 											  })
-											: products[0].attributes.productInfo[0].swatches.data.map(
+											: products &&
+											  products[0].attributes.productInfo[0].swatches.data.map(
 													(product: any) => {
 														console.log(product);
 														return (
