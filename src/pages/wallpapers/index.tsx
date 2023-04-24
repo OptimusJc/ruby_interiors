@@ -2,11 +2,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { Product, OptionalImages } from "../../utils/PropTypes";
+import { OptionalImages, Product } from "../../utils/PropTypes";
+// import ModalContent from "@/components/modal/ModalContent";
 
 const responsive = {
 	desktop: {
@@ -28,18 +30,22 @@ const responsive = {
 
 const Wallpapers: React.FC = () => {
 	const [products, setProducts] = useState<any[]>([]);
-	const [finalCurrent, setFinalCurrent] = useState<Product>();
+	const [count, setCount] = useState<number>(1);
+	const [total, setTotal] = useState<number>(0);
+	const [showModal, setShowModal] = useState<boolean>(false);
+	const [results, setResults] = useState<any[]>([]);
 	const [imageArrayFinal, setImageArrayFinal] = useState<OptionalImages[]>([]);
-	const [finalTemp, setFinalTemp] = useState<OptionalImages>();
+	const [finalTemp, setFinalTemp] = useState<any>();
+
+	let current: any = undefined;
 
 	const fetchProducts = async () => {
 		try {
 			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchProducts}`
+				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWallpaper}`
 			);
 			const data = await res.json();
-
-			setProducts(data.data[11].attributes.productInfo);
+			setProducts(data.data);
 		} catch (err) {
 			console.log(err);
 		}
@@ -50,73 +56,103 @@ const Wallpapers: React.FC = () => {
 	}, []);
 
 	if (!products.length) {
-		return (
-			<div className="text-center text-2xl capitalize">
-				Will be fetched after setting up domains...
-			</div>
-		);
+		return <div className="text-center text-sm">loading data...</div>;
 	}
 
-	let current = products[0].image;
+	const handleCheck = (e: any) => {
+		products &&
+			products.map((product: any) => {
+				if (product.id == Number(e.target.id)) {
+					setResults(product.attributes.productInfo);
+					// setFinalCurrent(undefined);
+					// setProductListFinal([]);
+				}
+			});
+	};
+
+	let initialData = products[0].attributes.productInfo[0];
+
+	let currentImage: any;
+	let optionalImagesTotal: any;
+
+	if (products.length && results.length == 0) {
+		optionalImagesTotal =
+			products[0].attributes.productInfo[0].optionalImages.data;
+		current = initialData;
+		currentImage = products[0].attributes.productInfo[0].image.data;
+	} else if (results.length) {
+		optionalImagesTotal = results[0]?.optionalImages.data;
+		current = results[0];
+		currentImage = results[0].image.data;
+	}
+
+	console.log(optionalImagesTotal);
+	console.log(currentImage);
 
 	let list: any[];
-	const arrImages = products[0]?.optionalImages.data;
 
+	// console.log(remainingImages);
 	const buttonHandler = (e: any) => {
-		for (let image of arrImages) {
-			if (image && image.id === Number(e.target.alt)) {
-				let temp = image;
-				current = temp;
-				setFinalTemp(temp);
-
-				list = arrImages.filter((item: OptionalImages) => item !== image);
+		optionalImagesTotal.push(currentImage);
+		for (let item of optionalImagesTotal) {
+			if (item.id === Number(e.target.alt)) {
+				let temp = item;
+				currentImage = temp;
+				console.log(item.id, e.target.alt);
+				list = optionalImagesTotal.filter((p: any) => p !== item);
+				console.log(list);
 			}
 		}
 		setImageArrayFinal(list);
-		setFinalCurrent(current);
+		setFinalTemp(currentImage);
 	};
 
-	let result = [];
-	result.push(finalTemp);
+	const increament = () => {
+		setCount((count) => count + 1);
+	};
+
+	const decreament = () => {
+		if (count > 1) {
+			setCount((count) => count - 1);
+		}
+	};
+
+	// const getPrice = () => {
+	// 	const result = finalCurrent
+	// 		? finalCurrent.price * count
+	// 		: current.price * count;
+	// 	setTotal(result);
+	// };
 
 	return (
 		<div>
 			<div className="container text-sm">
 				<div>
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
-						<li>
-							<Link
-								href="/wallpapers"
-								className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
-							>
-								Standard
-							</Link>
-						</li>
-						<li>
-							<Link
-								href="/wallpapers/discounted"
-								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
-							>
-								Discounted
-							</Link>
-						</li>
-						<li>
-							<Link
-								href="/wallpapers/premium"
-								className="px-4 py-1 border-r-2 lg:px-6 lg:py-2 focus:bg-maroon-200"
-							>
-								Premium
-							</Link>
-						</li>
+						{products &&
+							products.map((product: any) => {
+								return (
+									<li onClick={handleCheck} key={product.id}>
+										<Link
+											href={`/wallpapers`}
+											className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
+											id={product.id}
+										>
+											{product.attributes.subCategory}
+										</Link>
+									</li>
+								);
+							})}
 					</ul>
+
 					<Suspense fallback={<div>Data not found!</div>}>
 						<div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
 							<div className="w-full h-full relative">
 								<Image
 									src={
 										finalTemp
-											? `${finalTemp?.attributes.url}`
-											: `${products[0]?.image.data.attributes.url}`
+											? `${finalTemp.attributes.url}`
+											: `${initialData?.image.data.attributes.url}`
 									}
 									width={600}
 									height={600}
@@ -127,44 +163,54 @@ const Wallpapers: React.FC = () => {
 
 							<div className="lg:max-w-xl xl:max-w-2xl">
 								<h3 className="text-2xl font-bold mb-4 capitalize">
-									{products[0]?.title}
+									{current.title}
 								</h3>
-								<p>{products[0]?.productDescription}</p>
-								<h2 className="font-bold text-lg pt-5 pb-3">
-									{products[0]?.functionTitle}
+								<p>{current.productDescription}</p>
+								<h2 className="font-bold text-lg pt-5 pb-3 capitalize">
+									{current.functionTitle}
 								</h2>
-								<p>{products[0]?.functionDescription}</p>
+								<p> {current.functionDescription}</p>
 							</div>
 						</div>
 
-						{/* gallery section */}
 						<div>
 							<div className="pb-12 pt-6 flex flex-col justify-between lg:items-end">
-								{/* amount */}
 								<div className="font-bold flex justify-between my-4">
 									<p className="mr-12">Amount/Meter</p>
 									<p className="text-2xl">
 										<span>ksh</span>
-										{products[0]?.price}
+										{current.price}
 									</p>
 								</div>
-								{/* counter and button */}
+								<div className="font-bold flex justify-between my-4">
+									<p className="mr-12">Total</p>
+									<p className="text-2xl">
+										<span>ksh</span>
+										{current.price * count}
+									</p>
+								</div>
 								<div className="flex justify-between items-center">
 									<div className="font-bold lg:mr-12">
-										<button className="rounded-2xl p-5 shadow-lg shadow-maroon-200">
+										<button
+											className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
+											onClick={decreament}
+										>
 											-
 										</button>
-										<span className="p-4">1</span>
-										<button className="rounded-2xl p-5 shadow-lg shadow-maroon-200">
+										<span className="p-4">{count}</span>
+										<button
+											className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
+											onClick={increament}
+										>
 											+
 										</button>
 									</div>
-									<Link
+									<button
 										className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
-										href="#"
+										onClick={() => setShowModal(true)}
 									>
-										buy now rn{" "}
-									</Link>
+										buy now
+									</button>
 								</div>
 							</div>
 						</div>
@@ -173,7 +219,6 @@ const Wallpapers: React.FC = () => {
 							<Carousel
 								ssr
 								partialVisbile
-								// deviceType={deviceType}
 								itemClass="image-item"
 								responsive={responsive}
 								className="bg-white-200"
@@ -197,8 +242,8 @@ const Wallpapers: React.FC = () => {
 												</button>
 											);
 									  })
-									: products[0]?.optionalImages.data.map(
-											(singleData: OptionalImages) => {
+									: products[0]?.attributes.productInfo[0].optionalImages.data.map(
+											(singleData: any) => {
 												return (
 													<button
 														type="button"
