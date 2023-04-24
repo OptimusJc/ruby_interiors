@@ -51,6 +51,8 @@ const WindowBlinds: React.FC = () => {
 		}
 	};
 
+	console.log(products[0].attributes.productInfo[0].swatches);
+
 	useEffect(() => {
 		fetchProducts();
 	}, []);
@@ -120,6 +122,8 @@ const WindowBlinds: React.FC = () => {
 		setTotal(result);
 	};
 
+	console.log(finalCurrent);
+
 	return (
 		<div>
 			<div className="container text-sm">
@@ -130,7 +134,7 @@ const WindowBlinds: React.FC = () => {
 								return (
 									<li onClick={handleCheck} key={product.id}>
 										<Link
-											href={`/window-films`}
+											href={`/window-blinds`}
 											className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
 											id={product.id}
 										>
@@ -178,19 +182,21 @@ const WindowBlinds: React.FC = () => {
 														</div>
 													);
 											  })
-											: products[0].swatches.data.map((product: any) => {
-													console.log(product);
-													return (
-														<div key={product?.id} className="mx-1">
-															<Image
-																src={`${product?.attributes?.url}`}
-																alt={product.id}
-																width={120}
-																height={120}
-															/>
-														</div>
-													);
-											  })}
+											: products[0].attributes.productInfo[0].swatches.data.map(
+													(product: any) => {
+														console.log(product);
+														return (
+															<div key={product?.id} className="mx-1">
+																<Image
+																	src={`${product?.attributes?.url}`}
+																	alt={product.id}
+																	width={120}
+																	height={120}
+																/>
+															</div>
+														);
+													}
+											  )}
 									</Carousel>
 								</div>
 							</div>
