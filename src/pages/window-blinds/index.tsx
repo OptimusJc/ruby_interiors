@@ -30,7 +30,7 @@ const responsive = {
 
 const WindowBlinds: React.FC = () => {
 	const [products, setProducts] = useState<any[]>([]);
-	let [finalCurrent, setFinalCurrent] = useState<Product>();
+	let [finalCurrent, setFinalCurrent] = useState<any>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
 	const [count, setCount] = useState<number>(1);
 	const [total, setTotal] = useState<number>(0);
@@ -170,7 +170,7 @@ const WindowBlinds: React.FC = () => {
 										className="bg-white-200"
 									>
 										{finalCurrent
-											? finalCurrent?.swatches?.data.map((product) => {
+											? finalCurrent?.swatches?.data.map((product: any) => {
 													return (
 														<div key={product?.id} className="mx-1">
 															<Image
