@@ -6,6 +6,8 @@ import { Blogs } from "@/utils/PropTypes";
 import { GetStaticProps } from "next";
 
 const BlogPosts: React.FC = ({ blogs }: any) => {
+	const newBlogs = blogs.slice(1);
+
 	return (
 		<div className="p-3">
 			<h1 className="font-bold text-4xl text-center mb-5">
@@ -13,8 +15,8 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
 			</h1>
 
 			<div className="md:flex md:flex-wrap justify-around">
-				{blogs &&
-					blogs?.map((blog: any) => {
+				{newBlogs &&
+					newBlogs?.map((blog: any) => {
 						const par1 = "<p>";
 						const par2 = "</p>";
 						const hellip = "[&hellip;]";
