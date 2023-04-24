@@ -8,6 +8,7 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { OptionalImages, Product } from "../../utils/PropTypes";
+import { tuple } from "yup";
 // import ModalContent from "@/components/modal/ModalContent";
 
 const responsive = {
@@ -35,7 +36,7 @@ const WallMurals: React.FC = () => {
 	const [showModal, setShowModal] = useState<boolean>(false);
 	const [results, setResults] = useState<any[]>([]);
 	const [imageArrayFinal, setImageArrayFinal] = useState<OptionalImages[]>([]);
-	const [finalTemp, setFinalTemp] = useState<any>();
+	let [finalTemp, setFinalTemp] = useState<any>();
 
 	let current: any = undefined;
 
@@ -64,8 +65,9 @@ const WallMurals: React.FC = () => {
 			products.map((product: any) => {
 				if (product.id == Number(e.target.id)) {
 					setResults(product.attributes.productInfo);
-					// setFinalCurrent(undefined);
-					// setProductListFinal([]);
+					setImageArrayFinal([]);
+					setFinalTemp(undefined);
+					setFinalTemp(product.attributes.productInfo[0].image.data);
 				}
 			});
 	};
@@ -86,25 +88,19 @@ const WallMurals: React.FC = () => {
 		currentImage = results[0].image.data;
 	}
 
-	console.log(optionalImagesTotal);
-	console.log(currentImage);
-
 	let list: any[];
 
-	// console.log(remainingImages);
 	const buttonHandler = (e: any) => {
 		optionalImagesTotal.push(currentImage);
 		for (let item of optionalImagesTotal) {
 			if (item.id === Number(e.target.alt)) {
 				let temp = item;
 				currentImage = temp;
-				console.log(item.id, e.target.alt);
 				list = optionalImagesTotal.filter((p: any) => p !== item);
-				console.log(list);
+				setFinalTemp(currentImage);
 			}
 		}
 		setImageArrayFinal(list);
-		setFinalTemp(currentImage);
 	};
 
 	const increament = () => {
