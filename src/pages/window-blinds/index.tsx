@@ -51,8 +51,6 @@ const WindowBlinds: React.FC = () => {
 		}
 	};
 
-	console.log(products[0].attributes.productInfo[0].swatches);
-
 	useEffect(() => {
 		fetchProducts();
 	}, []);
@@ -122,8 +120,6 @@ const WindowBlinds: React.FC = () => {
 		setTotal(result);
 	};
 
-	console.log(finalCurrent);
-
 	return (
 		<div>
 			<div className="container text-sm">
@@ -185,7 +181,6 @@ const WindowBlinds: React.FC = () => {
 											: products &&
 											  products[0].attributes.productInfo[0].swatches.data.map(
 													(product: any) => {
-														console.log(product);
 														return (
 															<div key={product?.id} className="mx-1">
 																<Image
@@ -278,7 +273,6 @@ const WindowBlinds: React.FC = () => {
 							<Carousel
 								ssr
 								partialVisbile
-								// deviceType={deviceType}
 								itemClass="image-item"
 								responsive={responsive}
 								className="bg-white-200"
