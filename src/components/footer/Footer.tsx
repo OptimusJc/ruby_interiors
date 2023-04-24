@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import logo from "../../../public/refined_logo.jpeg";
+import logo from "../../../public/ruby_logo.webp";
 import whatsapp from "../../../public/whatsapp.svg";
 import facebook from "../../../public/facebook.svg";
 import linkedin from "../../../public/linkedin.svg";
@@ -60,25 +60,25 @@ const Footer = () => {
 								<Link href="/">Home</Link>
 							</li>
 							<li className="py-2 lg:py-1">
-								<Link href="wallpapers">Wallpapers</Link>
+								<Link href="/wallpapers">Wallpapers</Link>
 							</li>
 							<li className="py-2 lg:py-1">
-								<Link href="wall-murals">Wall Murals</Link>
+								<Link href="/wall-murals">Wall Murals</Link>
 							</li>
 							<li className="py-2 lg:py-1">
-								<Link href="contact-paper">Contact Papers</Link>
+								<Link href="/contact-paper">Contact Papers</Link>
 							</li>
 							<li className="py-2 lg:py-1">
-								<Link href="window-blinds">Window Blinds</Link>
+								<Link href="/window-blinds">Window Blinds</Link>
 							</li>
 							<li className="py-2 lg:py-1">
-								<Link href="window-films">Window Films</Link>
+								<Link href="/window-films">Window Films</Link>
 							</li>
 							<li className="py-2 lg:py-1">
-								<Link href="contact">Contact Us</Link>
+								<Link href="/contact">Contact Us</Link>
 							</li>
 							<li className="py-2">
-								<Link href="blogs">Our Blog</Link>
+								<Link href="/blogs">Our Blog</Link>
 							</li>
 						</ul>
 					</div>
