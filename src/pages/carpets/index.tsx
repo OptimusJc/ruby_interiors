@@ -8,6 +8,7 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
+import topFunction from "../../utils/topFunction";
 // import ModalContent from "@/components/modal/ModalContent";
 
 const responsive = {
@@ -101,6 +102,8 @@ const Carpets: React.FC = () => {
 		}
 		setProductListFinal(list);
 		setFinalCurrent(current);
+
+		topFunction();
 	};
 
 	const increament = () => {

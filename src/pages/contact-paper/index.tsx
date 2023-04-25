@@ -8,7 +8,7 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { OptionalImages, Product } from "../../utils/PropTypes";
-import { tuple } from "yup";
+import topFunction from "../../utils/topFunction";
 // import ModalContent from "@/components/modal/ModalContent";
 
 const responsive = {
@@ -101,6 +101,7 @@ const ContactPaper: React.FC = () => {
 			}
 		}
 		setImageArrayFinal(list);
+		topFunction();
 	};
 
 	const increament = () => {
