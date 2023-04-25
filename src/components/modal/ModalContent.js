@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 ("react-dom");
 import globalPayment from "../../utils/globalPayment";
-import globalPickPaymentsData from "../../utils/globalPickPaymentsData";
-import postStk from "../../../src/pages/api/postStk";
+// import postStk from "../../../src/pages/api/postStk";
 
 const ModalContent = ({ show, onClose, amount }) => {
 	const [isBrowser, setIsBrowser] = useState(false);
