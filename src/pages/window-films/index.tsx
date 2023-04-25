@@ -2,7 +2,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
@@ -226,7 +225,6 @@ const WindowFilms: React.FC = () => {
 										className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
 										onClick={() => {
 											setShowModal(true);
-											getPrice();
 										}}
 									>
 										buy now
