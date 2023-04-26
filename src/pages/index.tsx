@@ -64,6 +64,7 @@ const Home: React.FC = () => {
 			console.log(error);
 		}
 	};
+
 	useEffect(() => {
 		fetchBlogs();
 	}, []);
@@ -79,336 +80,353 @@ const Home: React.FC = () => {
 			console.log(error);
 		}
 	};
-	console.log(portfolios[0]);
+
 	useEffect(() => {
 		fetchPortfolio();
 	}, []);
 
 	return (
-		<main>
-			{/* hero section */}
-			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat">
-				<div className="container">
-					<div className="md:flex md:flex-row md:items-center md:justify-around md:px-10 md:py-14 xl:py-20">
-						<div className="py-6 px-2">
-							<h1 className="text-2xl font-bold lg:text-4xl">
-								Transform your space
-							</h1>
-							<p className="text-sm py-2 pb-8 md:w-4/6">
-								Our designs must inspire and elevate the hearts and minds of all
-								those who lay eyes on it
+		<>
+			<main>
+				{/* hero section */}
+				<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat">
+					<div className="container">
+						<div className="md:flex md:flex-row md:items-center md:justify-around md:px-10 md:py-14 xl:py-20">
+							<div className="py-6 px-2">
+								<h1 className="text-2xl font-bold lg:text-4xl">
+									Transform your space
+								</h1>
+								<p className="text-sm py-2 pb-8 md:w-4/6">
+									Our designs must inspire and elevate the hearts and minds of
+									all those who lay eyes on it
+								</p>
+								<Link
+									href="quotes"
+									className="font-medium capitalize rounded-sm p-4 text-sm md:p-3 lg:p-4 bg-maroon-500 text-white-100"
+								>
+									Request Quote
+								</Link>
+							</div>
+							<div className="py-6 md:w-full lg:max-w-lg xl:max-w-xl lg:py-auto">
+								<Image
+									src={aside_hero_image}
+									width={500}
+									height={500}
+									className="lg:min-w-full"
+									alt="Hero aside image"
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+				{/* intro section */}
+				<div className="pt-12">
+					<div className="container">
+						<div className="intro md:flex md:justify-center">
+							<p className="text-lg font-semibold py-10 italic  border-y-2 text-center md:w-72 md:text-base lg:text-lg lg:w-80">
+								Ruby Interiors offers high-quality, beautiful, and affordable
+								decor options for your home. We believe that every home deserves
+								to have a facelift.
 							</p>
-							<Link
-								href="quotes"
-								className="font-medium capitalize rounded-sm p-4 text-sm md:p-3 lg:p-4 bg-maroon-500 text-white-100"
-							>
-								Request Quote
-							</Link>
-						</div>
-						<div className="py-6 md:w-full lg:w-auto lg:py-auto">
-							<Image
-								src={aside_hero_image}
-								width={500}
-								height={500}
-								alt="Wallpaper Image"
-							/>
 						</div>
 					</div>
 				</div>
-			</div>
-			{/* intro section */}
-			<div className="pt-12">
-				<div className="container">
-					<div className="intro md:flex md:justify-center">
-						<p className="text-lg font-semibold py-10 italic  border-y-2 text-center md:w-72 md:text-base lg:text-lg lg:w-80">
-							Ruby Interiors offers high-quality, beautiful, and affordable
-							decor options for your home. We believe that every home deserves
-							to have a facelift.
-						</p>
-					</div>
-				</div>
-			</div>
-			{/* products and services section */}
-			<div className="text-center pt-12">
-				<div className="container">
-					<h3 className="font-bold text-2xl pb-6 lg:text-3xl">
-						Products & Services
-					</h3>
-
-					<div className="md:flex md:flex-wrap md:justify-around">
-						{/* card  */}
-						<Link href="window-blinds" className="mt-6 md:w-52 lg:w-80 xl:w-96">
-							<div>
-								{/* card head  */}
-								<Image
-									src={window_blinds}
-									className="h-56 md:h-36 lg:h-64"
-									alt="lorem"
-								/>
-
-								{/* card body */}
-								<div className="my-4">
-									<h4 className="font-medium text-xl text-maroon-500">
-										Window Blinds
-									</h4>
-									<p className="text-sm py-3">
-										One stop shop for vertical blinds, roller blinds and zebra
-										blinds. Fabricated upon order to fit your window.
-									</p>
-								</div>
-							</div>
-						</Link>
-						<Link href="window-films" className="mt-6 md:w-52 lg:w-80 xl:w-96">
-							<div>
-								{/* card head  */}
-								<Image
-									src={window_films}
-									className="h-56 md:h-36 lg:h-64"
-									alt="lorem"
-								/>
-
-								{/* card body */}
-								<div className="my-4">
-									<h4 className="font-medium text-xl text-maroon-500">
-										Window Films
-									</h4>
-									<p className="text-sm py-3">
-										We stick window films on window glass to offer privacy,
-										reduce sun heat, light, glare and also to decorate the
-										windows.
-									</p>
-								</div>
-							</div>
-						</Link>
-						<Link href="wallpapers" className="mt-6 md:w-52 lg:w-80 xl:w-96">
-							<div>
-								{/* card head  */}
-								<Image
-									src={wallpapers}
-									className="h-56 md:h-36 lg:h-64"
-									alt="lorem"
-								/>
-
-								{/* card body */}
-								<div className="my-4">
-									<h4 className="font-medium text-xl text-maroon-500">
-										Wallpapers
-									</h4>
-									<p className="text-sm py-3">
-										We have modern design premium quality wallpapers with over
-										200 different designs to choose from.
-									</p>
-								</div>
-							</div>
-						</Link>
-						<Link href="wall-murals" className="mt-6 md:w-52 lg:w-80 xl:w-96">
-							<div>
-								{/* card head  */}
-								<Image
-									src={wall_murals}
-									className="h-56 md:h-36 lg:h-64"
-									alt="lorem"
-								/>
-
-								{/* card body */}
-								<div className="my-4">
-									<h4 className="font-medium text-xl text-maroon-500">
-										Wall Murals
-									</h4>
-									<p className="text-sm py-3">
-										We print 3D wallpapers or wall murals on order. You get
-										unique and personalised wallpaper designs.
-									</p>
-								</div>
-							</div>
-						</Link>
-						<Link href="carpets" className="mt-6 md:w-52 lg:w-80 xl:w-96">
-							<div>
-								{/* card head  */}
-								<Image
-									src={carpets}
-									className="h-56 md:h-36 lg:h-64"
-									alt="lorem"
-								/>
-
-								{/* card body */}
-								<div className="my-4">
-									<h4 className="font-medium text-xl text-maroon-500">
-										Carpets
-									</h4>
-									<p className="text-sm py-3">
-										We have a wide collection of superior quality Artificial
-										grass, wall to wall carpets and carpet tiles ideal for home
-										and office use.
-									</p>
-								</div>
-							</div>
-						</Link>
-						<Link href="contact-paper" className="mt-6 md:w-52 lg:w-80 xl:w-96">
-							<div>
-								{/* card head  */}
-								<Image
-									src={contact_paper}
-									className="h-56 md:h-36 lg:h-64"
-									alt="lorem"
-								/>
-
-								{/* card body */}
-								<div className="my-4">
-									<h4 className="font-medium text-xl text-maroon-500">
-										Contact Paper
-									</h4>
-									<p className="text-sm py-3">
-										Self Adhesive waterproof contact papers for covering spaces
-										like kitchen tops, bathrooms, table tops and more
-									</p>
-								</div>
-							</div>
-						</Link>
-					</div>
-				</div>
-			</div>
-
-			{/* portfolio section */}
-			<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat pt-12 text-center">
-				<div className="container">
-					<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Portfolio</h3>
-					<div className="pb-12 md:flex md:flex-wrap md:justify-around">
-						{/* overlay card */}
-
-						{/* <Suspense fallback={<div>Loading portfolio images...</div>}> */}
-						{portfolios?.map((portfolio) => {
-							return (
-								<Portfolio
-									key={portfolio.id}
-									name={portfolio.image.data?.attributes?.name}
-									// url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
-									url={portfolio.image.data?.attributes?.url}
-									description={portfolio.description}
-									title={portfolio.title}
-								/>
-							);
-						})}
-						{/* </Suspense> */}
-					</div>
-				</div>
-			</div>
-			{/* happy clients section */}
-			<div className="py-12">
-				<div className="container text-center">
-					<div>
+				{/* products and services section */}
+				<div className="text-center pt-12">
+					<div className="container">
 						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">
-							Happy Clients
+							Products & Services
 						</h3>
 
-						<div className="embla bg-white-200 lg:max-w-7xl lg:mx-auto">
-							<div className="embla__viewport overflow-hidden" ref={emblaRef}>
-								<div className="embla__container flex items-center ">
-									{testimonies &&
-										testimonies.result.reviews.map((testimony: Testimony) => {
-											return (
-												<Testimonial
-													key={testimony.author_name}
-													text={testimony.text}
-													author_name={testimony.author_name}
-													rating={testimony.rating}
-												/>
-											);
-										})}
+						<div className="md:flex md:flex-wrap md:justify-around">
+							{/* card  */}
+							<Link
+								href="window-blinds"
+								className="mt-6 md:w-52 lg:w-80 xl:w-96"
+							>
+								<div>
+									{/* card head  */}
+									<Image
+										src={window_blinds}
+										className="h-56 md:h-36 lg:h-64"
+										alt="lorem"
+									/>
+
+									{/* card body */}
+									<div className="my-4">
+										<h4 className="font-medium text-xl text-maroon-500">
+											Window Blinds
+										</h4>
+										<p className="text-sm py-3">
+											One stop shop for vertical blinds, roller blinds and zebra
+											blinds. Fabricated upon order to fit your window.
+										</p>
+									</div>
+								</div>
+							</Link>
+							<Link
+								href="window-films"
+								className="mt-6 md:w-52 lg:w-80 xl:w-96"
+							>
+								<div>
+									{/* card head  */}
+									<Image
+										src={window_films}
+										className="h-56 md:h-36 lg:h-64"
+										alt="lorem"
+									/>
+
+									{/* card body */}
+									<div className="my-4">
+										<h4 className="font-medium text-xl text-maroon-500">
+											Window Films
+										</h4>
+										<p className="text-sm py-3">
+											We stick window films on window glass to offer privacy,
+											reduce sun heat, light, glare and also to decorate the
+											windows.
+										</p>
+									</div>
+								</div>
+							</Link>
+							<Link href="wallpapers" className="mt-6 md:w-52 lg:w-80 xl:w-96">
+								<div>
+									{/* card head  */}
+									<Image
+										src={wallpapers}
+										className="h-56 md:h-36 lg:h-64"
+										alt="lorem"
+									/>
+
+									{/* card body */}
+									<div className="my-4">
+										<h4 className="font-medium text-xl text-maroon-500">
+											Wallpapers
+										</h4>
+										<p className="text-sm py-3">
+											We have modern design premium quality wallpapers with over
+											200 different designs to choose from.
+										</p>
+									</div>
+								</div>
+							</Link>
+							<Link href="wall-murals" className="mt-6 md:w-52 lg:w-80 xl:w-96">
+								<div>
+									{/* card head  */}
+									<Image
+										src={wall_murals}
+										className="h-56 md:h-36 lg:h-64"
+										alt="lorem"
+									/>
+
+									{/* card body */}
+									<div className="my-4">
+										<h4 className="font-medium text-xl text-maroon-500">
+											Wall Murals
+										</h4>
+										<p className="text-sm py-3">
+											We print 3D wallpapers or wall murals on order. You get
+											unique and personalised wallpaper designs.
+										</p>
+									</div>
+								</div>
+							</Link>
+							<Link href="carpets" className="mt-6 md:w-52 lg:w-80 xl:w-96">
+								<div>
+									{/* card head  */}
+									<Image
+										src={carpets}
+										className="h-56 md:h-36 lg:h-64"
+										alt="lorem"
+									/>
+
+									{/* card body */}
+									<div className="my-4">
+										<h4 className="font-medium text-xl text-maroon-500">
+											Carpets
+										</h4>
+										<p className="text-sm py-3">
+											We have a wide collection of superior quality Artificial
+											grass, wall to wall carpets and carpet tiles ideal for
+											home and office use.
+										</p>
+									</div>
+								</div>
+							</Link>
+							<Link
+								href="contact-paper"
+								className="mt-6 md:w-52 lg:w-80 xl:w-96"
+							>
+								<div>
+									{/* card head  */}
+									<Image
+										src={contact_paper}
+										className="h-56 md:h-36 lg:h-64"
+										alt="lorem"
+									/>
+
+									{/* card body */}
+									<div className="my-4">
+										<h4 className="font-medium text-xl text-maroon-500">
+											Contact Paper
+										</h4>
+										<p className="text-sm py-3">
+											Self Adhesive waterproof contact papers for covering
+											spaces like kitchen tops, bathrooms, table tops and more
+										</p>
+									</div>
+								</div>
+							</Link>
+						</div>
+					</div>
+				</div>
+
+				{/* portfolio section */}
+				<div className="bg-[url('../../public/desktop_hero.jpg')] bg-cover bg-no-repeat pt-12 text-center">
+					<div className="container">
+						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Portfolio</h3>
+						<div className="pb-12 md:flex md:flex-wrap md:justify-around">
+							{/* overlay card */}
+
+							{/* <Suspense fallback={<div>Loading portfolio images...</div>}> */}
+							{portfolios?.map((portfolio) => {
+								return (
+									<Portfolio
+										key={portfolio.id}
+										name={portfolio.image.data?.attributes?.name}
+										// url={`${process.env.NEXT_PUBLIC_BASE_URL}${portfolio.image.data.attributes.url}`}
+										url={portfolio.image.data?.attributes?.url}
+										description={portfolio.description}
+										title={portfolio.title}
+									/>
+								);
+							})}
+							{/* </Suspense> */}
+						</div>
+					</div>
+				</div>
+				{/* happy clients section */}
+				<div className="py-12">
+					<div className="container text-center">
+						<div>
+							<h3 className="font-bold text-2xl pb-6 lg:text-3xl">
+								Happy Clients
+							</h3>
+
+							<div className="embla bg-white-200 lg:max-w-7xl lg:mx-auto">
+								<div className="embla__viewport overflow-hidden" ref={emblaRef}>
+									<div className="embla__container flex items-center ">
+										{testimonies &&
+											testimonies.result.reviews.map((testimony: Testimony) => {
+												return (
+													<Testimonial
+														key={testimony.author_name}
+														text={testimony.text}
+														author_name={testimony.author_name}
+														rating={testimony.rating}
+													/>
+												);
+											})}
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			{/* client brands section */}
-			<div className="bg-maroon-200 py-12">
-				<div className="container">
-					<div className="text-center">
-						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Clients</h3>
+				{/* client brands section */}
+				<div className="bg-maroon-200 py-12">
+					<div className="container">
+						<div className="text-center">
+							<h3 className="font-bold text-2xl pb-6 lg:text-3xl">
+								Our Clients
+							</h3>
 
-						<div className="flex flex-col justify-evenly items-center h-96 md:flex-row md:h-32">
-							<Image
-								src={optiven}
-								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-								alt="optiven logo"
-							/>
+							<div className="flex flex-col justify-evenly items-center h-96 md:flex-row md:h-32">
+								<Image
+									src={optiven}
+									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+									alt="optiven logo"
+								/>
 
-							<Image
-								src={kenya_orient}
-								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-								alt="kenya orient logo"
-							/>
-							<Image
-								src={design40}
-								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-								alt="design40 logo"
-							/>
-							<Image
-								src={national_treasury}
-								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-								alt="national treasury logo"
-							/>
-							<Image
-								src={b_arcade}
-								className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-								alt="b-arcade logo"
-							/>
+								<Image
+									src={kenya_orient}
+									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+									alt="kenya orient logo"
+								/>
+								<Image
+									src={design40}
+									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+									alt="design40 logo"
+								/>
+								<Image
+									src={national_treasury}
+									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+									alt="national treasury logo"
+								/>
+								<Image
+									src={b_arcade}
+									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+									alt="b-arcade logo"
+								/>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
 
-			{/* blog section */}
-			<div className="py-12">
-				<div className="container">
-					<div>
-						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Blogs</h3>
-						<Link
-							href="blogs"
-							className="capitalize text-maroon-500 border-b-2 border-maroon-500"
-						>
-							View all blogs
-						</Link>
+				{/* blog section */}
+				<div className="py-12">
+					<div className="container">
+						<div>
+							<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Blogs</h3>
+							<Link
+								href="blogs"
+								className="capitalize text-maroon-500 border-b-2 border-maroon-500"
+							>
+								View all blogs
+							</Link>
 
-						<div className="mt-6">
-							<div className="embla overflow-hidden" ref={emblaRef1}>
-								<div className="embla__container flex">
-									{finalBlogs &&
-										finalBlogs?.map((blog) => {
-											const par1 = "<p>";
-											const par2 = "</p>";
-											const hellip = "[&hellip;]";
+							<div className="mt-6">
+								<div className="embla overflow-hidden" ref={emblaRef1}>
+									<div className="embla__container flex">
+										{finalBlogs &&
+											finalBlogs?.map((blog) => {
+												const par1 = "<p>";
+												const par2 = "</p>";
+												const hellip = "[&hellip;]";
 
-											const parFiltered1 = blog.excerpt.rendered.replace(
-												par1,
-												""
-											);
-											const parFiltered2 = parFiltered1.replace(par2, "");
-											const finalBlogExcerpt = parFiltered2.replace(hellip, "");
-											return (
-												<>
-													<Suspense
-														fallback={<Loading content="blogs" />}
-														key={blog.id}
-													>
-														<Blog
-															title={blog.title.rendered}
-															id={blog.id}
-															date={blog.date}
-															excerpt={finalBlogExcerpt}
-														/>
-													</Suspense>
-												</>
-											);
-										})}
+												const parFiltered1 = blog.excerpt.rendered.replace(
+													par1,
+													""
+												);
+												const parFiltered2 = parFiltered1.replace(par2, "");
+												const finalBlogExcerpt = parFiltered2.replace(
+													hellip,
+													""
+												);
+												return (
+													<>
+														<Suspense
+															fallback={<Loading content="blogs" />}
+															key={blog.id}
+														>
+															<Blog
+																title={blog.title.rendered}
+																id={blog.id}
+																date={blog.date}
+																excerpt={finalBlogExcerpt}
+															/>
+														</Suspense>
+													</>
+												);
+											})}
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		</main>
+			</main>
+		</>
 	);
 };
 
