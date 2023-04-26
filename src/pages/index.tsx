@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import useEmblaCarousel, { EmblaOptionsType } from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
 
 // client logos and background images
 import aside_hero_image from "../../public/new-hero-image.jpeg";
@@ -31,21 +31,6 @@ import Portfolio from "../components/portfolio/Portfolio";
 import Loading from "@/components/loading/Loading";
 import Requests from "@/utils/Requests";
 
-import Carousel from "react-multi-carousel";
-import "react-multi-carousel/lib/styles.css";
-
-const OPTIONS: EmblaOptionsType = {
-	slidesToScroll: 2,
-	containScroll: "trimSnaps",
-};
-
-const OPTIONS1: EmblaOptionsType = {
-	// draggable: true,
-	slidesToScroll: 2,
-	containScroll: "trimSnaps",
-	loop: true,
-};
-
 const responsive = {
 	superLargeDesktop: {
 		// the naming can be any, depends on you.
@@ -71,8 +56,6 @@ const responsive = {
 };
 
 const Home: React.FC = () => {
-	const [emblaRef] = useEmblaCarousel(OPTIONS, [Autoplay()]);
-	const [emblaRef1] = useEmblaCarousel(OPTIONS);
 	const [blogs, setBlogs] = useState<Blogs[]>([]);
 	const [portfolios, setPortfolios] = useState<PortfolioType[]>([]);
 
@@ -339,23 +322,36 @@ const Home: React.FC = () => {
 							<h3 className="font-bold text-2xl pb-6 lg:text-3xl">
 								Happy Clients
 							</h3>
-
-							<div className="embla bg-white-200 lg:max-w-7xl lg:mx-auto">
-								<div className="embla__viewport overflow-hidden" ref={emblaRef}>
-									<div className="embla__container flex items-center ">
-										{testimonies &&
-											testimonies.result.reviews.map((testimony: Testimony) => {
-												return (
-													<Testimonial
-														key={testimony.author_name}
-														text={testimony.text}
-														author_name={testimony.author_name}
-														rating={testimony.rating}
-													/>
-												);
-											})}
-									</div>
-								</div>
+							<div className="bg-white-200">
+								<Carousel
+									swipeable={true}
+									draggable={true}
+									showDots={true}
+									responsive={responsive}
+									ssr={true} // means to render carousel on server-side.
+									infinite={true}
+									autoPlay={true}
+									autoPlaySpeed={4000}
+									keyBoardControl={true}
+									customTransition="all .5"
+									transitionDuration={600}
+									containerClass="carousel-container"
+									removeArrowOnDeviceType={["tablet", "mobile"]}
+									dotListClass="custom-dot-list-style"
+									itemClass="carousel-item-padding-40-px"
+								>
+									{testimonies &&
+										testimonies.result.reviews.map((testimony: Testimony) => {
+											return (
+												<Testimonial
+													key={testimony.author_name}
+													text={testimony.text}
+													author_name={testimony.author_name}
+													rating={testimony.rating}
+												/>
+											);
+										})}
+								</Carousel>
 							</div>
 						</div>
 					</div>
