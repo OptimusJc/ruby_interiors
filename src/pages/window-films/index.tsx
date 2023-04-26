@@ -11,20 +11,26 @@ import ModalContent from "@/components/modal/ModalContent";
 import topFunction from "../../utils/topFunction";
 
 const responsive = {
+	superLargeDesktop: {
+		// the naming can be any, depends on you.
+		breakpoint: { max: 4000, min: 3000 },
+		items: 6,
+		slidesToSlide: 3, // optional, default to 1.
+	},
 	desktop: {
 		breakpoint: { max: 3000, min: 1024 },
-		items: 3,
-		paritialVisibilityGutter: 60,
+		items: 4,
+		slidesToSlide: 3, // optional, default to 1.
 	},
 	tablet: {
 		breakpoint: { max: 1024, min: 464 },
-		items: 2,
-		paritialVisibilityGutter: 50,
+		items: 3,
+		slidesToSlide: 2, // optional, default to 1.
 	},
 	mobile: {
 		breakpoint: { max: 464, min: 0 },
 		items: 1,
-		paritialVisibilityGutter: 30,
+		slidesToSlide: 1, // optional, default to 1.
 	},
 };
 
@@ -144,7 +150,7 @@ const WindowFilms: React.FC = () => {
 
 					<Suspense fallback={<div>Data not found!</div>}>
 						<div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
-							<div className="max-w-sm mb-4 md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl lg:h-2/3">
+							<div className="max-w-sm mb-4 overflow-hidden md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl lg:h-2/3">
 								<Image
 									src={
 										finalCurrent
@@ -249,7 +255,6 @@ const WindowFilms: React.FC = () => {
 							<Carousel
 								ssr
 								partialVisbile
-								// deviceType={deviceType}
 								itemClass="image-item"
 								responsive={responsive}
 								className="bg-white-200"
@@ -267,8 +272,8 @@ const WindowFilms: React.FC = () => {
 													<Image
 														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
-														width={600}
-														height={600}
+														width={400}
+														height={400}
 													/>
 												</button>
 											);
@@ -285,8 +290,8 @@ const WindowFilms: React.FC = () => {
 													<Image
 														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
-														width={600}
-														height={600}
+														width={400}
+														height={400}
 													/>
 												</button>
 											);
