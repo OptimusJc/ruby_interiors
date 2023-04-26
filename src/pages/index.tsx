@@ -31,6 +31,9 @@ import Portfolio from "../components/portfolio/Portfolio";
 import Loading from "@/components/loading/Loading";
 import Requests from "@/utils/Requests";
 
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
+
 const OPTIONS: EmblaOptionsType = {
 	slidesToScroll: 2,
 	containScroll: "trimSnaps",
@@ -41,6 +44,30 @@ const OPTIONS1: EmblaOptionsType = {
 	slidesToScroll: 2,
 	containScroll: "trimSnaps",
 	loop: true,
+};
+
+const responsive = {
+	superLargeDesktop: {
+		// the naming can be any, depends on you.
+		breakpoint: { max: 4000, min: 3000 },
+		items: 5,
+		slidesToSlide: 3, // optional, default to 1.
+	},
+	desktop: {
+		breakpoint: { max: 3000, min: 1024 },
+		items: 3,
+		slidesToSlide: 3, // optional, default to 1.
+	},
+	tablet: {
+		breakpoint: { max: 1024, min: 464 },
+		items: 2,
+		slidesToSlide: 2, // optional, default to 1.
+	},
+	mobile: {
+		breakpoint: { max: 464, min: 0 },
+		items: 1,
+		slidesToSlide: 1, // optional, default to 1.
+	},
 };
 
 const Home: React.FC = () => {
@@ -386,41 +413,52 @@ const Home: React.FC = () => {
 							</Link>
 
 							<div className="mt-6">
-								<div className="embla overflow-hidden" ref={emblaRef1}>
-									<div className="embla__container flex">
-										{finalBlogs &&
-											finalBlogs?.map((blog) => {
-												const par1 = "<p>";
-												const par2 = "</p>";
-												const hellip = "[&hellip;]";
+								<Carousel
+									swipeable={true}
+									draggable={true}
+									showDots={true}
+									responsive={responsive}
+									ssr={true} // means to render carousel on server-side.
+									infinite={true}
+									autoPlay={false}
+									autoPlaySpeed={1000}
+									keyBoardControl={true}
+									customTransition="all .5"
+									transitionDuration={500}
+									containerClass="carousel-container"
+									removeArrowOnDeviceType={["tablet", "mobile"]}
+									dotListClass="custom-dot-list-style"
+									itemClass="carousel-item-padding-40-px"
+								>
+									{finalBlogs &&
+										finalBlogs?.map((blog) => {
+											const par1 = "<p>";
+											const par2 = "</p>";
+											const hellip = "[&hellip;]";
 
-												const parFiltered1 = blog.excerpt.rendered.replace(
-													par1,
-													""
-												);
-												const parFiltered2 = parFiltered1.replace(par2, "");
-												const finalBlogExcerpt = parFiltered2.replace(
-													hellip,
-													""
-												);
-												return (
-													<>
-														<Suspense
-															fallback={<Loading content="blogs" />}
-															key={blog.id}
-														>
-															<Blog
-																title={blog.title.rendered}
-																id={blog.id}
-																date={blog.date}
-																excerpt={finalBlogExcerpt}
-															/>
-														</Suspense>
-													</>
-												);
-											})}
-									</div>
-								</div>
+											const parFiltered1 = blog.excerpt.rendered.replace(
+												par1,
+												""
+											);
+											const parFiltered2 = parFiltered1.replace(par2, "");
+											const finalBlogExcerpt = parFiltered2.replace(hellip, "");
+											return (
+												<>
+													<Suspense
+														fallback={<Loading content="blogs" />}
+														key={blog.id}
+													>
+														<Blog
+															title={blog.title.rendered}
+															id={blog.id}
+															date={blog.date}
+															excerpt={finalBlogExcerpt}
+														/>
+													</Suspense>
+												</>
+											);
+										})}
+								</Carousel>
 							</div>
 						</div>
 					</div>
