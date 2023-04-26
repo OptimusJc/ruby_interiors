@@ -144,22 +144,25 @@ const WindowFilms: React.FC = () => {
 
 					<Suspense fallback={<div>Data not found!</div>}>
 						<div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
-							<div className="w-full h-full relative">
+							<div className="max-w-sm mb-4 md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl lg:h-2/3">
 								<Image
 									src={
 										finalCurrent
 											? `${finalCurrent?.image.data.attributes.url}`
 											: `${current && current.image.data.attributes.url}`
 									}
-									//   {current?.image.data.attributes.url}
-									width={600}
-									height={600}
-									alt="image"
-									className="py-5 lg:py-0 lg:mr-12 xl:max-w-3xl"
+									width={500}
+									height={500}
+									alt={
+										finalCurrent
+											? `${finalCurrent?.image.data.attributes.name}`
+											: `${current && current.image.data.attributes.name}`
+									}
+									className="md:w-full md:object-cover md:object-center"
 								/>
 							</div>
 
-							<div className="lg:max-w-xl xl:max-w-2xl">
+							<div className="p-4 lg:pl-6 md:max-w-xl lg:w-1/2">
 								<h3 className="text-2xl font-bold mb-4 capitalize">
 									{finalCurrent
 										? `${finalCurrent?.title}`
@@ -189,21 +192,25 @@ const WindowFilms: React.FC = () => {
 							<div className="pb-12 pt-6 flex flex-col justify-between lg:items-end">
 								<div className="font-bold flex justify-between my-4">
 									<p className="mr-12">Amount/Meter</p>
-									<p className="text-2xl">
-										<span>ksh</span>
-										{finalCurrent
-											? `${finalCurrent?.price}`
-											: `${current?.price}`}
-									</p>
+									<div className="flex">
+										<p className="text-lg pr-4">ksh</p>
+										<p className="text-2xl">
+											{finalCurrent
+												? `${finalCurrent?.price}`
+												: `${current?.price}`}
+										</p>
+									</div>
 								</div>
 								<div className="font-bold flex justify-between my-4">
 									<p className="mr-12">Total</p>
-									<p className="text-2xl">
-										<span>ksh</span>
-										{finalCurrent
-											? `${finalCurrent?.price * count}`
-											: `${current?.price * count}`}
-									</p>
+									<div className="flex">
+										<p className="text-lg mr-4">ksh</p>
+										<p className="text-2xl">
+											{finalCurrent
+												? `${finalCurrent?.price * count}`
+												: `${current?.price * count}`}
+										</p>
+									</div>
 								</div>
 								<div className="flex justify-between items-center">
 									<div className="font-bold lg:mr-12">
