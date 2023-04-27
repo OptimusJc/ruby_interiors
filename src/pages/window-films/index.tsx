@@ -15,12 +15,12 @@ const responsive = {
 		// the naming can be any, depends on you.
 		breakpoint: { max: 4000, min: 3000 },
 		items: 6,
-		slidesToSlide: 3, // optional, default to 1.
+		slidesToSlide: 5, // optional, default to 1.
 	},
 	desktop: {
 		breakpoint: { max: 3000, min: 1024 },
 		items: 4,
-		slidesToSlide: 3, // optional, default to 1.
+		slidesToSlide: 4, // optional, default to 1.
 	},
 	tablet: {
 		breakpoint: { max: 1024, min: 464 },
@@ -93,6 +93,8 @@ const WindowFilms: React.FC = () => {
 		current = results[0];
 	}
 
+	console.log(current);
+
 	let list: any[];
 
 	const buttonHandler = (e: any) => {
@@ -138,7 +140,7 @@ const WindowFilms: React.FC = () => {
 									<li onClick={handleCheck} key={product.id}>
 										<Link
 											href={`/window-films`}
-											className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
+											className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2 capitalize"
 											id={product.id}
 										>
 											{product.attributes.subCategory}
@@ -149,7 +151,7 @@ const WindowFilms: React.FC = () => {
 					</ul>
 
 					<Suspense fallback={<div>Data not found!</div>}>
-						<div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
+						<div className="my-4 lg:flex lg:justify-between xl:items-center xl:justify-around">
 							<div className="max-w-sm mb-4 overflow-hidden md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl lg:h-2/3">
 								<Image
 									src={

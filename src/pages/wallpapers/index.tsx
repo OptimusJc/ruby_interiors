@@ -9,23 +9,28 @@ import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { OptionalImages, Product } from "../../utils/PropTypes";
 import topFunction from "../../utils/topFunction";
-// import ModalContent from "@/components/modal/ModalContent";
 
 const responsive = {
+	superLargeDesktop: {
+		// the naming can be any, depends on you.
+		breakpoint: { max: 4000, min: 3000 },
+		items: 6,
+		slidesToSlide: 5, // optional, default to 1.
+	},
 	desktop: {
 		breakpoint: { max: 3000, min: 1024 },
-		items: 3,
-		paritialVisibilityGutter: 60,
+		items: 4,
+		slidesToSlide: 4, // optional, default to 1.
 	},
 	tablet: {
 		breakpoint: { max: 1024, min: 464 },
-		items: 2,
-		paritialVisibilityGutter: 50,
+		items: 3,
+		slidesToSlide: 2, // optional, default to 1.
 	},
 	mobile: {
 		breakpoint: { max: 464, min: 0 },
 		items: 1,
-		paritialVisibilityGutter: 30,
+		slidesToSlide: 1, // optional, default to 1.
 	},
 };
 
@@ -147,22 +152,26 @@ const Wallpapers: React.FC = () => {
 					</ul>
 
 					<Suspense fallback={<div>Data not found!</div>}>
-						<div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
-							<div className="w-full h-full relative">
+						<div className="my-4 lg:flex lg:justify-between xl:items-center xl:justify-around">
+							<div className="max-w-sm mb-4 overflow-hidden md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl lg:h-2/3">
 								<Image
 									src={
 										finalTemp
 											? `${finalTemp.attributes.url}`
 											: `${initialData?.image.data.attributes.url}`
 									}
-									width={600}
-									height={600}
-									alt="image"
-									className="py-5 lg:py-0 lg:mr-12 xl:max-w-3xl"
+									width={400}
+									height={400}
+									alt={
+										finalTemp
+											? `${finalTemp.attributes.name}`
+											: `${initialData?.image.data.attributes.name}`
+									}
+									className="md:w-full md:object-cover md:object-center"
 								/>
 							</div>
 
-							<div className="lg:max-w-xl xl:max-w-2xl">
+							<div className="p-4 lg:pl-6 md:max-w-xl lg:w-1/2">
 								<h3 className="text-2xl font-bold mb-4 capitalize">
 									{current.title}
 								</h3>
@@ -178,17 +187,17 @@ const Wallpapers: React.FC = () => {
 							<div className="pb-12 pt-6 flex flex-col justify-between lg:items-end">
 								<div className="font-bold flex justify-between my-4">
 									<p className="mr-12">Amount/Meter</p>
-									<p className="text-2xl">
-										<span>ksh</span>
-										{current.price}
-									</p>
+									<div className="flex">
+										<p className="text-lg pr-4">ksh</p>
+										<p className="text-2xl">{`${current?.price}`}</p>
+									</div>
 								</div>
 								<div className="font-bold flex justify-between my-4">
 									<p className="mr-12">Total</p>
-									<p className="text-2xl">
-										<span>ksh</span>
-										{current.price * count}
-									</p>
+									<div className="flex">
+										<p className="text-lg mr-4">ksh</p>
+										<p className="text-2xl">{`${current?.price * count}`}</p>
+									</div>
 								</div>
 								<div className="flex justify-between items-center">
 									<div className="font-bold lg:mr-12">
@@ -237,8 +246,8 @@ const Wallpapers: React.FC = () => {
 													<Image
 														src={`${product?.attributes.url}`}
 														alt={product.id}
-														width={600}
-														height={600}
+														width={400}
+														height={400}
 													/>
 												</button>
 											);
@@ -256,8 +265,8 @@ const Wallpapers: React.FC = () => {
 														<Image
 															src={`${singleData?.attributes.url}`}
 															alt={singleData.id}
-															width={600}
-															height={600}
+															width={400}
+															height={400}
 														/>
 													</button>
 												);

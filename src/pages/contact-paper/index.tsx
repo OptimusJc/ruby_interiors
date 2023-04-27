@@ -15,7 +15,7 @@ const responsive = {
 		// the naming can be any, depends on you.
 		breakpoint: { max: 4000, min: 3000 },
 		items: 6,
-		slidesToSlide: 4, // optional, default to 1.
+		slidesToSlide: 5, // optional, default to 1.
 	},
 	desktop: {
 		breakpoint: { max: 3000, min: 1024 },
