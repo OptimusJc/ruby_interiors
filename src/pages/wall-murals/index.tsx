@@ -73,15 +73,18 @@ const WallMurals: React.FC = () => {
 	};
 
 	let initialData = products[0].attributes.productInfo[0];
+	let initialImageList =
+		products[0].attributes.productInfo[0].optionalImages.data.filter(
+			(image: any) => image !== initialData.image.data
+		);
 
 	let currentImage: any;
 	let optionalImagesTotal: any;
 
 	if (products.length && results.length == 0) {
-		optionalImagesTotal =
-			products[0].attributes.productInfo[0].optionalImages.data;
+		optionalImagesTotal = initialImageList;
 		current = initialData;
-		currentImage = products[0].attributes.productInfo[0].image.data;
+		currentImage = initialData.image.data;
 	} else if (results.length) {
 		optionalImagesTotal = results[0]?.optionalImages.data;
 		current = results[0];
@@ -132,7 +135,7 @@ const WallMurals: React.FC = () => {
 									<li onClick={handleCheck} key={product.id}>
 										<Link
 											href={`/wall-murals`}
-											className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2"
+											className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2 capitalize"
 											id={product.id}
 										>
 											{product.attributes.subCategory}
