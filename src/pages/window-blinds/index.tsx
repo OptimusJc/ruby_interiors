@@ -8,6 +8,7 @@ import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
 import topFunction from "../../utils/topFunction";
+import useSWR from "swr";
 
 const responsive = {
 	superLargeDesktop: {
@@ -57,8 +58,16 @@ const responsiveSwatch = {
 	},
 };
 
+const fetcher = async () => {
+	const res = await fetch(
+		`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchBlinds}`
+	);
+	const data = await res.json();
+
+	return data.data;
+};
+
 const WindowBlinds: React.FC = () => {
-	const [products, setProducts] = useState<any[]>([]);
 	let [finalCurrent, setFinalCurrent] = useState<any>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
 	const [count, setCount] = useState<number>(1);
@@ -68,25 +77,10 @@ const WindowBlinds: React.FC = () => {
 
 	let current: any = undefined;
 
-	const fetchProducts = async () => {
-		try {
-			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchBlinds}`
-			);
-			const data = await res.json();
-			setProducts(data.data);
-		} catch (err) {
-			console.log(err);
-		}
-	};
+	const { data: products, isLoading, error } = useSWR("window-blinds", fetcher);
 
-	useEffect(() => {
-		fetchProducts();
-	}, []);
-
-	if (!products.length) {
-		return <div className="text-center text-sm">loading data...</div>;
-	}
+	if (isLoading) return <div>Loading from swr</div>;
+	if (error) return <div>error</div>;
 
 	const handleCheck = (e: any) => {
 		products &&

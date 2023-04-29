@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import useSWR from "swr";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
@@ -34,8 +34,16 @@ const responsive = {
 	},
 };
 
+const fetcher = async () => {
+	const res = await fetch(
+		`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchCarpets}`
+	);
+	const data = await res.json();
+
+	return data.data;
+};
+
 const Carpets: React.FC = () => {
-	const [products, setProducts] = useState<any[]>([]);
 	let [finalCurrent, setFinalCurrent] = useState<Product>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
 	const [count, setCount] = useState<number>(1);
@@ -45,25 +53,10 @@ const Carpets: React.FC = () => {
 
 	let current: any = undefined;
 
-	const fetchProducts = async () => {
-		try {
-			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchCarpets}`
-			);
-			const data = await res.json();
-			setProducts(data.data);
-		} catch (err) {
-			console.log(err);
-		}
-	};
+	const { data: products, isLoading, error } = useSWR("carpets", fetcher);
 
-	useEffect(() => {
-		fetchProducts();
-	}, []);
-
-	if (!products.length) {
-		return <div className="text-center text-sm">loading data...</div>;
-	}
+	if (isLoading) return <div>Loading from swr</div>;
+	if (error) return <div>error</div>;
 
 	const handleCheck = (e: any) => {
 		products &&

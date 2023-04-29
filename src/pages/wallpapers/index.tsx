@@ -9,6 +9,7 @@ import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { OptionalImages, Product } from "../../utils/PropTypes";
 import topFunction from "../../utils/topFunction";
+import useSWR from "swr";
 
 const responsive = {
 	superLargeDesktop: {
@@ -34,8 +35,16 @@ const responsive = {
 	},
 };
 
+const fetcher = async () => {
+	const res = await fetch(
+		`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWallpaper}`
+	);
+	const data = await res.json();
+
+	return data.data;
+};
+
 const Wallpapers: React.FC = () => {
-	const [products, setProducts] = useState<any[]>([]);
 	const [count, setCount] = useState<number>(1);
 	const [total, setTotal] = useState<number>(0);
 	const [showModal, setShowModal] = useState<boolean>(false);
@@ -45,21 +54,10 @@ const Wallpapers: React.FC = () => {
 
 	let current: any = undefined;
 
-	const fetchProducts = async () => {
-		try {
-			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWallpaper}`
-			);
-			const data = await res.json();
-			setProducts(data.data);
-		} catch (err) {
-			console.log(err);
-		}
-	};
+	const { data: products, isLoading, error } = useSWR("wallpapers", fetcher);
 
-	useEffect(() => {
-		fetchProducts();
-	}, []);
+	if (isLoading) return <div>Loading from swr</div>;
+	if (error) return <div>error</div>;
 
 	if (!products.length) {
 		return <div className="text-center text-sm">loading data...</div>;
@@ -70,7 +68,7 @@ const Wallpapers: React.FC = () => {
 			products.map((product: any) => {
 				if (product.id == Number(e.target.id)) {
 					setResults(product.attributes.productInfo);
-					setImageArrayFinal([]);
+					// setImageArrayFinal([]);
 					setFinalTemp(undefined);
 					setFinalTemp(product.attributes.productInfo[0].image.data);
 				}

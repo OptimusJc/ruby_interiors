@@ -21,9 +21,17 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
 						const par2 = "</p>";
 						const hellip = "[&hellip;]";
 
-						const parFiltered1 = blog.excerpt.rendered.replace(par1, "");
-						const parFiltered2 = parFiltered1.replace(par2, "");
-						const finalBlogExcerpt = parFiltered2.replace(hellip, "");
+						const garbage =
+							".svg]{width:48px}.elementor-widget-image img{vertical-align:middle;display:inline-block} /*! elementor - v3.8.1 - 13-11-2022 */ .elementor-heading-title{padding:0;margin:0;line-height:1}.elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a{color:inherit;font-size:inherit;line-height:inherit}.elementor-widget-heading .elementor-heading-title.elementor-size-small{font-size:15px}.elementor-widget-heading .elementor-heading-title.elementor-size-medium{font-size:19px}.elemento";
+
+						const parFiltered1 = blog.excerpt.rendered.replace(par1, " ");
+						const parFiltered2 = parFiltered1.replace(par2, " ");
+						const parFiltered3 = parFiltered2.replace(
+							'svg"]{width:48px}.elementor-widget-image img{vertical-align:middle;display:inline-block}',
+							""
+						);
+						const parFiltered4 = parFiltered3.replace(garbage, " ");
+						const finalBlogExcerpt = parFiltered4.replace(hellip, " ");
 
 						return (
 							<Suspense

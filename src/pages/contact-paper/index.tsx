@@ -2,13 +2,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
 import { OptionalImages, Product } from "../../utils/PropTypes";
 import topFunction from "../../utils/topFunction";
+import useSWR from "swr";
 
 const responsive = {
 	superLargeDesktop: {
@@ -34,8 +34,16 @@ const responsive = {
 	},
 };
 
+const fetcher = async () => {
+	const res = await fetch(
+		`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchContactPaper}`
+	);
+	const data = await res.json();
+
+	return data.data;
+};
+
 const ContactPaper: React.FC = () => {
-	const [products, setProducts] = useState<any[]>([]);
 	const [count, setCount] = useState<number>(1);
 	const [total, setTotal] = useState<number>(0);
 	const [showModal, setShowModal] = useState<boolean>(false);
@@ -45,25 +53,10 @@ const ContactPaper: React.FC = () => {
 
 	let current: any = undefined;
 
-	const fetchProducts = async () => {
-		try {
-			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchContactPaper}`
-			);
-			const data = await res.json();
-			setProducts(data.data);
-		} catch (err) {
-			console.log(err);
-		}
-	};
+	const { data: products, isLoading, error } = useSWR("contact-paper", fetcher);
 
-	useEffect(() => {
-		fetchProducts();
-	}, []);
-
-	if (!products.length) {
-		return <div className="text-center text-sm">loading data...</div>;
-	}
+	if (isLoading) return <div>Loading from swr</div>;
+	if (error) return <div>error</div>;
 
 	const handleCheck = (e: any) => {
 		products &&
