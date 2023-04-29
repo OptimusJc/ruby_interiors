@@ -68,20 +68,29 @@ const Wallpapers: React.FC = () => {
 		products &&
 			products.map((product: any) => {
 				if (product.id == Number(e.target.id)) {
-					setResults(product.attributes.productInfo);
-					// setImageArrayFinal([]);
+					setImageArrayFinal([]);
 					setFinalTemp(undefined);
+					setResults(product.attributes.productInfo);
 					setFinalTemp(product.attributes.productInfo[0].image.data);
+					setImageArrayFinal(
+						product.attributes.productInfo[0].optionalImages.data
+					);
 				}
 			});
 	};
 
+	console.log("results", results);
+	console.log("products", products);
+	console.log("finalTemp", finalTemp);
+
 	let initialData = products[0].attributes.productInfo[0];
+	console.log(initialData);
 	let initialImageList =
 		products[0].attributes.productInfo[0].optionalImages.data.filter(
 			(image: any) => image !== initialData.image.data
 		);
 
+	console.log(initialImageList);
 	let currentImage: any;
 	let optionalImagesTotal: any;
 
@@ -95,22 +104,27 @@ const Wallpapers: React.FC = () => {
 		currentImage = results[0].image.data;
 	}
 
-	let list: any[];
+	let filteredList: any;
 
 	const buttonHandler = (e: any) => {
 		optionalImagesTotal.push(currentImage);
+		console.log("optionalImagesTotal", optionalImagesTotal);
 		for (let item of optionalImagesTotal) {
 			if (item.id === Number(e.target.alt)) {
+				console.log(item.id, e.target.alt);
 				let temp = item;
 				currentImage = temp;
-				list = optionalImagesTotal.filter((p: any) => p !== item);
+				let list = optionalImagesTotal.filter((p: any) => p !== item);
+				filteredList = [...new Set(list)];
+				console.log("list", filteredList);
 				setFinalTemp(currentImage);
 			}
 		}
-		setImageArrayFinal(list);
+		setImageArrayFinal(filteredList);
 
 		topFunction();
 	};
+	console.log("imageArrayFinal", imageArrayFinal);
 
 	const increament = () => {
 		setCount((count) => count + 1);
