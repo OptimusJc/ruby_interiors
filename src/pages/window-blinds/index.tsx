@@ -57,6 +57,7 @@ const responsiveSwatch = {
 		slidesToSlide: 1, // optional, default to 1.
 	},
 };
+import ModalContent from "@/components/modal/ModalContent";
 
 const fetcher = async () => {
 	const res = await fetch(
@@ -296,10 +297,18 @@ const WindowBlinds: React.FC = () => {
 									</div>
 									<button
 										className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
-										onClick={() => setShowModal(true)}
+										onClick={() => {
+											setShowModal(true);
+											getPrice();
+										}}
 									>
 										buy now
 									</button>
+									<ModalContent
+										onClose={() => setShowModal(false)}
+										show={showModal}
+										amount={total}
+									></ModalContent>
 								</div>
 							</div>
 						</div>

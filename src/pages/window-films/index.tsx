@@ -45,7 +45,6 @@ const fetcher = async () => {
 };
 
 const WindowFilms: React.FC = () => {
-	// const [products, setProducts] = useState<any[]>([]);
 	let [finalCurrent, setFinalCurrent] = useState<Product>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
 	const [count, setCount] = useState<number>(1);
@@ -55,22 +54,6 @@ const WindowFilms: React.FC = () => {
 
 	let current: any = undefined;
 
-	// const fetchProducts = async () => {
-	// 	try {
-	// 		const res = await fetch(
-	// 			`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWindowFilms}`
-	// 		);
-	// 		const data = await res.json();
-	// 		setProducts(data.data);
-	// 	} catch (err) {
-	// 		console.log(err);
-	// 	}
-	// };
-
-	// useEffect(() => {
-	// 	fetchProducts();
-	// }, []);
-
 	const { data: products, isLoading, error } = useSWR("window-films", fetcher);
 
 	if (isLoading) {
@@ -78,10 +61,6 @@ const WindowFilms: React.FC = () => {
 		return <div>Loading from swr</div>;
 	}
 	if (error) return <div>error</div>;
-
-	// if (!products.length) {
-	// 	return <div className="text-center text-sm">loading data...</div>;
-	// }
 
 	const handleCheck = (e: any) => {
 		products &&
