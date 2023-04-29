@@ -9,6 +9,7 @@ import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import topFunction from "../../utils/topFunction";
+import useSWR from "swr";
 
 const responsive = {
 	superLargeDesktop: {
@@ -34,8 +35,17 @@ const responsive = {
 	},
 };
 
+const fetcher = async () => {
+	const res = await fetch(
+		`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWindowFilms}`
+	);
+	const data = await res.json();
+
+	return data.data;
+};
+
 const WindowFilms: React.FC = () => {
-	const [products, setProducts] = useState<any[]>([]);
+	// const [products, setProducts] = useState<any[]>([]);
 	let [finalCurrent, setFinalCurrent] = useState<Product>();
 	let [productListFinal, setProductListFinal] = useState<any[]>([]);
 	const [count, setCount] = useState<number>(1);
@@ -45,25 +55,33 @@ const WindowFilms: React.FC = () => {
 
 	let current: any = undefined;
 
-	const fetchProducts = async () => {
-		try {
-			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWindowFilms}`
-			);
-			const data = await res.json();
-			setProducts(data.data);
-		} catch (err) {
-			console.log(err);
-		}
-	};
+	// const fetchProducts = async () => {
+	// 	try {
+	// 		const res = await fetch(
+	// 			`${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWindowFilms}`
+	// 		);
+	// 		const data = await res.json();
+	// 		setProducts(data.data);
+	// 	} catch (err) {
+	// 		console.log(err);
+	// 	}
+	// };
 
-	useEffect(() => {
-		fetchProducts();
-	}, []);
+	// useEffect(() => {
+	// 	fetchProducts();
+	// }, []);
 
-	if (!products.length) {
-		return <div className="text-center text-sm">loading data...</div>;
+	const { data: products, isLoading, error } = useSWR("window-films", fetcher);
+
+	if (isLoading) {
+		console.log("isLoading state: ", isLoading);
+		return <div>Loading from swr</div>;
 	}
+	if (error) return <div>error</div>;
+
+	// if (!products.length) {
+	// 	return <div className="text-center text-sm">loading data...</div>;
+	// }
 
 	const handleCheck = (e: any) => {
 		products &&
@@ -76,10 +94,10 @@ const WindowFilms: React.FC = () => {
 			});
 	};
 
-	let initialCurrent = products[0].attributes.productInfo[0];
+	let initialCurrent = products[0]?.attributes.productInfo[0];
 
 	let resultsList = results.filter((p) => p !== results[0]);
-	let initialProductList = products[0].attributes.productInfo.filter(
+	let initialProductList = products[0]?.attributes.productInfo.filter(
 		(p: any) => p !== initialCurrent
 	);
 
@@ -92,8 +110,6 @@ const WindowFilms: React.FC = () => {
 		productList = resultsList;
 		current = results[0];
 	}
-
-	console.log(current);
 
 	let list: any[];
 
@@ -157,7 +173,7 @@ const WindowFilms: React.FC = () => {
 									src={
 										finalCurrent
 											? `${finalCurrent?.image.data.attributes.url}`
-											: `${current && current.image.data.attributes.url}`
+											: `${current && current?.image.data.attributes.url}`
 									}
 									width={500}
 									height={500}
@@ -240,6 +256,7 @@ const WindowFilms: React.FC = () => {
 										className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
 										onClick={() => {
 											setShowModal(true);
+											getPrice();
 										}}
 									>
 										buy now
@@ -256,7 +273,7 @@ const WindowFilms: React.FC = () => {
 						<div>
 							<Carousel
 								ssr
-								partialVisbile
+								// partialVisbile
 								itemClass="image-item"
 								responsive={responsive}
 								className="bg-white-200"
