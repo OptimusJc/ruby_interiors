@@ -32,7 +32,7 @@ const postStk = async (req, res, ...args) => {
 		PartyA: contact,
 		PartyB: 174379,
 		PhoneNumber: contact,
-		CallBackURL: "https://mydomain.com/callback.js",
+		CallBackURL: "https://ruby-interiors.vercel.app/callback.js",
 		AccountReference: "Mpesa Test",
 		TransactionDesc: "Testing stk push",
 	};
