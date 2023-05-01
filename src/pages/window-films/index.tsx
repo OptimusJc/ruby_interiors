@@ -78,10 +78,10 @@ const WindowFilms: React.FC = () => {
 			});
 	};
 
-	let initialCurrent = products[1]?.attributes.productInfo[0];
+	let initialCurrent = products[0]?.attributes.productInfo[0];
 
 	let resultsList = results.filter((p) => p !== results[0]);
-	let initialProductList = products[1]?.attributes.productInfo.filter(
+	let initialProductList = products[0]?.attributes.productInfo.filter(
 		(p: any) => p !== initialCurrent
 	);
 
@@ -283,6 +283,9 @@ const WindowFilms: React.FC = () => {
 											);
 									  })
 									: productList?.map((product: any) => {
+											console.log(productList);
+											console.log(product);
+											debugger;
 											return (
 												<button
 													type="button"
