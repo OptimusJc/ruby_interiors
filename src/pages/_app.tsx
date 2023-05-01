@@ -1,8 +1,8 @@
-// import ErrorBoundary from "@/components/errorBoundary/ErrorBoundary";
 import "@/styles/globals.css";
+
 import type { AppProps } from "next/app";
 import { Poppins } from "next/font/google";
-
+import ErrorBoundary from "@/components/errorBoundary/ErrorBoundary";
 import Layout from "@/components/layout/Layout";
 
 const poppins = Poppins({
@@ -12,21 +12,21 @@ const poppins = Poppins({
 
 export default function App({ Component, pageProps }: AppProps) {
 	return (
-		// <ErrorBoundary>
-		<>
-			<style jsx global>
-				{`
-					html {
-						font-family: ${poppins.style.fontFamily};
-					}
-				`}
-			</style>
-			<div>
-				<Layout>
-					<Component {...pageProps} />;
-				</Layout>
-			</div>
-		</>
-		// </ErrorBoundary>
+		<ErrorBoundary>
+			<>
+				<style jsx global>
+					{`
+						html {
+							font-family: ${poppins.style.fontFamily};
+						}
+					`}
+				</style>
+				<div>
+					<Layout>
+						<Component {...pageProps} />
+					</Layout>
+				</div>
+			</>
+		</ErrorBoundary>
 	);
 }
