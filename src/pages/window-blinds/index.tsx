@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
@@ -9,6 +9,7 @@ import Requests from "../../utils/Requests";
 import { Product } from "../../utils/PropTypes";
 import topFunction from "../../utils/topFunction";
 import useSWR from "swr";
+import { ClapSpinner } from "react-spinners-kit";
 
 const responsive = {
 	superLargeDesktop: {
@@ -82,7 +83,9 @@ const WindowBlinds: React.FC = () => {
 
 	if (isLoading)
 		return (
-			<div className="text-center text-lg font-semibold">Loading data...</div>
+			<div className="flex justify-center items-center">
+				<ClapSpinner size={30} frontColor="#9b1c21" />
+			</div>
 		);
 	if (error)
 		return (

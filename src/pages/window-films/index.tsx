@@ -10,6 +10,7 @@ import { Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import topFunction from "../../utils/topFunction";
 import useSWR from "swr";
+import { ClapSpinner } from "react-spinners-kit";
 
 const responsive = {
 	superLargeDesktop: {
@@ -58,7 +59,9 @@ const WindowFilms: React.FC = () => {
 
 	if (isLoading)
 		return (
-			<div className="text-center text-lg font-semibold">Loading data...</div>
+			<div className="flex justify-center items-center">
+				<ClapSpinner size={30} frontColor="#9b1c21" />
+			</div>
 		);
 	if (error)
 		return (
@@ -283,9 +286,6 @@ const WindowFilms: React.FC = () => {
 											);
 									  })
 									: productList?.map((product: any) => {
-											console.log(productList);
-											console.log(product);
-											debugger;
 											return (
 												<button
 													type="button"
