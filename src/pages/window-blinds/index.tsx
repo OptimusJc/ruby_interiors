@@ -205,6 +205,15 @@ const WindowBlinds: React.FC = () => {
 									>
 										{finalCurrent
 											? finalCurrent?.swatches?.data.map((product: any) => {
+													const pattern = [
+														"-Vertical Blinds Fabric.jpg",
+														"Vertical Blinds Fabric.jpg",
+														"-Vertical Blinds Fabric.jpg",
+														"- Vertical Blinds Fabric.jpg",
+														"-Vertical-blinds-.jpg",
+													];
+													let regex = new RegExp(pattern.join("|"), "gi");
+
 													return (
 														<div key={product?.id} className="mx-1">
 															<Image
@@ -214,6 +223,9 @@ const WindowBlinds: React.FC = () => {
 																height={120}
 																className="w-24 h-24"
 															/>
+															<p className="text-xs">
+																{product?.attributes.name.replace(regex, "")}
+															</p>
 														</div>
 													);
 											  })
@@ -229,6 +241,9 @@ const WindowBlinds: React.FC = () => {
 																	height={120}
 																	className="w-24 h-24"
 																/>
+																<p className="text-xs">
+																	{product?.attributes.name}
+																</p>
 															</div>
 														);
 													}
