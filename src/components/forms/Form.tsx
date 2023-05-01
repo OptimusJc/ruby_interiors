@@ -1,7 +1,7 @@
-"use client";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { sendContactForm } from "../../../lib/api";
+import { useState } from "react";
 
 import { ToastContainer, ToastContainerProps, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -12,7 +12,12 @@ type BasicFormProps = {
 
 const BasicForm: React.FC<BasicFormProps> = (props) => {
 	const { title } = props;
-	const notify = () => toast.success("Successfully Sent!");
+	const notify = () =>
+		toast.success("Successfully Sent!", {
+			position: toast.POSITION.TOP_CENTER,
+			// className: "flex justify-center items-center",
+		});
+	const [isSubmitting, setIsSubmitting] = useState(false);
 
 	const formik = useFormik({
 		enableReinitialize: true,
@@ -37,6 +42,7 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 		}),
 		onSubmit: async (values, { resetForm }) => {
 			try {
+				setIsSubmitting(true);
 				await sendContactForm(values);
 				notify();
 				resetForm({
@@ -49,6 +55,7 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 						subject: "",
 					},
 				});
+				setIsSubmitting(false);
 			} catch (error) {
 				console.log(error);
 			}
@@ -199,19 +206,9 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 					type="submit"
 					className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 w-full md:w-72"
 				>
-					{title}
+					{isSubmitting ? "submitting..." : title}
 				</button>
-				{/* <ToastContainer />*/}
-
-				<ToastContainer
-					// toastClassName={({ type }) =>
-					// 	contextClass[type || "default"] +
-					// 	" relative flex p-1 min-h-10 rounded-md justify-between overflow-hidden cursor-pointer"
-					// }
-					bodyClassName={() => "text-sm font-white font-med block p-3"}
-					position="bottom-left"
-					autoClose={3000}
-				/>
+				<ToastContainer />
 			</div>
 		</form>
 	);
