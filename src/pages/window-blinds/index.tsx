@@ -343,6 +343,9 @@ const WindowBlinds: React.FC = () => {
 						</div>
 
 						<div>
+							<h3 className="text-lg font-semibold capitalize">
+								Colors available:{" "}
+							</h3>
 							<Carousel
 								ssr
 								partialVisbile
