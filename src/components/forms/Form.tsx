@@ -3,7 +3,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { sendContactForm } from "../../../lib/api";
 
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer, ToastContainerProps, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 type BasicFormProps = {
@@ -12,10 +12,7 @@ type BasicFormProps = {
 
 const BasicForm: React.FC<BasicFormProps> = (props) => {
 	const { title } = props;
-	const notify = () =>
-		toast.success("Successfully Sent!", {
-			position: toast.POSITION.TOP_CENTER,
-		});
+	const notify = () => toast.success("Successfully Sent!");
 
 	const formik = useFormik({
 		enableReinitialize: true,
@@ -60,13 +57,13 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 
 	return (
 		<form
-			className="mt-9 md:flex md:flex-col md:justify-center shadow-md shadow-white-200 py-4"
+			className="mt-9 md:flex md:flex-col md:justify-center px-2 shadow-md shadow-white-200 py-4"
 			action="https://formsubmit.co/otienoj.cruz@gmail.com"
 			method="POST"
 			onSubmit={formik.handleSubmit}
 		>
 			<div className="flex flex-col md:flex-row md:justify-evenly lg:justify-around">
-				<div className="md:w-5/12">
+				<div className="md:w-6/12 md:mr-4">
 					<div>
 						<label htmlFor="firstName" className="block text-sm font-medium">
 							First Name
@@ -171,7 +168,7 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 					</div>
 				</div>
 
-				<div className="sm:col-span-2 md:w-5/12">
+				<div className="sm:col-span-2 md:w-6/12">
 					<label
 						htmlFor="message"
 						className="block text-sm font-medium text-gray-700"
@@ -204,7 +201,17 @@ const BasicForm: React.FC<BasicFormProps> = (props) => {
 				>
 					{title}
 				</button>
-				<ToastContainer />
+				{/* <ToastContainer />*/}
+
+				<ToastContainer
+					// toastClassName={({ type }) =>
+					// 	contextClass[type || "default"] +
+					// 	" relative flex p-1 min-h-10 rounded-md justify-between overflow-hidden cursor-pointer"
+					// }
+					bodyClassName={() => "text-sm font-white font-med block p-3"}
+					position="bottom-left"
+					autoClose={3000}
+				/>
 			</div>
 		</form>
 	);

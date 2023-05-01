@@ -1,4 +1,3 @@
-"use client";
 import Form from "../../components/forms/Form";
 
 const Contact = () => {
@@ -9,6 +8,7 @@ const Contact = () => {
 	};
 
 	// TODO: contact index 5
+
 	return (
 		<div className="container">
 			<div className="mx-auto  lg:px-4">
@@ -116,7 +116,7 @@ const Contact = () => {
 						</div>
 					</div>
 
-					<div className="flex flex-col justify-center items-center ">
+					<div className="flex flex-col justify-center items-center">
 						<h6 className="font-bold lg:text-2xl">Hours of Operation</h6>
 						<div className="flex justify-between mt-3">
 							<p className="text-xs w-28  break-words text-center md:w-auto md:border-r-2 md:px-4 lg:text-sm">

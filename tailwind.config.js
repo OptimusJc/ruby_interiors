@@ -7,7 +7,8 @@ module.exports = {
 		},
 		colors: {
 			maroon: {
-				200: "#f4e4e4",
+				// 200: "#f4e4e4",
+				200: "#faf5f5",
 				500: "#9b1c21",
 			},
 			"black-100": "#000000",
