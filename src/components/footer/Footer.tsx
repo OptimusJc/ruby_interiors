@@ -1,19 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-
-import logo from "../../../public/ruby_logo.webp";
-import whatsapp from "../../../public/whatsapp.svg";
-import facebook from "../../../public/facebook.svg";
-import linkedin from "../../../public/linkedin.svg";
-import youtube from "../../../public/youtube.svg";
-import instagram from "../../../public/instagram.svg";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
 
+import facebook from "../../../public/facebook.svg";
+import instagram from "../../../public/instagram.svg";
+import linkedin from "../../../public/linkedin.svg";
+import logo from "../../../public/ruby_logo.webp";
+import whatsapp from "../../../public/whatsapp.svg";
+import youtube from "../../../public/youtube.svg";
+
 const Footer = () => {
-	const lat = -1.27707;
-	const long = 36.82164;
+	const LAT = -1.27707;
+	const LONG = 36.82164;
+
 	const showInMapClicked = () => {
-		window.open("https://maps.google.com?q=" + lat + "," + long);
+		window.open("https://maps.google.com?q=" + LAT + "," + LONG);
 	};
 
 	return (
