@@ -56,17 +56,28 @@ const ContactPaper: React.FC = () => {
 
 	const { data: products, isLoading, error } = useSWR("contact-paper", fetcher);
 
-	if (isLoading) return <div>Loading from swr</div>;
-	if (error) return <div>error</div>;
+	if (isLoading)
+		return (
+			<div className="text-center text-lg font-semibold">Loading data...</div>
+		);
+	if (error)
+		return (
+			<div className="text-maroon-500 text-lg font-semibold text-center">
+				Error loading data!
+			</div>
+		);
 
 	const handleCheck = (e: any) => {
 		products &&
 			products.map((product: any) => {
 				if (product.id == Number(e.target.id)) {
-					setResults(product.attributes.productInfo);
 					setImageArrayFinal([]);
 					setFinalTemp(undefined);
+					setResults(product.attributes.productInfo);
 					setFinalTemp(product.attributes.productInfo[0].image.data);
+					setImageArrayFinal(
+						product.attributes.productInfo[0].optionalImages.data
+					);
 				}
 			});
 	};

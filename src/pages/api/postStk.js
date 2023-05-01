@@ -1,12 +1,10 @@
-import createToken from "./createToken";
-// import globalPayment from "./globalPayment";
 const axios = require("axios");
 
 const postStk = async (req, res, ...args) => {
-	console.log(req.body);
 	let token = req.body[0].token;
 	let amount = req.body[0].amount;
-	let contact = req.body[0].contact;
+	let number = req.body[0].contact.slice(1);
+	let contact = Number(`254${number}`);
 
 	const shortCode = 174379;
 	const passkey =
@@ -30,16 +28,14 @@ const postStk = async (req, res, ...args) => {
 		Password: password,
 		Timestamp: timestamp,
 		TransactionType: "CustomerPayBillOnline",
-		Amount: amount,
+		Amount: 1,
 		PartyA: contact,
 		PartyB: 174379,
 		PhoneNumber: contact,
-		CallBackURL: "https://mydomain.com/path",
+		CallBackURL: "https://mydomain.com/callback.js",
 		AccountReference: "Mpesa Test",
 		TransactionDesc: "Testing stk push",
 	};
-
-	// console.log(data);
 
 	await axios
 		.post(url, data, {
@@ -48,7 +44,7 @@ const postStk = async (req, res, ...args) => {
 			},
 		})
 		.then((data) => {
-			console.log("data.data", data.data);
+			console.log("data.data: ", data.data);
 			res.status(200).json(data.data);
 		})
 		.catch((err) => {

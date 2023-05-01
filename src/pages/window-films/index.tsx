@@ -56,11 +56,16 @@ const WindowFilms: React.FC = () => {
 
 	const { data: products, isLoading, error } = useSWR("window-films", fetcher);
 
-	if (isLoading) {
-		console.log("isLoading state: ", isLoading);
-		return <div>Loading from swr</div>;
-	}
-	if (error) return <div>error</div>;
+	if (isLoading)
+		return (
+			<div className="text-center text-lg font-semibold">Loading data...</div>
+		);
+	if (error)
+		return (
+			<div className="text-maroon-500 text-lg font-semibold text-center">
+				Error loading data!
+			</div>
+		);
 
 	const handleCheck = (e: any) => {
 		products &&
@@ -149,6 +154,7 @@ const WindowFilms: React.FC = () => {
 						<div className="my-4 lg:flex lg:justify-between xl:items-center xl:justify-around">
 							<div className="max-w-sm mb-4 overflow-hidden md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl lg:h-2/3">
 								<Image
+									priority
 									src={
 										finalCurrent
 											? `${finalCurrent?.image.data.attributes.url}`

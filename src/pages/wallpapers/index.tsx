@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { Suspense, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { Suspense, useState } from "react";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
@@ -57,12 +56,16 @@ const Wallpapers: React.FC = () => {
 
 	const { data: products, isLoading, error } = useSWR("wallpapers", fetcher);
 
-	if (isLoading) return <div>Loading from swr</div>;
-	if (error) return <div>error</div>;
-
-	if (!products.length) {
-		return <div className="text-center text-sm">loading data...</div>;
-	}
+	if (isLoading)
+		return (
+			<div className="text-center text-lg font-semibold">Loading data...</div>
+		);
+	if (error)
+		return (
+			<div className="text-maroon-500 text-lg font-semibold text-center">
+				Error loading data!
+			</div>
+		);
 
 	const handleCheck = (e: any) => {
 		products &&
@@ -115,11 +118,13 @@ const Wallpapers: React.FC = () => {
 				let temp = item;
 				currentImage = temp;
 				let list = optionalImagesTotal.filter((p: any) => p !== item);
+				debugger;
 				filteredList = [...new Set(list)];
 				console.log("list", filteredList);
 				setFinalTemp(currentImage);
 			}
 		}
+
 		setImageArrayFinal(filteredList);
 
 		topFunction();

@@ -80,8 +80,16 @@ const WindowBlinds: React.FC = () => {
 
 	const { data: products, isLoading, error } = useSWR("window-blinds", fetcher);
 
-	if (isLoading) return <div>Loading from swr</div>;
-	if (error) return <div>error</div>;
+	if (isLoading)
+		return (
+			<div className="text-center text-lg font-semibold">Loading data...</div>
+		);
+	if (error)
+		return (
+			<div className="text-maroon-500 text-lg font-semibold text-center">
+				Error loading data!
+			</div>
+		);
 
 	const handleCheck = (e: any) => {
 		products &&
