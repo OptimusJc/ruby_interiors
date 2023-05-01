@@ -242,7 +242,10 @@ const WindowBlinds: React.FC = () => {
 																	className="w-24 h-24"
 																/>
 																<p className="text-xs">
-																	{product?.attributes.name}
+																	{product?.attributes.name.replace(
+																		"Vertical Blinds Fabric.jpg",
+																		""
+																	)}
 																</p>
 															</div>
 														);
