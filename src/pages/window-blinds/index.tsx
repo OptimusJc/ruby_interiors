@@ -363,18 +363,17 @@ const WindowBlinds: React.FC = () => {
 													className="h-full w-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 													onClick={buttonHandler}
 												>
-													<p className="font-semibold p-2">
-														{product?.image.data.attributes.name.replace(
-															/.jpg|.png/,
-															""
-														)}
-													</p>
 													<Image
 														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
 														width={400}
 														height={400}
 													/>
+													<p className="pt-2">
+														{product?.image.data.attributes.name
+															.replace(/.jpg|.png/, "")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })
@@ -387,18 +386,17 @@ const WindowBlinds: React.FC = () => {
 													key={product.id}
 													onClick={buttonHandler}
 												>
-													<p className="font-semibold p-2">
-														{product?.image.data.attributes.name.replace(
-															/.jpg|.png/,
-															""
-														)}
-													</p>
 													<Image
 														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
 														width={400}
 														height={400}
 													/>
+													<p className="pt-2">
+														{product?.image.data.attributes.name
+															.replace(/.jpg|.png/, "")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })}
