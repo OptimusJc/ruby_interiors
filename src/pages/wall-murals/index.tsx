@@ -257,8 +257,8 @@ const WallMurals: React.FC = () => {
 								keyBoardControl={true}
 								className="bg-white-200"
 							>
-								{optionalImagesTotal.length
-									? optionalImagesTotal?.map((product) => {
+								{imageArrayFinal.length
+									? imageArrayFinal?.map((product) => {
 											return (
 												<button
 													type="button"
