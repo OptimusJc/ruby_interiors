@@ -28,7 +28,7 @@ const postStk = async (req, res, ...args) => {
 		Password: password,
 		Timestamp: timestamp,
 		TransactionType: "CustomerPayBillOnline",
-		Amount: amount,
+		Amount: 1,
 		PartyA: contact,
 		PartyB: 174379,
 		PhoneNumber: contact,
