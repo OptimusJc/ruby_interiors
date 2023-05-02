@@ -248,7 +248,6 @@ const ContactPaper: React.FC = () => {
 									<ModalContent
 										onClose={() => setShowModal(false)}
 										show={showModal}
-										amount={total}
 									></ModalContent>
 								</div>
 							</div>
