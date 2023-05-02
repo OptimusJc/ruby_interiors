@@ -71,10 +71,10 @@ const WallMurals: React.FC = () => {
 					setImageArrayFinal([]);
 					setFinalTemp(undefined);
 					setResults(product.attributes.productInfo);
-					// 	setFinalTemp(product.attributes.productInfo[0].image.data);
-					// 	setImageArrayFinal(
-					// 		product.attributes.productInfo[0].optionalImages.data
-					// 	);
+					setFinalTemp(product.attributes.productInfo[0].image.data);
+					setImageArrayFinal(
+						product.attributes.productInfo[0].optionalImages.data
+					);
 				}
 			});
 	};
@@ -86,28 +86,45 @@ const WallMurals: React.FC = () => {
 	let optionalImagesTotal: any[] = [];
 
 	if (products.length && results.length == 0) {
-		optionalImagesTotal = initialImageList;
+		const result = Array.from(
+			new Set(initialImageList.map((a: any) => a.id))
+		).map((id) => {
+			return initialImageList.find((a: any) => a.id === id);
+		});
+		optionalImagesTotal = result;
 		current = initialData;
 		currentImage = initialData.image.data;
 	} else if (results.length) {
-		optionalImagesTotal = results[0]?.optionalImages.data;
+		const category = results[0]?.optionalImages.data;
+		const result = Array.from(new Set(category.map((a: any) => a.id))).map(
+			(id) => {
+				return category.find((a: any) => a.id === id);
+			}
+		);
+
+		optionalImagesTotal = result;
 		current = results[0];
 		currentImage = results[0].image.data;
 	}
 
-	let list: any[];
-
 	const buttonHandler = (e: any) => {
-		// optionalImagesTotal.push(currentImage);
-		// for (let item of optionalImagesTotal) {
-		// 	if (item.id === Number(e.target.alt)) {
-		// 		let temp = item;
-		// 		currentImage = temp;
-		// 		list = optionalImagesTotal.filter((p: any) => p !== item);
-		// 		setFinalTemp(currentImage);
-		// 	}
-		// }
-		// setImageArrayFinal(list);
+		optionalImagesTotal.push(currentImage);
+		for (let item of optionalImagesTotal) {
+			if (item.id === Number(e.target.alt)) {
+				let temp = item;
+				currentImage = temp;
+				let array: any[] = [];
+
+				for (let image of optionalImagesTotal) {
+					if (image.id === item.id) {
+						array = optionalImagesTotal.filter((a: any) => a.id !== image.id);
+					}
+				}
+
+				setImageArrayFinal(array);
+				setFinalTemp(currentImage);
+			}
+		}
 		topFunction();
 	};
 

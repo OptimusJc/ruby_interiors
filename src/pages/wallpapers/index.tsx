@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { OptionalImages, Product } from "../../utils/PropTypes";
 import topFunction from "../../utils/topFunction";
 import useSWR from "swr";
 import ModalContent from "@/components/modal/ModalContent";
@@ -50,7 +49,7 @@ const Wallpapers: React.FC = () => {
 	const [total, setTotal] = useState<number>(0);
 	const [showModal, setShowModal] = useState<boolean>(false);
 	const [results, setResults] = useState<any[]>([]);
-	const [imageArrayFinal, setImageArrayFinal] = useState<OptionalImages[]>([]);
+	const [imageArrayFinal, setImageArrayFinal] = useState<any[]>([]);
 	let [finalTemp, setFinalTemp] = useState<any>();
 
 	let current: any = undefined;
@@ -77,70 +76,62 @@ const Wallpapers: React.FC = () => {
 					setImageArrayFinal([]);
 					setFinalTemp(undefined);
 					setResults(product.attributes.productInfo);
-					// setFinalTemp(product.attributes.productInfo[0].image.data);
-					// setImageArrayFinal(
-					// 	product.attributes.productInfo[0].optionalImages.data
-					// );
+					setFinalTemp(product.attributes.productInfo[0].image.data);
+					setImageArrayFinal(
+						product.attributes.productInfo[0].optionalImages.data
+					);
 				}
 			});
 	};
-
-	// console.log("products", products);
-	// console.log("finalTemp", finalTemp);
 
 	let initialData = products[0].attributes.productInfo[0];
 
 	let initialImageList = initialData.optionalImages.data;
 	let currentImage: any;
-	let optionalImagesTotal: any[] = [];
+	let optionalImagesTotal: any;
 
 	if (products.length && results.length == 0) {
-		optionalImagesTotal = initialImageList;
+		const result = Array.from(
+			new Set(initialImageList.map((a: any) => a.id))
+		).map((id) => {
+			return initialImageList.find((a: any) => a.id === id);
+		});
+		optionalImagesTotal = result;
 		current = initialData;
 		currentImage = initialData.image.data;
-		console.log(optionalImagesTotal.length);
 	} else if (results.length) {
-		optionalImagesTotal = results[0]?.optionalImages.data;
+		const category = results[0]?.optionalImages.data;
+		const result = Array.from(new Set(category.map((a: any) => a.id))).map(
+			(id) => {
+				return category.find((a: any) => a.id === id);
+			}
+		);
+
+		optionalImagesTotal = result;
 		current = results[0];
 		currentImage = results[0].image.data;
 	}
 
-	// let filteredList: any;
-	// console.log(optionalImagesTotal);
-	// console.log(currentImage);
-
 	const buttonHandler = (e: any) => {
-		// optionalImagesTotal.push(currentImage);
-		// for (let item of optionalImagesTotal) {
-		// 	if (item.id === Number(e.target.alt)) {
-		// 		console.log(item.id, e.target.alt);
-		// 		// 		debugger;
-		// 		let temp = item;
-		// 		currentImage = temp;
-		// 		let list = optionalImagesTotal.filter(
-		// 			(image: any) => image.id !== item.id
-		// 		);
-		// 		// console.log("list: ", list);
-		// 		const uniqueObjectsSet = new Set(
-		// 			list.map((obj) => JSON.stringify(obj))
-		// 		);
-		// 		// console.log("uniqueObjectsSet: ", uniqueObjectsSet);
-		// 		const uniqueObjectsArray = Array.from(uniqueObjectsSet).map((str) =>
-		// 			JSON.parse(str)
-		// 		);
-		// 		console.log("uniqueObjectsArray: ", uniqueObjectsArray);
+		optionalImagesTotal.push(currentImage);
+		for (let item of optionalImagesTotal) {
+			if (item.id === Number(e.target.alt)) {
+				let temp = item;
+				currentImage = temp;
+				let array: any[] = [];
 
-		// 		// filteredList = [...new Set(list)];
-		// 		// 		console.log("list", filteredList);
-		// 		setFinalTemp(currentImage);
-		// 		setImageArrayFinal(uniqueObjectsArray);
-		// 	}
-		// }
+				for (let image of optionalImagesTotal) {
+					if (image.id === item.id) {
+						array = optionalImagesTotal.filter((a: any) => a.id !== image.id);
+					}
+				}
 
+				setImageArrayFinal(array);
+				setFinalTemp(currentImage);
+			}
+		}
 		topFunction();
 	};
-
-	console.log("imageArrayFinal", imageArrayFinal);
 
 	const increament = () => {
 		setCount((count) => count + 1);
@@ -271,8 +262,8 @@ const Wallpapers: React.FC = () => {
 								keyBoardControl={true}
 								className="bg-white-200"
 							>
-								{optionalImagesTotal.length
-									? optionalImagesTotal?.map((product) => {
+								{imageArrayFinal.length
+									? imageArrayFinal?.map((product) => {
 											return (
 												<button
 													type="button"
