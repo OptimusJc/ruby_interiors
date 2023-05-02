@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { sendContactForm } from "../../../lib/api";
 
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 ("react-dom");
-import fetchToken from "../../utils/fetchToken";
-import postStkUtil from "../../utils/postStkUtil";
 
-const ModalContent = ({ show, onClose, amount }) => {
+const ModalContent = ({ show, onClose }) => {
 	const [isBrowser, setIsBrowser] = useState(false);
-	const [contact, setContact] = useState("");
-	const [isProcessing, setIsProcessing] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
 
 	useEffect(() => {
 		setIsBrowser(true);
@@ -17,99 +19,248 @@ const ModalContent = ({ show, onClose, amount }) => {
 	const handleCloseClick = (e) => {
 		// e.preventDefault();
 		onClose();
-		setIsProcessing(false);
 	};
+
+	const notify = () =>
+		toast.success("Successfully Sent!", {
+			position: toast.POSITION.TOP_CENTER,
+			// className: "flex justify-center items-center",
+		});
+
+	const formik = useFormik({
+		enableReinitialize: true,
+		initialValues: {
+			firstName: "",
+			lastName: "lastname",
+			email: "",
+			contact: "",
+			subject: "",
+			message: "",
+		},
+		validationSchema: Yup.object({
+			firstName: Yup.string()
+				.max(10, "Must be 10 characters or less!")
+				.required("Required"),
+			email: Yup.string().email("Invalid email address").required("Required"),
+			contact: Yup.string()
+				.max(13, "Max characters is 13")
+				.required("Required"),
+			message: Yup.string().required("Message cannot be empty"),
+		}),
+		onSubmit: async (values, { resetForm }) => {
+			try {
+				console.log(values);
+				setIsSubmitting(true);
+				await sendContactForm(values);
+				notify();
+				resetForm({
+					values: {
+						firstName: "",
+						lastName: "",
+						email: "",
+						contact: "",
+						message: "",
+						subject: "",
+					},
+				});
+				setIsSubmitting(false);
+			} catch (error) {
+				console.log(error);
+			}
+		},
+	});
 
 	const modalContent = show ? (
 		<div>
 			<div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none ">
-				<div className="relative w-auto my-6 mx-auto max-w-3xl bg-maroon-500 text-white-100 ">
+				<div className="relative my-6 mx-auto bg-maroon-500 text-white-100 w-80 max-w-2xl md:w-full md:max-w-xl lg:max-w-3xl rounded-md border-2 border-black-100">
 					{/*content*/}
-					<div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-						{isProcessing === false ? (
-							<>
-								{/*header*/}
-								<div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-									<h4 className="text-xl font-semibold">Enter Phone Number:</h4>
-									<button
-										className="p-1 ml-auto bg-transparent border-0 text-black opacity-5 float-right text-3xl leading-none font-semibold outline-none focus:outline-none"
-										onClick={handleCloseClick}
-									>
-										<span className="bg-transparent text-black opacity-5 h-6 w-6 text-2xl block outline-none focus:outline-none">
-											×
-										</span>
-									</button>
-								</div>
-								{/*body*/}
-								<div className="relative p-6 flex-auto text-black-100 text-sm">
-									<input
-										type="tel"
-										placeholder="phone number"
-										maxLength={16}
-										value={contact}
-										checked={contact || 0}
-										onChange={(e) => setContact(e.target.value)}
-										required
-									/>
+					<div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none ">
+						{/*header*/}
+						<div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+							<h4 className="text-xl font-semibold">Place Order:</h4>
+							<button
+								className="p-1 ml-auto bg-transparent border-0 text-black opacity-5 float-right text-3xl leading-none font-semibold outline-none focus:outline-none"
+								onClick={handleCloseClick}
+							>
+								<span className="bg-transparent text-black opacity-5 h-6 w-6 text-2xl block outline-none focus:outline-none">
+									×
+								</span>
+							</button>
+						</div>
+						{/*body*/}
+						<div
+							className="relative p-4 flex-auto text-white-100 text-sm
+						"
+						>
+							<form
+								className="py-4 md:flex md:flex-col md:justify-center px-2 shadow-md shadow-white-200"
+								action="https://formsubmit.co/otienoj.cruz@gmail.com"
+								method="POST"
+								onSubmit={formik.handleSubmit}
+							>
+								<div className="flex flex-col md:flex-row md:justify-evenly lg:justify-around">
+									<div className="md:w-6/12 md:mr-4">
+										<div>
+											<label
+												htmlFor="firstName"
+												className="block text-sm font-medium"
+											>
+												Name
+											</label>
+											<div className="my-3 md:my-2">
+												<input
+													type="text"
+													name="firstName"
+													id="firstName"
+													placeholder="First Name"
+													autoComplete="name"
+													className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+													onChange={formik.handleChange}
+													value={formik.values.firstName}
+													onBlur={formik.handleBlur}
+												/>
 
-									<p className="text-white-100 font-medium py-4">
-										Amount Due: <span className="font-bold pr-4">{amount}</span>
-									</p>
+												{formik.touched.firstName && formik.errors.firstName ? (
+													<span className="text-white-100">
+														{formik.errors.firstName}
+													</span>
+												) : null}
+											</div>
+										</div>
+
+										<div className="hidden">
+											<label
+												htmlFor="lastName"
+												className="block text-sm font-medium"
+											>
+												Name
+											</label>
+											<div className="my-3 md:my-2">
+												<input
+													type="text"
+													name="lastName"
+													id="lastName"
+													placeholder="Last Name"
+													autoComplete="name"
+													className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+													onChange={formik.handleChange}
+													value={formik.values.lastName}
+													onBlur={formik.handleBlur}
+												/>
+
+												{formik.touched.lastName && formik.errors.lastName ? (
+													<span className="text-white-100">
+														{formik.errors.lastName}
+													</span>
+												) : null}
+											</div>
+										</div>
+
+										<div>
+											<label
+												htmlFor="email"
+												className="block text-sm font-medium text-gray-700"
+											>
+												Email
+											</label>
+											<div className="my-3 md:my-2">
+												<input
+													id="email"
+													name="email"
+													type="email"
+													placeholder="Email Address"
+													autoComplete="email"
+													className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+													onChange={formik.handleChange}
+													value={formik.values.email}
+													onBlur={formik.handleBlur}
+												/>
+
+												{formik.touched.email && formik.errors.email ? (
+													<span className="text-white-100">
+														{formik.errors.email}
+													</span>
+												) : null}
+											</div>
+										</div>
+
+										<div className="sm:col-span-2">
+											<label
+												htmlFor="contact"
+												className="block text-sm font-medium text-gray-700"
+											>
+												Phone
+											</label>
+											<div className="my-3 md:my-2">
+												<input
+													type="tel"
+													name="contact"
+													id="contact"
+													placeholder="Phone Number"
+													className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 bg-maroon-200 md:p-3"
+													onChange={formik.handleChange}
+													value={formik.values.contact}
+													onBlur={formik.handleBlur}
+												/>
+
+												{formik.touched.contact && formik.errors.contact ? (
+													<span className="text-white-100">
+														{formik.errors.contact}
+													</span>
+												) : null}
+											</div>
+										</div>
+									</div>
+
+									<div className="sm:col-span-2 md:w-6/12">
+										<label
+											htmlFor="message"
+											className="block text-sm font-medium text-gray-700"
+										>
+											Message
+										</label>
+										<div className="my-3 ">
+											<textarea
+												id="message"
+												name="message"
+												rows={4}
+												placeholder="Enter message"
+												className="shadow-sm text-black-100 focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 md:mb-8 bg-maroon-200 md:h-72"
+												onChange={formik.handleChange}
+												value={formik.values.message}
+												onBlur={formik.handleBlur}
+											/>
+
+											{formik.touched.message && formik.errors.message ? (
+												<span className="text-white-100">
+													{formik.errors.message}
+												</span>
+											) : null}
+										</div>
+									</div>
 								</div>
-							</>
-						) : (
-							<>
-								<div className="break-words w-80 p-4 text-base">
-									<h4 className="text-lg capitalize font-semibold py-4">
-										Request Sent
-									</h4>
-									<p>
-										Kindly enter your pin on your phone to confirm your payment
-										request immidiately.
-									</p>
-									<p className="pt-4">For assistance contact +254791333689</p>
+								<div className="md:text-center">
+									<button
+										type="submit"
+										className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 w-full md:w-72"
+									>
+										{isSubmitting ? "submitting..." : "Place Order"}
+									</button>
+									<ToastContainer />
 								</div>
-							</>
-						)}
+							</form>
+						</div>
+
 						{/*footer*/}
 						<div className="flex items-center justify-end p-6 border-t border-solid border-slate-200 rounded-b">
 							<button
-								className={`${
-									isProcessing ? "hidden" : ""
-								} background-transparent font-bold uppercase px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150`}
+								className={` background-transparent font-bold uppercase px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150`}
 								type="button"
 								onClick={handleCloseClick}
 							>
 								Cancel
 							</button>
-
-							{isProcessing ? (
-								<button
-									className="font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150 border-2 border-white-100"
-									type="button"
-									onClick={() => {
-										handleCloseClick();
-										setIsProcessing(() => false);
-									}}
-								>
-									Ok
-								</button>
-							) : (
-								<button
-									className="font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-									type="button"
-									onClick={async () => {
-										if (contact.toString().length > 9) {
-											setIsProcessing(() => true);
-											const token = await fetchToken();
-											await postStkUtil({ token, contact, amount });
-											setContact(() => "");
-										}
-									}}
-								>
-									Confirm
-								</button>
-							)}
 						</div>
 					</div>
 				</div>

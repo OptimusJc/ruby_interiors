@@ -82,7 +82,6 @@ const WindowFilms: React.FC = () => {
 	};
 
 	let initialCurrent = products[0]?.attributes.productInfo[0];
-	console.log(initialCurrent);
 
 	let resultsList = results.filter((p) => p !== results[0]);
 	let initialProductList = products[0]?.attributes.productInfo.filter(
@@ -248,12 +247,11 @@ const WindowFilms: React.FC = () => {
 											getPrice();
 										}}
 									>
-										buy now
+										Place Order
 									</button>
 									<ModalContent
 										onClose={() => setShowModal(false)}
 										show={showModal}
-										amount={total}
 									></ModalContent>
 								</div>
 							</div>
