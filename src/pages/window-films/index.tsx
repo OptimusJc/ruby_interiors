@@ -74,14 +74,15 @@ const WindowFilms: React.FC = () => {
 		products &&
 			products.map((product: any) => {
 				if (product.id == Number(e.target.id)) {
-					setResults(product.attributes.productInfo);
 					setFinalCurrent(undefined);
 					setProductListFinal([]);
+					setResults(product.attributes.productInfo);
 				}
 			});
 	};
 
 	let initialCurrent = products[0]?.attributes.productInfo[0];
+	console.log(initialCurrent);
 
 	let resultsList = results.filter((p) => p !== results[0]);
 	let initialProductList = products[0]?.attributes.productInfo.filter(
@@ -258,7 +259,7 @@ const WindowFilms: React.FC = () => {
 							</div>
 						</div>
 
-						<div>
+						<div className="mb-12">
 							<Carousel
 								ssr
 								// partialVisbile

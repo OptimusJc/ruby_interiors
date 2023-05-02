@@ -252,7 +252,7 @@ const Wallpapers: React.FC = () => {
 							</div>
 						</div>
 
-						<div>
+						<div className="mb-12">
 							<Carousel
 								ssr
 								draggable={true}
