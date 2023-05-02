@@ -77,26 +77,21 @@ const ContactPaper: React.FC = () => {
 					setImageArrayFinal([]);
 					setFinalTemp(undefined);
 					setResults(product.attributes.productInfo);
-					setFinalTemp(product.attributes.productInfo[0].image.data);
-					setImageArrayFinal(
-						product.attributes.productInfo[0].optionalImages.data
-					);
+					// setFinalTemp(product.attributes.productInfo[0].image.data);
+					// setImageArrayFinal(
+					// 	product.attributes.productInfo[0].optionalImages.data
+					// );
 				}
 			});
 	};
 
 	let initialData = products[0].attributes.productInfo[0];
 
-	let initialImageList =
-		products[0].attributes.productInfo[0].optionalImages.data.filter(
-			(image: any) => image !== initialData.image.data
-		);
-
-	let optionalImagesTotal: any;
+	let initialImageList = initialData.optionalImages.data;
 	let currentImage: any;
+	let optionalImagesTotal: any[] = [];
 
 	if (products.length && results.length == 0) {
-		// optionalImagesTotal = initialData.optionalImages.data;
 		optionalImagesTotal = initialImageList;
 		current = initialData;
 		currentImage = initialData.image.data;
@@ -109,18 +104,18 @@ const ContactPaper: React.FC = () => {
 	let list: any[];
 
 	const buttonHandler = (e: any) => {
-		optionalImagesTotal.push(currentImage);
-		for (let item of optionalImagesTotal) {
-			if (item.id === Number(e.target.alt)) {
-				let temp = item;
+		// optionalImagesTotal.push(currentImage);
+		// for (let item of optionalImagesTotal) {
+		// 	if (item.id === Number(e.target.alt)) {
+		// 		let temp = item;
 
-				currentImage = temp;
+		// 		currentImage = temp;
 
-				list = optionalImagesTotal.filter((p: any) => p !== item);
-			}
-		}
-		setFinalTemp(currentImage);
-		setImageArrayFinal(list);
+		// 		list = optionalImagesTotal.filter((p: any) => p !== item);
+		// 	}
+		// }
+		// setFinalTemp(currentImage);
+		// setImageArrayFinal(list);
 		topFunction();
 	};
 
@@ -164,17 +159,18 @@ const ContactPaper: React.FC = () => {
 						<div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
 							<div className="max-w-sm mb-4 overflow-hidden md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl lg:h-2/3">
 								<Image
+									priority
 									src={
 										finalTemp
-											? `${finalTemp.attributes.url}`
-											: `${initialData?.image.data.attributes.url}`
+											? finalTemp.attributes.url
+											: currentImage.attributes.url
 									}
 									width={600}
 									height={600}
 									alt={
 										finalTemp
-											? `${finalTemp.attributes.url}`
-											: `${initialData?.image.data.attributes.url}`
+											? finalTemp.attributes.name
+											: currentImage.attributes.name
 									}
 									className="md:w-full md:object-cover md:object-center"
 								/>
@@ -253,8 +249,8 @@ const ContactPaper: React.FC = () => {
 								keyBoardControl={true}
 								className="bg-white-200"
 							>
-								{imageArrayFinal?.length
-									? imageArrayFinal?.map((product) => {
+								{optionalImagesTotal.length
+									? optionalImagesTotal?.map((product) => {
 											return (
 												<button
 													type="button"
@@ -272,26 +268,24 @@ const ContactPaper: React.FC = () => {
 												</button>
 											);
 									  })
-									: products[0]?.attributes.productInfo[0].optionalImages.data.map(
-											(singleData: any) => {
-												return (
-													<button
-														type="button"
-														key={singleData.id}
-														title={singleData.attributes.name}
-														className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
-														onClick={buttonHandler}
-													>
-														<Image
-															src={`${singleData?.attributes.url}`}
-															alt={singleData.id}
-															width={600}
-															height={600}
-														/>
-													</button>
-												);
-											}
-									  )}
+									: initialData.optionalImages.data.map((singleData: any) => {
+											return (
+												<button
+													type="button"
+													key={singleData.id}
+													title={singleData.attributes.name}
+													className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
+													onClick={buttonHandler}
+												>
+													<Image
+														src={`${singleData?.attributes.url}`}
+														alt={singleData.id}
+														width={600}
+														height={600}
+													/>
+												</button>
+											);
+									  })}
 							</Carousel>
 						</div>
 					</Suspense>
