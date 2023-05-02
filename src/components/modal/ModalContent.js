@@ -49,6 +49,7 @@ const ModalContent = ({ show, onClose, amount }) => {
 										value={contact}
 										checked={contact || 0}
 										onChange={(e) => setContact(e.target.value)}
+										required
 									/>
 
 									<p className="text-white-100 font-medium py-4">
@@ -58,14 +59,15 @@ const ModalContent = ({ show, onClose, amount }) => {
 							</>
 						) : (
 							<>
-								<div>
-									<h4 className="p-4 text-lg capitalize font-semibold">
-										Processing request...
+								<div className="break-words w-80 p-4 text-base">
+									<h4 className="text-lg capitalize font-semibold py-4">
+										Request Sent
 									</h4>
-									<p className="break-words w-80 p-4 text-base">
-										Request sent, kindly enter your pin to confirm payment
-										request
+									<p>
+										Kindly enter your pin on your phone to confirm your payment
+										request immidiately.
 									</p>
+									<p className="pt-4">For assistance contact +254791333689</p>
 								</div>
 							</>
 						)}
@@ -80,10 +82,10 @@ const ModalContent = ({ show, onClose, amount }) => {
 							>
 								Cancel
 							</button>
-							{console.log(isProcessing)}
+
 							{isProcessing ? (
 								<button
-									className="font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+									className="font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150 border-2 border-white-100"
 									type="button"
 									onClick={() => {
 										handleCloseClick();
@@ -97,10 +99,12 @@ const ModalContent = ({ show, onClose, amount }) => {
 									className="font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
 									type="button"
 									onClick={async () => {
-										setIsProcessing(() => true);
-										const token = await fetchToken();
-										await postStkUtil({ token, contact, amount });
-										setContact(() => "");
+										if (contact.toString().length > 9) {
+											setIsProcessing(() => true);
+											const token = await fetchToken();
+											await postStkUtil({ token, contact, amount });
+											setContact(() => "");
+										}
 									}}
 								>
 									Confirm
