@@ -250,7 +250,7 @@ const ModalContent = ({ show, onClose }) => {
 						</div>
 
 						{/*footer*/}
-						<div className="flex items-center justify-end p-1 border-t border-solid border-slate-200 rounded-b">
+						<div className="flex items-center justify-center md:justify-end p-1 border-t border-solid border-slate-200 rounded-b">
 							<button
 								className={` background-transparent font-semibold uppercase px-6 py-3 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150`}
 								type="button"
