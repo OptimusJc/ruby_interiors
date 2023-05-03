@@ -188,6 +188,16 @@ const Wallpapers: React.FC = () => {
 									}
 									className="md:w-full md:object-cover md:object-center"
 								/>
+								<p className="py-4">
+									<span className="font-bold">Item Code: </span>
+									{finalTemp
+										? finalTemp.attributes.name
+												.replace(/.jpg|.png/, "")
+												.replace(/-/gi, " ")
+										: currentImage.attributes.name
+												.replace(/.jpg|.png/, "")
+												.replace(/-/gi, " ")}
+								</p>
 							</div>
 
 							<div className="p-4 lg:pl-6 md:max-w-xl lg:w-1/2">
@@ -268,7 +278,7 @@ const Wallpapers: React.FC = () => {
 													type="button"
 													key={product.id}
 													title={product.attributes.name}
-													className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
+													className="h-full w-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 													onClick={buttonHandler}
 												>
 													<Image
@@ -277,6 +287,12 @@ const Wallpapers: React.FC = () => {
 														width={400}
 														height={400}
 													/>
+													<p className="pt-4">
+														<span className="font-bold">Item Code: </span>
+														{product.attributes.name
+															.replace(/.jpg|.png/, "")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })
@@ -286,7 +302,7 @@ const Wallpapers: React.FC = () => {
 													type="button"
 													key={singleData.id}
 													title={singleData.attributes.name}
-													className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
+													className="h-full w-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 													onClick={buttonHandler}
 												>
 													<Image
@@ -295,6 +311,12 @@ const Wallpapers: React.FC = () => {
 														width={400}
 														height={400}
 													/>
+													<p className="pt-4">
+														<span className="font-bold">Item Code: </span>
+														{singleData.attributes.name
+															.replace(/.jpg|.png/, "")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })}

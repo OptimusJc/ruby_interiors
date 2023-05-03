@@ -347,9 +347,11 @@ const WindowBlinds: React.FC = () => {
 							</h3>
 							<Carousel
 								ssr
-								partialVisbile
+								draggable={true}
+								showDots={true}
 								itemClass="image-item"
 								responsive={responsive}
+								keyBoardControl={true}
 								className="bg-white-200"
 							>
 								{productListFinal?.length
