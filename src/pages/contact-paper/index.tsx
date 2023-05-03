@@ -269,7 +269,7 @@ const ContactPaper: React.FC = () => {
 												<button
 													type="button"
 													key={product.id}
-													title={product.attributes.name}
+													// title={product.attributes.name}
 													className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 													onClick={buttonHandler}
 												>
@@ -287,7 +287,7 @@ const ContactPaper: React.FC = () => {
 												<button
 													type="button"
 													key={singleData.id}
-													title={singleData.attributes.name}
+													// title={singleData.attributes.name}
 													className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 													onClick={buttonHandler}
 												>

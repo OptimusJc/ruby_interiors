@@ -271,7 +271,7 @@ const WindowFilms: React.FC = () => {
 												<button
 													type="button"
 													key={product.id}
-													title={product.title}
+													// title={product.title}
 													className="w-full h-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 													onClick={buttonHandler}
 												>
@@ -288,7 +288,7 @@ const WindowFilms: React.FC = () => {
 											return (
 												<button
 													type="button"
-													title={product.title}
+													// title={product.title}
 													className="h-full w-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
 													key={product.id}
 													onClick={buttonHandler}
