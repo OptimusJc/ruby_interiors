@@ -241,7 +241,7 @@ const Wallpapers: React.FC = () => {
 											getPrice();
 										}}
 									>
-										buy now
+										Place Order
 									</button>
 									<ModalContent
 										onClose={() => setShowModal(false)}
