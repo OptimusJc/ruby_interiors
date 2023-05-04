@@ -214,6 +214,13 @@ const WindowBlinds: React.FC = () => {
 														"-Vertical Blinds Fabric.jpg",
 														"- Vertical Blinds Fabric.jpg",
 														"-Vertical-blinds-.jpg",
+														"Office-roller-blinds-in-Kenya.jpg",
+														"office-blinds.jpg",
+														"Sheer-roller-Blinds.jpg",
+														"(2).jpg",
+														"Sunscreen-roller-blinds.jpg",
+														".jpg",
+														"",
 													];
 													let regex = new RegExp(pattern.join("|"), "gi");
 
@@ -232,28 +239,26 @@ const WindowBlinds: React.FC = () => {
 														</div>
 													);
 											  })
-											: products &&
-											  products[0].attributes.productInfo[0].swatches.data.map(
-													(product: any) => {
-														return (
-															<div key={product?.id} className="mx-1">
-																<Image
-																	src={`${product?.attributes?.url}`}
-																	alt={product.id}
-																	width={120}
-																	height={120}
-																	className="w-24 h-24"
-																/>
-																<p className="text-xs">
-																	{product?.attributes.name.replace(
-																		"Vertical Blinds Fabric.jpg",
-																		""
-																	)}
-																</p>
-															</div>
-														);
-													}
-											  )}
+											: current &&
+											  current?.swatches?.data.map((product: any) => {
+													return (
+														<div key={product?.id} className="mx-1">
+															<Image
+																src={`${product?.attributes?.url}`}
+																alt={product.id}
+																width={120}
+																height={120}
+																className="w-24 h-24"
+															/>
+															<p className="text-xs">
+																{product?.attributes.name.replace(
+																	"Vertical Blinds Fabric.jpg",
+																	""
+																)}
+															</p>
+														</div>
+													);
+											  })}
 									</Carousel>
 								</div>
 							</div>
