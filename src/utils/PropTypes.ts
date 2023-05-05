@@ -11,11 +11,10 @@ export interface Product {
 }
 export interface Blogs {
 	title: any;
-	// rendered: string;
-	date: string;
-	excerpt: any;
-	content?: any;
+	date?: string;
+	description?: any;
 	id?: number;
+	url: string;
 	status?: string;
 }
 

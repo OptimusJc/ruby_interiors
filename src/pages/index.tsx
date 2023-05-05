@@ -30,6 +30,9 @@ import { Blogs, PortfolioType, Testimony } from "../utils/PropTypes";
 import Portfolio from "../components/portfolio/Portfolio";
 import Loading from "@/components/loading/Loading";
 import Requests from "@/utils/Requests";
+import fetchBlogs from "@/utils/fetchBlogs";
+import useSWR from "swr";
+import { ClapSpinner } from "react-spinners-kit";
 
 const responsive = {
 	superLargeDesktop: {
@@ -56,28 +59,7 @@ const responsive = {
 };
 
 const Home: React.FC = () => {
-	const [blogs, setBlogs] = useState<Blogs[]>([]);
 	const [portfolios, setPortfolios] = useState<PortfolioType[]>([]);
-
-	let finalBlogs = blogs?.filter((e) => e !== blogs[0]);
-
-	if (!blogs.length) {
-		<div>Loading blogs</div>;
-	}
-
-	const fetchBlogs = async () => {
-		try {
-			const res = await fetch("http://rubyinteriors.co.ke/wp-json/wp/v2/posts");
-			const blogs = await res.json();
-			setBlogs(blogs);
-		} catch (error) {
-			console.log(error);
-		}
-	};
-
-	useEffect(() => {
-		fetchBlogs();
-	}, []);
 
 	const fetchPortfolio = async () => {
 		try {
@@ -94,6 +76,22 @@ const Home: React.FC = () => {
 	useEffect(() => {
 		fetchPortfolio();
 	}, []);
+
+	const { data: blogs, isLoading, error } = useSWR("/", fetchBlogs);
+	console.log(blogs);
+
+	if (isLoading)
+		return (
+			<div className="flex justify-center items-center">
+				<ClapSpinner size={30} frontColor="#9b1c21" />
+			</div>
+		);
+	if (error)
+		return (
+			<div className="text-maroon-500 text-lg font-semibold text-center">
+				Error loading data!
+			</div>
+		);
 
 	return (
 		<>
@@ -411,10 +409,10 @@ const Home: React.FC = () => {
 							<div className="mt-6">
 								<Carousel
 									swipeable={true}
-									draggable={true}
+									draggable={false}
 									showDots={true}
 									responsive={responsive}
-									ssr={true} // means to render carousel on server-side.
+									ssr
 									infinite={true}
 									autoPlay={false}
 									autoPlaySpeed={1000}
@@ -426,18 +424,8 @@ const Home: React.FC = () => {
 									dotListClass="custom-dot-list-style"
 									itemClass="carousel-item-padding-40-px"
 								>
-									{finalBlogs &&
-										finalBlogs?.map((blog) => {
-											const par1 = "<p>";
-											const par2 = "</p>";
-											const hellip = "[&hellip;]";
-
-											const parFiltered1 = blog.excerpt.rendered.replace(
-												par1,
-												""
-											);
-											const parFiltered2 = parFiltered1.replace(par2, "");
-											const finalBlogExcerpt = parFiltered2.replace(hellip, "");
+									{blogs &&
+										blogs?.map((blog: any) => {
 											return (
 												<>
 													<Suspense
@@ -445,10 +433,10 @@ const Home: React.FC = () => {
 														key={blog.id}
 													>
 														<Blog
-															title={blog.title.rendered}
+															title={blog.title}
 															id={blog.id}
-															date={blog.date}
-															excerpt={finalBlogExcerpt}
+															description={blog.description}
+															url={blog.image.data.attributes.url}
 														/>
 													</Suspense>
 												</>
