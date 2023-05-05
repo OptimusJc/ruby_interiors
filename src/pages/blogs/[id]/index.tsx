@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import secondaryImage2 from "../../../../public/blogs/09C9701.jpg";
 import { Blogs } from "../../../utils/PropTypes";
 
 const BlogPost = ({ article }: { article: Blogs }) => {
@@ -13,14 +12,14 @@ const BlogPost = ({ article }: { article: Blogs }) => {
 					{/* card content */}
 					<div className="py-2 mr-5 lg:mr-0 lg:w-full lg:max-w-2xl xl:max-w-3xl">
 						<div>
-							<Image
+							{/* <Image
 								priority
 								src={secondaryImage2}
 								alt="seconday image"
 								width={600}
 								height={600}
 								className="h-60 object-cover lg:w-full lg:max-w-2xl lg:h-96 xl:max-w-3xl"
-							/>
+							/> */}
 						</div>
 						{/* card body */}
 						<div className="p-2 lg:max-w-2xl lg:p-4 xl:max-w-3xl xl:p-8 xl:pl-4">
@@ -58,13 +57,13 @@ const BlogPost = ({ article }: { article: Blogs }) => {
 									<div className="hover:shadow-xl hover:shadow-black-200  my-5 md:w-64 lg:w-full lg:max-w-md lg:flex lg:justify-center lg:items-center">
 										{/* blog header */}
 										<div>
-											<Image
-												src={secondaryImage2}
+											{/* <Image
+												src={}
 												alt="blog post image"
 												width={300}
 												height={300}
 												className="w-full h-40 object-cover md:h-32 lg:w-60"
-											/>
+											/> */}
 										</div>
 										{/* blog body */}
 										<div className="px-3 py-4 md:py-2 lg:w-52 xl:w-60 lg:py-1">
