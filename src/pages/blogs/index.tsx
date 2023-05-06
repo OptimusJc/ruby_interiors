@@ -19,10 +19,10 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
 					<div className="flex flex-col lg:flex-row lg:justify-around">
 						<div className="my-4 lg:max-w-xl">
 							<div className="my-2">
-								<p className="py-1 text-xs capitalize text-maroon-500 font-semibold lg:text-sm">
+								<p className="py-1 text-xs capitalize text-maroon-500 font-semibold lg:text-sm xl:text-base">
 									information center
 								</p>
-								<h1 className="py-1 text-2xl font-bold md:pb-4 lg:pb-5 lg:text-4xl">
+								<h1 className="py-1 text-2xl font-bold md:pb-4 lg:pb-5 lg:text-4xl xl:text-5xl">
 									Blogs
 								</h1>
 								<p className="text-sm ">
@@ -82,13 +82,39 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
 						<div className="md:flex md:flex-row md:flex-wrap md:justify-evenly">
 							{blogs.map((blog: any) => {
 								return (
-									<Blog
+									<Link
+										href={{
+											pathname: `/blogs/${blog.id}`,
+											query: {
+												title: blog.title,
+												description: blog.description,
+												url: blog.image.data.attributes.url,
+											},
+										}}
+										passHref
 										key={blog.id}
-										description={blog.description}
-										title={blog.title}
-										url={blog.image.data.attributes.url}
-										id={blog.id}
-									/>
+									>
+										{/* w-40 h-auto md:w-32 lg:w-44 xl:w-48 */}
+										<div className="hover:shadow-xl hover:shadow-black-200 my-5 md:w-full md:max-w-xs lg:max-w-xs xl:max-w-md">
+											{/* blog header */}
+											<div>
+												<Image
+													src={blog.image.data.attributes.url}
+													alt="blog post image"
+													width={300}
+													height={300}
+													className="w-full h-48 lg:h-60"
+												/>
+											</div>
+											{/* blog body */}
+											<div className="px-3 py-6 bg-white-100">
+												<h3 className="text-md font-semibold">{blog.title}</h3>
+												<p className="text-sm py-2 lg:py-4">
+													{`${blog.description.substring(0, 90)}...`}
+												</p>
+											</div>
+										</div>
+									</Link>
 								);
 							})}
 						</div>

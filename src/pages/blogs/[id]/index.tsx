@@ -52,7 +52,7 @@ const BlogPost = () => {
 								{title}
 							</h1>
 							<article className="prose text-base">
-								<ReactMarkdown>{description}</ReactMarkdown>
+								<ReactMarkdown>{`${description}`}</ReactMarkdown>
 							</article>
 						</div>
 					</div>
