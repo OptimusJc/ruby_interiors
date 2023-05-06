@@ -1,4 +1,3 @@
-"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useState } from "react";
@@ -10,6 +9,8 @@ import { Product } from "../../utils/PropTypes";
 import topFunction from "../../utils/topFunction";
 import useSWR from "swr";
 import { ClapSpinner } from "react-spinners-kit";
+import ModalContent from "@/components/modal/ModalContent";
+import ReactMarkdown from "react-markdown";
 
 const responsive = {
 	superLargeDesktop: {
@@ -58,7 +59,6 @@ const responsiveSwatch = {
 		slidesToSlide: 1, // optional, default to 1.
 	},
 };
-import ModalContent from "@/components/modal/ModalContent";
 
 const fetcher = async () => {
 	const res = await fetch(
@@ -201,10 +201,10 @@ const WindowBlinds: React.FC = () => {
 									<Carousel
 										ssr
 										showDots
-										partialVisbile
 										itemClass="image-item"
 										responsive={responsiveSwatch}
 										className="mb-6 lg:mb-0"
+										keyBoardControl={true}
 									>
 										{finalCurrent
 											? finalCurrent?.swatches?.data.map((product: any) => {
@@ -220,7 +220,6 @@ const WindowBlinds: React.FC = () => {
 														"(2).jpg",
 														"Sunscreen-roller-blinds.jpg",
 														".jpg",
-														"",
 													];
 													let regex = new RegExp(pattern.join("|"), "gi");
 
@@ -233,6 +232,7 @@ const WindowBlinds: React.FC = () => {
 																height={120}
 																className="w-24 h-24"
 															/>
+
 															<p className="text-xs">
 																{product?.attributes.name.replace(regex, "")}
 															</p>
@@ -240,7 +240,7 @@ const WindowBlinds: React.FC = () => {
 													);
 											  })
 											: current &&
-											  current?.swatches?.data.map((product: any) => {
+											  current.swatches?.data.map((product: any) => {
 													return (
 														<div key={product?.id} className="mx-1">
 															<Image
@@ -250,6 +250,7 @@ const WindowBlinds: React.FC = () => {
 																height={120}
 																className="w-24 h-24"
 															/>
+
 															<p className="text-xs">
 																{product?.attributes.name.replace(
 																	"Vertical Blinds Fabric.jpg",
@@ -269,23 +270,25 @@ const WindowBlinds: React.FC = () => {
 										? `${finalCurrent?.title}`
 										: `${current?.title}`}
 								</h3>
-								<p>
-									{" "}
-									{finalCurrent
-										? `${finalCurrent?.productDescription}`
-										: `${current?.productDescription}`}
-								</p>
+								<article className="prose text-sm">
+									<ReactMarkdown>
+										{finalCurrent
+											? `${finalCurrent?.productDescription}`
+											: `${current?.productDescription}`}
+									</ReactMarkdown>
+								</article>
 								<h2 className="font-bold text-lg pt-5 pb-3 capitalize">
 									{finalCurrent
 										? `${finalCurrent?.functionTitle}`
 										: `${current?.functionTitle}`}
 								</h2>
-								<p>
-									{" "}
-									{finalCurrent
-										? `${finalCurrent?.functionDescription}`
-										: `${current?.functionDescription}`}
-								</p>
+								<article className="prose text-sm">
+									<ReactMarkdown>
+										{finalCurrent
+											? `${finalCurrent?.functionDescription}`
+											: `${current?.functionDescription}`}
+									</ReactMarkdown>
+								</article>
 							</div>
 						</div>
 

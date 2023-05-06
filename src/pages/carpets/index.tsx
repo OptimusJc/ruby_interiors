@@ -11,6 +11,7 @@ import { Product } from "../../utils/PropTypes";
 import topFunction from "../../utils/topFunction";
 import ModalContent from "@/components/modal/ModalContent";
 import { ClapSpinner } from "react-spinners-kit";
+import ReactMarkdown from "react-markdown";
 
 const responsive = {
 	superLargeDesktop: {
@@ -180,23 +181,25 @@ const Carpets: React.FC = () => {
 										? `${finalCurrent?.title}`
 										: `${current?.title}`}
 								</h3>
-								<p>
-									{" "}
-									{finalCurrent
-										? `${finalCurrent?.productDescription}`
-										: `${current?.productDescription}`}
-								</p>
+								<article className="prose text-sm">
+									<ReactMarkdown>
+										{finalCurrent
+											? `${finalCurrent?.productDescription}`
+											: `${current?.productDescription}`}
+									</ReactMarkdown>
+								</article>
 								<h2 className="font-bold text-lg pt-5 pb-3 capitalize">
 									{finalCurrent
 										? `${finalCurrent?.functionTitle}`
 										: `${current?.functionTitle}`}
 								</h2>
-								<p>
-									{" "}
-									{finalCurrent
-										? `${finalCurrent?.functionDescription}`
-										: `${current?.functionDescription}`}
-								</p>
+								<article className="prose text-sm">
+									<ReactMarkdown>
+										{finalCurrent
+											? `${finalCurrent?.functionDescription}`
+											: `${current?.functionDescription}`}
+									</ReactMarkdown>
+								</article>
 							</div>
 						</div>
 

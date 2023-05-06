@@ -10,6 +10,7 @@ import topFunction from "../../utils/topFunction";
 import useSWR from "swr";
 import ModalContent from "@/components/modal/ModalContent";
 import { ClapSpinner } from "react-spinners-kit";
+import ReactMarkdown from "react-markdown";
 
 const responsive = {
 	superLargeDesktop: {
@@ -204,11 +205,19 @@ const Wallpapers: React.FC = () => {
 								<h3 className="text-2xl font-bold mb-4 capitalize">
 									{current.title}
 								</h3>
-								<p>{current.productDescription}</p>
+								<article className="prose text-sm">
+									<ReactMarkdown>
+										{`${current?.functionDescription}`}
+									</ReactMarkdown>
+								</article>
 								<h2 className="font-bold text-lg pt-5 pb-3 capitalize">
 									{current.functionTitle}
 								</h2>
-								<p> {current.functionDescription}</p>
+								<article className="prose text-sm">
+									<ReactMarkdown>
+										{`${current?.functionDescription}`}
+									</ReactMarkdown>
+								</article>
 							</div>
 						</div>
 
