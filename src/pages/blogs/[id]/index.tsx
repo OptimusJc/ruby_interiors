@@ -28,6 +28,7 @@ const BlogPost = () => {
 		.filter((item) => item.id !== Number(router.query.id))
 		.slice(0, 4);
 	const { title, description, url } = router.query;
+	console.log(typeof url);
 
 	return (
 		<div>
@@ -39,7 +40,7 @@ const BlogPost = () => {
 						<div>
 							<Image
 								priority
-								src={url}
+								src={`${url}`}
 								alt="seconday image"
 								width={600}
 								height={600}
@@ -51,9 +52,9 @@ const BlogPost = () => {
 							<h1 className="text-lg font-bold pb-4 text-maroon-500 lg:text-2xl">
 								{title}
 							</h1>
-							<ReactMarkdown remarkPlugins={remarkGfm}>
-								{description}
-							</ReactMarkdown>
+							{/* <ReactMarkdown remarkPlugins={remarkGfm}> */}
+							<p>{description}</p>
+							{/* </ReactMarkdown> */}
 						</div>
 					</div>
 					{/* aside */}
@@ -61,8 +62,6 @@ const BlogPost = () => {
 						<h3 className="text-lg font-semibold">Recomendations</h3>
 						<div className="">
 							{result.map((recomendedBlog) => {
-								console.log(recomendedBlog);
-
 								const dateString =
 									recomendedBlog.image.data.attributes.createdAt;
 								const date = new Date(dateString);
