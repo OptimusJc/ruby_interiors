@@ -58,7 +58,7 @@ const responsive = {
 	},
 };
 
-const Home: React.FC = () => {
+const Home = () => {
 	const [portfolios, setPortfolios] = useState<PortfolioType[]>([]);
 
 	const fetchPortfolio = async () => {
