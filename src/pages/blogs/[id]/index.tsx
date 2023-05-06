@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 
 import { Blogs } from "../../../utils/PropTypes";
 
@@ -19,6 +18,7 @@ const BlogPost = () => {
 			const rawData = await res.json();
 			const results = rawData.data.attributes.products;
 			setData(results);
+
 			return results;
 		};
 		fetchData();
@@ -28,7 +28,6 @@ const BlogPost = () => {
 		.filter((item) => item.id !== Number(router.query.id))
 		.slice(0, 4);
 	const { title, description, url } = router.query;
-	console.log(typeof url);
 
 	return (
 		<div>
@@ -52,9 +51,9 @@ const BlogPost = () => {
 							<h1 className="text-lg font-bold pb-4 text-maroon-500 lg:text-2xl">
 								{title}
 							</h1>
-							{/* <ReactMarkdown remarkPlugins={remarkGfm}> */}
-							<p>{description}</p>
-							{/* </ReactMarkdown> */}
+							<article className="prose text-base">
+								<ReactMarkdown>{description}</ReactMarkdown>
+							</article>
 						</div>
 					</div>
 					{/* aside */}
