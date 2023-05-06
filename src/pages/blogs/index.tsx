@@ -79,7 +79,7 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
 							animi delectus repellendus
 						</h2>
 						{/* blogs wrapper */}
-						<div className="md:flex md:flex-row md:flex-wrap md:justify-evenly">
+						<div className="md:flex md:flex-row md:flex-wrap md:justify-around">
 							{blogs.map((blog: any) => {
 								return (
 									<Link
@@ -95,7 +95,7 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
 										key={blog.id}
 									>
 										{/* w-40 h-auto md:w-32 lg:w-44 xl:w-48 */}
-										<div className="hover:shadow-xl hover:shadow-black-200 my-5 md:w-full md:max-w-xs lg:max-w-xs xl:max-w-md">
+										<div className="hover:shadow-xl hover:shadow-black-200 my-5 md:w-full md:max-w-xs lg:max-w-sm">
 											{/* blog header */}
 											<div>
 												<Image
