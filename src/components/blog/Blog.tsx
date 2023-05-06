@@ -6,7 +6,18 @@ import { Blogs } from "../../utils/PropTypes";
 const Blog = ({ title, description, id, url }: Blogs) => {
 	return (
 		<div className="min-w-0 flex-grow-0 flex-shrink-0 basis-11/12 md:mr-2 md:basis-6/12 lg:basis-5/12 lg:mr-2 xl:basis-4/12">
-			<Link href={`/blogs/${id}`} key={id}>
+			<Link
+				href={{
+					pathname: `/blogs/${id}`,
+					query: {
+						title: title,
+						description: description,
+						url: url,
+					},
+				}}
+				passHref
+				key={id}
+			>
 				{/* w-40 h-auto md:w-32 lg:w-44 xl:w-48 */}
 				<div className="hover:shadow-xl hover:shadow-black-200  my-5 lg:w-96">
 					{/* blog header */}

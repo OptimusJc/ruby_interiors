@@ -1,3 +1,4 @@
+import fetchBlogs from "@/utils/fetchBlogs";
 import { Blogs } from "@/utils/PropTypes";
 import { GetStaticProps } from "next";
 import Image from "next/image";
@@ -8,12 +9,8 @@ import secondaryImage2 from "../../../public/blogs/1TA(2).jpg";
 import mainBlogImage from "../../../public/blogs/Verticle-Blinds-blue.jpg";
 import Blog from "../../components/blog/Blog";
 import Loading from "../../components/loading/Loading";
-import fetchBlogs from "@/utils/fetchBlogs";
 
 const BlogPosts: React.FC = ({ blogs }: any) => {
-	console.log(blogs);
-
-	// const matterResult = matter();
 	return (
 		<div>
 			{/* intro section */}

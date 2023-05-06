@@ -78,14 +78,8 @@ const Home: React.FC = () => {
 	}, []);
 
 	const { data: blogs, isLoading, error } = useSWR("/", fetchBlogs);
-	console.log(blogs);
+	if (isLoading) return;
 
-	if (isLoading)
-		return (
-			<div className="flex justify-center items-center">
-				<ClapSpinner size={30} frontColor="#9b1c21" />
-			</div>
-		);
 	if (error)
 		return (
 			<div className="text-maroon-500 text-lg font-semibold text-center">
