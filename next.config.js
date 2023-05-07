@@ -9,6 +9,10 @@ const nextConfig = {
 				source: "/window-blinds-in-kenya",
 				destination: "/window-blinds",
 			},
+			{
+				source: "/frosted-window-films",
+				destination: "/window-films",
+			},
 		];
 	},
 };
