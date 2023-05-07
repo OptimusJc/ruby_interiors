@@ -1,12 +1,5 @@
 import { Html, Head, Main, NextScript } from "next/document";
-
-export const metadata = {
-	applicationName: "Ruby Interiors Ltd",
-	title: "Ruby Interiors",
-	keywords: [], // seo keywords
-	description:
-		"Ruby Interiors offers high-quality, beautiful, and affordable decor options for your home.",
-};
+// import favicon from "../../public/favicon.ico";
 
 export default function Document() {
 	return (
@@ -16,6 +9,7 @@ export default function Document() {
 					httpEquiv="Content-Security-Policy"
 					content="upgrade-insecure-requests"
 				></meta>
+				<link rel="icon" href="../../public/favicon.ico" />
 			</Head>
 			<body>
 				<Main />

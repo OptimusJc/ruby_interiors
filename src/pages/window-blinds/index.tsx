@@ -200,7 +200,7 @@ const WindowBlinds: React.FC = () => {
 									<h4 className="font-bold text-lg my-4 lg:mb-0">Swatches:</h4>
 									<Carousel
 										ssr
-										showDots
+										// showDots={true}
 										itemClass="image-item"
 										responsive={responsiveSwatch}
 										className="mb-6 lg:mb-0"
