@@ -207,7 +207,7 @@ const Wallpapers: React.FC = () => {
 								</h3>
 								<article className="prose text-sm">
 									<ReactMarkdown>
-										{`${current?.functionDescription}`}
+										{`${current?.productDescription}`}
 									</ReactMarkdown>
 								</article>
 								<h2 className="font-bold text-lg pt-5 pb-3 capitalize">
