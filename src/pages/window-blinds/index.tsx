@@ -160,7 +160,7 @@ const WindowBlinds: React.FC = () => {
 	};
 
 	return (
-		<>
+		<div>
 			<Meta
 				title="Window Blinds"
 				description="Window blinds are essential for any office space, providing privacy, light control, and sun protection. Choose from a variety of blind types, including roller blinds, sunscreen blinds, and office blinds, to create the perfect ambiance for your workspace."
@@ -421,7 +421,7 @@ const WindowBlinds: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
 

@@ -12,6 +12,7 @@ const Portfolio = ({ title, description, url, name }: PortfolioType) => {
 				alt={name}
 				width={400}
 				height={300}
+				priority
 			/>
 
 			{/* card body */}

@@ -1,15 +1,11 @@
 import { Html, Head, Main, NextScript } from "next/document";
-// import favicon from "../../public/favicon.ico";
+import Meta from "@/components/meta/Meta";
 
 export default function Document() {
 	return (
 		<Html lang="en">
 			<Head>
-				<meta
-					httpEquiv="Content-Security-Policy"
-					content="upgrade-insecure-requests"
-				></meta>
-				<link rel="icon" href="../../public/favicon.ico" />
+				<Meta />
 			</Head>
 			<body>
 				<Main />

@@ -152,7 +152,7 @@ const ContactPaper: React.FC = () => {
 	};
 
 	return (
-		<>
+		<div>
 			<Meta
 				title="Contact Papers"
 				description="Contact papers are self-adhesive decorative papers that can be used for a variety of projects, such as lining shelves and drawers, covering furniture, and creating new home decor items. Discover how versatile and practical they can be."
@@ -320,7 +320,7 @@ const ContactPaper: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
 

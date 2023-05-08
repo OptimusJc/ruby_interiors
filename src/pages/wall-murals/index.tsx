@@ -152,7 +152,7 @@ const WallMurals: React.FC = () => {
 	};
 
 	return (
-		<>
+		<div>
 			<Meta
 				title="Wall Murals"
 				description="Wall murals can transform any space into a stunning visual display. Discover the endless possibilities of wall murals and how to incorporate them into your home or business."
@@ -319,7 +319,7 @@ const WallMurals: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
 

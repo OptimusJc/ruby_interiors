@@ -135,7 +135,7 @@ const WindowFilms: React.FC = () => {
 	};
 
 	return (
-		<>
+		<div>
 			<Meta
 				title="Window Films"
 				description="Window films offer a variety of benefits, from privacy and security to blocking out harmful UV rays. Learn about the different types of window films, including privacy films, blockout films, and solar protection films. Find out which is the best fit for your needs."
@@ -316,7 +316,7 @@ const WindowFilms: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
 

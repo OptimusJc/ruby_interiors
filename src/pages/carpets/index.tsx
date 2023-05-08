@@ -136,7 +136,7 @@ const Carpets: React.FC = () => {
 	};
 
 	return (
-		<>
+		<div>
 			<Meta
 				title="Carpets"
 				description="Discover the benefits and beauty of Artificial grass, Tiles and House Carpets in Nairobi. Find the perfect flooring option to suit your style, needs, and budget"
@@ -317,7 +317,7 @@ const Carpets: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
 

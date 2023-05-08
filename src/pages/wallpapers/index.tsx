@@ -151,11 +151,11 @@ const Wallpapers: React.FC = () => {
 	};
 
 	return (
-		<>
+		<div>
 			<Meta
 				title="Wallpapers"
 				description="Transform your living space with beautiful wallpapers for walls of all kinds - from 3D wallpapers to modern designs that will make a statement in any room. Browse our collection of wallpapers to find the perfect one for your home decor"
-				keywords="Wallpapers for walls, 3d Wallpapers, Cheap wallpapers, Wallpapers for homes, Kamukunji wallpapers, Eastliegh wallpapers, Wallpaper Designs, Modern wallpapers,"
+				keywords="Interior design living room wallpaper, office interior design wallpaper, Decor design, Interior design wallpaper, 3d Wallpapers, Cheap wallpapers, Wallpapers for homes, Kamukunji wallpapers, Eastliegh wallpapers, Wallpaper Designs, Modern wallpapers,"
 			/>
 			<div className="container text-sm">
 				<div>
@@ -340,7 +340,7 @@ const Wallpapers: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
 
