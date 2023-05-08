@@ -12,6 +12,7 @@ import topFunction from "../../utils/topFunction";
 import useSWR from "swr";
 import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
+import Meta from "@/components/meta/Meta";
 
 const responsive = {
 	superLargeDesktop: {
@@ -134,7 +135,12 @@ const WindowFilms: React.FC = () => {
 	};
 
 	return (
-		<div>
+		<>
+			<Meta
+				title="Window Films"
+				description="Window films offer a variety of benefits, from privacy and security to blocking out harmful UV rays. Learn about the different types of window films, including privacy films, blockout films, and solar protection films. Find out which is the best fit for your needs."
+				keywords="Frosted window films,Window Tint, Decorative window films, Oneway tint, House window tint, Privacy window film Kenya, Glass tint"
+			/>
 			<div className="container text-sm">
 				<div>
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
@@ -310,7 +316,7 @@ const WindowFilms: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 

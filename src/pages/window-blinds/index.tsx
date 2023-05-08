@@ -1,16 +1,18 @@
-import Link from "next/link";
-import Image from "next/image";
-import { Suspense, useState } from "react";
-
-import Carousel from "react-multi-carousel";
-import "react-multi-carousel/lib/styles.css";
-import Requests from "../../utils/Requests";
-import { Product } from "../../utils/PropTypes";
-import topFunction from "../../utils/topFunction";
-import useSWR from "swr";
-import { ClapSpinner } from "react-spinners-kit";
+import Meta from "@/components/meta/Meta";
 import ModalContent from "@/components/modal/ModalContent";
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import Carousel from "react-multi-carousel";
+import { ClapSpinner } from "react-spinners-kit";
+import useSWR from "swr";
+
+import { Product } from "../../utils/PropTypes";
+import Requests from "../../utils/Requests";
+import topFunction from "../../utils/topFunction";
+
+import "react-multi-carousel/lib/styles.css";
 
 const responsive = {
 	superLargeDesktop: {
@@ -158,7 +160,12 @@ const WindowBlinds: React.FC = () => {
 	};
 
 	return (
-		<div>
+		<>
+			<Meta
+				title="Window Blinds"
+				description="Window blinds are essential for any office space, providing privacy, light control, and sun protection. Choose from a variety of blind types, including roller blinds, sunscreen blinds, and office blinds, to create the perfect ambiance for your workspace."
+				keywords="Window Blinds in Kenya, Blinders, Office blinds, Office vertical blinds, Zebra blinds, Roller blinds, Sunscreen window blinds, Curtain blinds, Vertical Blind for Windows"
+			/>
 			<div className="container text-sm">
 				<div>
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
@@ -414,7 +421,7 @@ const WindowBlinds: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 

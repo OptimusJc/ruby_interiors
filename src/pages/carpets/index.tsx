@@ -12,6 +12,7 @@ import topFunction from "../../utils/topFunction";
 import ModalContent from "@/components/modal/ModalContent";
 import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
+import Meta from "@/components/meta/Meta";
 
 const responsive = {
 	superLargeDesktop: {
@@ -135,7 +136,12 @@ const Carpets: React.FC = () => {
 	};
 
 	return (
-		<div>
+		<>
+			<Meta
+				title="Carpets"
+				description="Discover the benefits and beauty of Artificial grass, Tiles and House Carpets in Nairobi. Find the perfect flooring option to suit your style, needs, and budget"
+				keywords="Grass carpet in Kenya, Grass carpet prices, Artificial grass, Balcony carpets, Wall to wall carpets, Carpet tiles, Office carpets, Tiles and carpets nairobi, House carpets, Carpets in Eastliegh"
+			/>
 			<div className="container text-sm">
 				<div>
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
@@ -311,7 +317,7 @@ const Carpets: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 

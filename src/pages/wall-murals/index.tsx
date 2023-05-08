@@ -13,6 +13,7 @@ import useSWR from "swr";
 import ModalContent from "@/components/modal/ModalContent";
 import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
+import Meta from "@/components/meta/Meta";
 
 const responsive = {
 	superLargeDesktop: {
@@ -151,7 +152,12 @@ const WallMurals: React.FC = () => {
 	};
 
 	return (
-		<div>
+		<>
+			<Meta
+				title="Wall Murals"
+				description="Wall murals can transform any space into a stunning visual display. Discover the endless possibilities of wall murals and how to incorporate them into your home or business."
+				keywords="Murals for walls, Wall Murals, Cheap murals, Murals for homes, Wall Mural Designs"
+			/>
 			<div className="container text-sm">
 				<div>
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
@@ -313,7 +319,7 @@ const WallMurals: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 

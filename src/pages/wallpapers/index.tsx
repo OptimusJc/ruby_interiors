@@ -11,6 +11,7 @@ import useSWR from "swr";
 import ModalContent from "@/components/modal/ModalContent";
 import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
+import Meta from "@/components/meta/Meta";
 
 const responsive = {
 	superLargeDesktop: {
@@ -150,7 +151,12 @@ const Wallpapers: React.FC = () => {
 	};
 
 	return (
-		<div>
+		<>
+			<Meta
+				title="Wallpapers"
+				description="Transform your living space with beautiful wallpapers for walls of all kinds - from 3D wallpapers to modern designs that will make a statement in any room. Browse our collection of wallpapers to find the perfect one for your home decor"
+				keywords="Wallpapers for walls, 3d Wallpapers, Cheap wallpapers, Wallpapers for homes, Kamukunji wallpapers, Eastliegh wallpapers, Wallpaper Designs, Modern wallpapers,"
+			/>
 			<div className="container text-sm">
 				<div>
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
@@ -334,7 +340,7 @@ const Wallpapers: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 

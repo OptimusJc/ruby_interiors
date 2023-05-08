@@ -12,6 +12,7 @@ import useSWR from "swr";
 import ModalContent from "@/components/modal/ModalContent";
 import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
+import Meta from "@/components/meta/Meta";
 
 const responsive = {
 	superLargeDesktop: {
@@ -151,7 +152,12 @@ const ContactPaper: React.FC = () => {
 	};
 
 	return (
-		<div>
+		<>
+			<Meta
+				title="Contact Papers"
+				description="Contact papers are self-adhesive decorative papers that can be used for a variety of projects, such as lining shelves and drawers, covering furniture, and creating new home decor items. Discover how versatile and practical they can be."
+				keywords="Contact Papers for walls, Contact Papers, Contact Papers Designs"
+			/>
 			<div className="container text-sm">
 				<div>
 					<ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
@@ -314,7 +320,7 @@ const ContactPaper: React.FC = () => {
 					</Suspense>
 				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 
