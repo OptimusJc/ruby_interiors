@@ -2,9 +2,6 @@
 module.exports = {
 	content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
 	theme: {
-		fontFamily: {
-			sans: ["poppins", "ui-monospace", "Menlo", "Monaco"],
-		},
 		colors: {
 			maroon: {
 				// 200: "#f4e4e4",
@@ -18,7 +15,11 @@ module.exports = {
 				300: "#94a3b8",
 			},
 		},
-		extend: {},
+		extend: {
+			fontFamily: {
+				sans: ["poppins", "ui-monospace", "Menlo", "Monaco"],
+			},
+		},
 		container: {
 			center: true,
 			padding: "1rem",

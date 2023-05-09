@@ -19,7 +19,7 @@ const Portfolio = () => {
 	if (error)
 		return (
 			<div className="text-maroon-500 text-lg font-semibold text-center">
-				"Error Loading Portfolios!"
+				<p>"Error Loading Portfolios!"</p>
 			</div>
 		);
 	return (
