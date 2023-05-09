@@ -28,12 +28,18 @@ const Footer = () => {
 				</div>
 				<div className="md:flex md:justify-between">
 					<div className="basis-1/4 mb-4">
-						<Image src={logo} alt="footer logo" className="w-40" />
+						<Image
+							src={logo}
+							width={112}
+							height={150}
+							alt="footer logo"
+							className="w-40 h-auto"
+						/>
 						<p className="text-sm py-4">
-							Ruby Interiors Ltd was incorporated in the year 2015 and we have
+							Ruby Interiors Ltd, was incorporated in the year 2015 and we have
 							been in operations since then. We team up with interior designers
 							and architects in Kenya to make sure that these are deployed in a
-							functional and aesthetically appealing manner.
+							functional and aesthetically appealing manner
 						</p>
 					</div>
 
