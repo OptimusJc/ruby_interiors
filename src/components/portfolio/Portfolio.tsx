@@ -1,7 +1,6 @@
 import { PortfolioType } from "../../utils/PropTypes";
 import Image from "next/image";
 import { Suspense } from "react";
-import { GetStaticProps } from "next";
 import Loading from "../loading/Loading";
 import useSWR from "swr";
 

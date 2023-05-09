@@ -177,9 +177,7 @@ const Home = () => {
 				<div className="bg-[url('../../public/desktop_hero.webp')] bg-cover bg-no-repeat pt-12 text-center">
 					<div className="container">
 						<h3 className="font-bold text-2xl pb-6 lg:text-3xl">Portfolio</h3>
-						<div className="pb-12 md:flex md:flex-wrap md:justify-around">
-							<Portfolio />
-						</div>
+						<Portfolio />
 					</div>
 				</div>
 				{/* happy clients section */}
