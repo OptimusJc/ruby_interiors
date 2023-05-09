@@ -25,7 +25,9 @@ const Testimonial = dynamic(
 	() => import("../components/testimonial/Testimonial")
 );
 const Blog = dynamic(() => import("../components/blog/Blog"));
-const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
+const Portfolio = dynamic(
+	() => import("../components/portfolio/Portfolio") as any
+);
 const Product = dynamic(() => import("../components/product/Product"));
 
 import { Suspense } from "react";
