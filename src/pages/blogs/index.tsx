@@ -1,4 +1,3 @@
-import fetchBlogs from "@/utils/fetchBlogs";
 import { Blogs } from "@/utils/PropTypes";
 import { GetStaticProps } from "next";
 import Image from "next/image";
@@ -7,8 +6,7 @@ import Link from "next/link";
 import secondaryImage1 from "../../../public/blogs/09C9701.jpg";
 import secondaryImage2 from "../../../public/blogs/1TA(2).jpg";
 import mainBlogImage from "../../../public/blogs/Verticle-Blinds-blue.jpg";
-import Blog from "../../components/blog/Blog";
-import Loading from "../../components/loading/Loading";
+import fetchBlogs from "@/utils/fetchBlogs";
 
 const BlogPosts: React.FC = ({ blogs }: any) => {
 	return (
@@ -19,9 +17,6 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
 					<div className="flex flex-col lg:flex-row lg:justify-around">
 						<div className="my-4 lg:max-w-xl">
 							<div className="my-2">
-								<p className="py-1 text-xs capitalize text-maroon-500 font-semibold lg:text-sm xl:text-base">
-									information center
-								</p>
 								<h1 className="py-1 text-2xl font-bold md:pb-4 lg:pb-5 lg:text-4xl xl:text-5xl">
 									Blogs
 								</h1>
