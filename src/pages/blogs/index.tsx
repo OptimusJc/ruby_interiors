@@ -74,8 +74,8 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
           {/* blogs container */}
           <div className="py-12">
             <h2 className="text-lg font-bold my-5 md:text-center md:text-xl md:max-w-xl md:mx-auto lg:text-2xl ">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Explicabo
-              animi delectus repellendus
+              transform space in your homes or office into a functional state of
+              art
             </h2>
             {/* blogs wrapper */}
             <div className="md:flex md:flex-row md:flex-wrap md:justify-around">
