@@ -179,6 +179,17 @@ const Carpets: React.FC = () => {
 									}
 									className="md:w-full md:object-cover md:object-center"
 								/>
+
+								<p className="py-4">
+									<span className="font-bold">Item Code: </span>
+									{finalCurrent
+										? finalCurrent.image.data.attributes.name
+												.replace(/.jpg|.png/, "")
+												.replace(/-/gi, " ")
+										: current.image.data.attributes.name
+												.replace(/.jpg|.png/, "")
+												.replace(/-/gi, " ")}
+								</p>
 							</div>
 
 							<div className="p-4 lg:pl-6 md:max-w-xl lg:w-1/2">

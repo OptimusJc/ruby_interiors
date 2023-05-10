@@ -302,7 +302,7 @@ const Wallpapers: React.FC = () => {
 														width={400}
 														height={400}
 													/>
-													<p className="pt-4">
+													<p className="pt-2">
 														<span className="font-bold">Item Code: </span>
 														{product.attributes.name
 															.replace(/.jpg|.png/, "")
