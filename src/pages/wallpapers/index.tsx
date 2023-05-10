@@ -280,7 +280,7 @@ const Wallpapers: React.FC = () => {
 							<Carousel
 								ssr
 								draggable={true}
-								showDots={true}
+								showDots={false}
 								itemClass="image-item"
 								responsive={responsive}
 								keyBoardControl={true}
@@ -301,9 +301,9 @@ const Wallpapers: React.FC = () => {
 														alt={product.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
 													<p className="pt-2">
-														<span className="font-bold">Item Code: </span>
 														{product.attributes.name
 															.replace(/.jpg|.png/, "")
 															.replace(/-/gi, " ")}
@@ -325,9 +325,9 @@ const Wallpapers: React.FC = () => {
 														alt={singleData.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
-													<p className="pt-4">
-														<span className="font-bold">Item Code: </span>
+													<p className="pt-2">
 														{singleData.attributes.name
 															.replace(/.jpg|.png/, "")
 															.replace(/-/gi, " ")}

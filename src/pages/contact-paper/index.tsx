@@ -282,7 +282,7 @@ const ContactPaper: React.FC = () => {
 							<Carousel
 								ssr
 								draggable={true}
-								showDots={true}
+								showDots={false}
 								itemClass="image-item"
 								responsive={responsive}
 								keyBoardControl={true}
@@ -290,6 +290,7 @@ const ContactPaper: React.FC = () => {
 							>
 								{imageArrayFinal.length
 									? imageArrayFinal?.map((product) => {
+											const regex = /\bcontact\s+papers\b/i;
 											return (
 												<button
 													type="button"
@@ -303,11 +304,20 @@ const ContactPaper: React.FC = () => {
 														alt={product.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
+													<p className="pt-2">
+														{product.attributes.name
+															.replace(regex, " ")
+															.replace(/.jpg|.png/, " ")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })
 									: initialData.optionalImages.data.map((singleData: any) => {
+											const regex = /\bcontact\s+papers\b/i;
+
 											return (
 												<button
 													type="button"
@@ -321,7 +331,14 @@ const ContactPaper: React.FC = () => {
 														alt={singleData.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
+													<p className="pt-2">
+														{singleData.attributes.name
+															.replace(regex, " ")
+															.replace(/.jpg|.png/, " ")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })}

@@ -280,14 +280,17 @@ const Carpets: React.FC = () => {
 						<div className="mb-12">
 							<Carousel
 								ssr
-								partialVisbile
-								// deviceType={deviceType}
+								draggable={true}
+								showDots={false}
 								itemClass="image-item"
 								responsive={responsive}
+								keyBoardControl={true}
 								className="bg-white-200"
 							>
 								{productListFinal?.length
 									? productListFinal?.map((product: any) => {
+											const regex = /\bcontact\s+papers\b/i;
+
 											return (
 												<button
 													type="button"
@@ -299,13 +302,22 @@ const Carpets: React.FC = () => {
 													<Image
 														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
-														width={600}
-														height={600}
+														width={400}
+														height={400}
+														className="h-44"
 													/>
+													<p className="pt-2">
+														{product.image.data.attributes.name
+															.replace(regex, " ")
+															.replace(/.jpg|.png/, " ")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })
 									: productList?.map((product: any) => {
+											const regex = /\bcontact\s+papers\b/i;
+
 											return (
 												<button
 													type="button"
@@ -317,9 +329,16 @@ const Carpets: React.FC = () => {
 													<Image
 														src={`${product?.image.data.attributes.url}`}
 														alt={product.id}
-														width={600}
-														height={600}
+														width={400}
+														height={400}
+														className="h-44"
 													/>
+													<p className="pt-2">
+														{product.image.data.attributes.name
+															.replace(regex, " ")
+															.replace(/.jpg|.png/, " ")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })}

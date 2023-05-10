@@ -279,9 +279,11 @@ const WindowFilms: React.FC = () => {
 						<div className="mb-12">
 							<Carousel
 								ssr
-								// partialVisbile
+								draggable={true}
+								showDots={false}
 								itemClass="image-item"
 								responsive={responsive}
+								keyBoardControl={true}
 								className="bg-white-200"
 							>
 								{productListFinal?.length
@@ -299,7 +301,13 @@ const WindowFilms: React.FC = () => {
 														alt={product.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
+													<p className="pt-2">
+														{product.image.data.attributes.name
+															.replace(/.jpg|.png/, "")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })
@@ -317,7 +325,13 @@ const WindowFilms: React.FC = () => {
 														alt={product.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
+													<p className="pt-2">
+														{product.image.data.attributes.name
+															.replace(/.jpg|.png/, "")
+															.replace(/-/gi, " ")}
+													</p>
 												</button>
 											);
 									  })}

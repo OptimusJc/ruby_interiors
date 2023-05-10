@@ -363,7 +363,7 @@ const WindowBlinds: React.FC = () => {
 							<Carousel
 								ssr
 								draggable={true}
-								showDots={true}
+								showDots={false}
 								itemClass="image-item"
 								responsive={responsive}
 								keyBoardControl={true}
@@ -384,6 +384,7 @@ const WindowBlinds: React.FC = () => {
 														alt={product.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
 													<p className="pt-2">
 														{product?.image.data.attributes.name
@@ -407,6 +408,7 @@ const WindowBlinds: React.FC = () => {
 														alt={product.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
 													<p className="pt-2">
 														{product?.image.data.attributes.name

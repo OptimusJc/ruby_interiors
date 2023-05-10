@@ -271,7 +271,7 @@ const WallMurals: React.FC = () => {
 							<Carousel
 								ssr
 								draggable={true}
-								showDots={true}
+								showDots={false}
 								itemClass="image-item"
 								responsive={responsive}
 								keyBoardControl={true}
@@ -292,6 +292,7 @@ const WallMurals: React.FC = () => {
 														alt={product.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
 												</button>
 											);
@@ -310,6 +311,7 @@ const WallMurals: React.FC = () => {
 														alt={singleData.id}
 														width={400}
 														height={400}
+														className="h-44"
 													/>
 												</button>
 											);
