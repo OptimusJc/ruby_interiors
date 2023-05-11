@@ -51,7 +51,6 @@ const WindowFilms: React.FC = () => {
   let [finalCurrent, setFinalCurrent] = useState<Product>();
   let [productListFinal, setProductListFinal] = useState<any[]>([]);
   const [count, setCount] = useState<number>(1);
-  const [total, setTotal] = useState<number>(0);
   const [showModal, setShowModal] = useState<boolean>(false);
   const [results, setResults] = useState<any[]>([]);
   const [itemCode, setItemCode] = useState("");
