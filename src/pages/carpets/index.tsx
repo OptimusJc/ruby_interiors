@@ -167,7 +167,7 @@ const Carpets: React.FC = () => {
           </ul>
 
           <Suspense fallback={<div>Data not found!</div>}>
-            <div className="my-4 lg:flex lg:justify-between xl:justify-center xl:items-center">
+            <div className="my-4 lg:flex lg:justify-between xl:items-center xl:justify-around">
               <div className="max-w-sm mb-4 overflow-hidden md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl lg:h-2/3">
                 <Image
                   src={
