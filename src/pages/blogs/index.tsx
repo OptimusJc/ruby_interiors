@@ -73,7 +73,7 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
         <div className="container">
           {/* blogs container */}
           <div className="py-12">
-            <h2 className="text-lg font-bold my-5 md:text-center md:text-xl md:max-w-xl md:mx-auto lg:text-2xl ">
+            <h2 className="text-lg capitalize font-bold my-5 md:text-center md:text-xl md:max-w-xl md:mx-auto lg:text-2xl ">
               transform space in your homes or office into a functional state of
               art
             </h2>
