@@ -3,8 +3,8 @@ import { GetStaticProps } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import secondaryImage1 from "../../../public/blogs/09C9701.jpg";
-import secondaryImage2 from "../../../public/blogs/1TA(2).jpg";
+import secondaryImage1 from "../../../public/blogs/Ruby-Interiors Ltd.jpg";
+import secondaryImage2 from "../../../public/blogs/Ruby-Interiors-Ltd-2.jpg";
 import mainBlogImage from "../../../public/blogs/Verticle-Blinds-blue.jpg";
 import fetchBlogs from "@/utils/fetchBlogs";
 
