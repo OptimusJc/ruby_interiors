@@ -92,6 +92,7 @@ const BlogPost = () => {
                     }}
                     passHref
                     key={recomendedBlog.id}
+                    as={`/blogs/${recomendedBlog.id}`}
                   >
                     {/* w-40 h-auto md:w-32 lg:w-44 xl:w-48 */}
                     <div className="hover:shadow-xl hover:shadow-black-200  my-5 md:w-64 lg:w-full lg:max-w-md lg:flex lg:justify-center lg:items-center">
