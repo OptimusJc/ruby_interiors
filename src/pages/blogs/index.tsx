@@ -92,6 +92,7 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
                     }}
                     passHref
                     key={blog.id}
+                    as={`/blogs/${blog.id}`}
                   >
                     {/* w-40 h-auto md:w-32 lg:w-44 xl:w-48 */}
                     <div className="hover:shadow-xl hover:shadow-black-200 my-5 md:w-full md:max-w-xs lg:max-w-sm">
