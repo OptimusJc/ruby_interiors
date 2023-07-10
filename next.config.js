@@ -43,10 +43,10 @@ const nextConfig = {
 				destination:
 					"/blogs/16?title=Controlling+Excess+Sun+Heat&description=%5BBlock-out+roller+Blinds%5D%28https%3A%2F%2Fwww.rubyinteriors.co.ke%2Fwindow-blinds%29+%0A%0AThese+are+roller+blinds+that+are+made+of++PVC+material.+They+are+designed+to+block+light+and+heat+completely.+%0A%0AThey+are+ideal+for+office+spaces+which+normally+get+direct+sun+especially+on+the+afternoon+when+its+accompanied+by+excess+heat.+Your+roll+them+down+completely+to+control+heat+and+probably+use+Ac+for+cooling+your+space.+%0A%0AWe+have+installed+them+in++bedrooms+which+get+direct+sunlight+in+the+morning.+You+can+block-out+the+sun+up+to+the+time+you+want+to+wake-up.+%0A%0AIn+a+room+where+you+wish+to+do+away+with+curtains+and+do+sheers+only%2C+you+can+use+white+block-out+blinds+to+provide+you+with+privacy+at+night.+The+plainness+of+white+will+not+interfere+with+your+home+decor.+%0A%0AIn+offices+you+can+use+them+to+control+light+when+doing+video+conferencing.+They+also+help+to+reduce+glare+when+working+behind+screens.%0A%0AThe+synthetic+material+of+the+roller+blinds+is+easy+to+clean+and+maintain.+%0A%0A&url=https%3A%2F%2Fres.cloudinary.com%2Fdyqu11scu%2Fimage%2Fupload%2Fv1686722991%2FBlock_Out_Roller_Blinds_a44672adf2.jpg",
 			},
-			{
-				source: "/blogs/14",
-				destination: "https://tinyurl.com/w2a4vsbj",
-			},
+			// {
+			// 	source: "/blogs/14",
+			// 	destination: "https://tinyurl.com/w2a4vsbj",
+			// },
 		];
 	},
 };
