@@ -90,6 +90,7 @@ const BlogPosts: React.FC = ({ blogs }: any) => {
 												url: blog.image.data.attributes.url,
 											},
 										}}
+										as={`/blogs/${blog.id}`}
 										passHref
 										key={blog.id}
 									>
