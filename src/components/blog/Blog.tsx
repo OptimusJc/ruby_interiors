@@ -16,6 +16,7 @@ const Blog = ({ title, description, id, url }: Blogs) => {
 					},
 				}}
 				passHref
+				as={`/blogs/${id}`}
 				key={id}
 			>
 				{/* w-40 h-auto md:w-32 lg:w-44 xl:w-48 */}
