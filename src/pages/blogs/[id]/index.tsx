@@ -28,6 +28,7 @@ const BlogPost = () => {
 		.filter((item) => item.id !== Number(router.query.id))
 		.slice(0, 4);
 	const { title, description, url } = router.query;
+	console.log(url);
 
 	return (
 		<div>
@@ -91,6 +92,7 @@ const BlogPost = () => {
 											},
 										}}
 										passHref
+										as={`/blogs/${recomendedBlog.id}`}
 										key={recomendedBlog.id}
 									>
 										{/* w-40 h-auto md:w-32 lg:w-44 xl:w-48 */}

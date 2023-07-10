@@ -44,3 +44,15 @@ export interface Testimony {
 	text: string;
 	rating: number;
 }
+
+export interface ContactType {
+	location: string;
+	contact1: string;
+	contact2: string;
+	email: string;
+	operatingHours: {
+		sunday: string;
+		weekday: string;
+		saturday: string;
+	};
+}

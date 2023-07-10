@@ -1,13 +1,14 @@
+import { GetStaticProps } from "next";
 import Form from "../../components/forms/Form";
+import Link from "next/link";
+import { ContactType } from "@/utils/PropTypes";
 
-const Contact = () => {
+const Contact: React.FC = ({ contactInfo }: any) => {
 	const lat = -1.27707;
 	const long = 36.82164;
 	const showInMapClicked = () => {
 		window.open("https://maps.google.com?q=" + lat + "," + long);
 	};
-
-	// TODO: contact index 5
 
 	return (
 		<div className="container">
@@ -51,7 +52,7 @@ const Contact = () => {
 										/>
 									</svg>
 								</div>
-								<p>Paramount Plaza</p>
+								<p>{contactInfo.location}</p>
 							</div>
 						</a>
 
@@ -78,7 +79,7 @@ const Contact = () => {
 									</svg>
 								</div>
 								<p className="w-24 break-words text-center md:w-auto">
-									info@rubyinteriors.co.ke
+									{contactInfo.email}
 								</p>
 							</div>
 						</a>
@@ -105,13 +106,13 @@ const Contact = () => {
 								href="tel:+2547791333689"
 								className="text-xs capitalize w-24 break-words text-center mt-2 md:text-sm md:w-auto md:mt-4"
 							>
-								0791333689
+								{contactInfo.contact1}
 							</a>
 							<a
 								href="tel:+254797982789"
 								className="text-xs capitalize w-24 break-words text-center md:text-sm md:w-auto"
 							>
-								0797982789
+								{contactInfo.contact2}
 							</a>
 						</div>
 					</div>
@@ -120,13 +121,13 @@ const Contact = () => {
 						<h6 className="font-bold lg:text-2xl">Hours of Operation</h6>
 						<div className="flex justify-between mt-3">
 							<p className="text-xs w-28  break-words text-center md:w-auto md:border-r-2 md:px-4 lg:text-sm">
-								Monday - Friday: 9AM - 9PM
+								Weekdays: {contactInfo.operatingHours.weekdays}
 							</p>
 							<p className="text-xs w-28 break-words text-center  md:w-auto md:border-r-2 md:px-4 lg:text-sm">
-								Saturday: 9AM - 5PM
+								Saturday: {contactInfo.operatingHours.saturdays}
 							</p>
 							<p className="text-xs w-28 break-words text-center  md:w-auto md:px-4 lg:text-sm">
-								Sunday: Closed
+								Sunday: {contactInfo.operatingHours.sundays}
 							</p>
 						</div>
 					</div>
@@ -137,6 +138,22 @@ const Contact = () => {
 			</div>
 		</div>
 	);
+};
+
+export const getStaticProps: GetStaticProps<{
+	contactInfo: ContactType;
+}> = async () => {
+	const res = await fetch(
+		"https://ruby-app-5zy29.ondigitalocean.app/api/contact?populate=*"
+	);
+	const data = await res.json();
+	const contactInfo = data.data.attributes;
+
+	return {
+		props: {
+			contactInfo,
+		},
+	};
 };
 
 export default Contact;
