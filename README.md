@@ -1,38 +1,71 @@
-# RUBY INTERIORS
+# Ruby Interiors
+
+Welcome to the Interior Decor Shop, your one-stop destination for transforming your living spaces with wallpapers, wall murals, window blinds, window films, contact papers, and carpets. Our website is built with Next.js and powered by Strapi as the backend to provide you with a seamless shopping experience.
+
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Features](#features)
+- [Getting Started](#getting-started)
+- [Product Categories](#product-categories)
+
+## Introduction
+
+The Interior Decor Shop is dedicated to helping you beautify your home or office with high-quality interior decoration products. Whether you're looking for a stunning wallpaper to refresh your living room, elegant window blinds to enhance your privacy, or vibrant carpets to add warmth to your space, we've got you covered.
+
+## Features
+
+### 1. Diverse Product Range
+
+Explore a diverse range of interior decoration products, including:
+- Wallpapers
+- Wall Murals
+- Window Blinds
+- Window Films
+- Contact Papers
+- Carpets
+
+### 2. Next.js-Powered Frontend
+
+Our website is built with Next.js, ensuring a fast, responsive, and SEO-friendly user experience. Enjoy seamless navigation and quick access to your favorite products.
+
+### 3. Strapi-Powered Backend
+
+Strapi powers our backend, allowing us to efficiently manage products, user accounts, and orders. This ensures a smooth shopping experience and easy content management.
+
+### 4. User-Friendly Interface
+
+Our user-friendly interface makes it easy to find and select the perfect decor items for your space. Filter products by category, style, color, and more.
+
+### 5. Product Reviews and Ratings
+
+Read product reviews and ratings from other customers to make informed decisions about your purchases.
 
 ## Getting Started
 
-First, run the development server:
+To start shopping for interior decoration products, follow these steps:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
+1. **Visit the Website**: Go to [www.rubyinteriors.co.ke](https://www.rubyinteriors.co.ke).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Browse and Shop**: Explore our product categories, view product details, and add items to your cart.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Order**: Proceed to make your orders.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Product Categories
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+### Wallpapers and Wall Murals
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Enhance your walls with our stunning wallpapers and wall murals. Choose from a variety of designs, patterns, and textures to create a unique atmosphere in your space.
 
-## Learn More
+### Window Blinds and Films
 
-To learn more about Next.js, take a look at the following resources:
+Control light and privacy with our window blinds and films. Discover a range of styles, colors, and materials to suit your needs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Contact Papers
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Transform furniture, cabinets, and countertops with our versatile contact papers. Get creative and update your space without the need for major renovations.
 
-## Deploy on Vercel
+### Carpets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Add warmth and comfort to your floors with our high-quality carpets. Explore different sizes, colors, and textures to find the perfect fit for your room.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
