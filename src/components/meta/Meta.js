@@ -10,6 +10,10 @@ const Meta = ({ keywords, description, title }) => {
 			<meta viewport="" content="width=device-width, initial-scale=1" />
 			<meta name="keywords" content={keywords} />
 			<meta name="description" content={description} />
+			<meta
+				name="google-site-verification"
+				content="paGZTv1-0qOlg-HhEBxDDpxkTGeHBpfJj9AMLX2MnJw"
+			/>
 			<meta charSet="utf-8" />
 			<title>{title}</title>
 		</Head>
