@@ -12,6 +12,7 @@ import youtube from "../../../public/youtube.svg";
 const Footer = () => {
   const LAT = -1.27707;
   const LONG = 36.82164;
+  const currentDate = new Date();
 
   const showInMapClicked = () => {
     window.open("https://maps.google.com?q=" + LAT + "," + LONG);
@@ -201,7 +202,8 @@ const Footer = () => {
 
           <div className="p-8 mt-4 text-maroon-500 bg-white-100 flex flex-col items-center">
             <p className="font-medium text-center">
-              <span>&copy;2023</span>rubyinteriors.co.ke. All rights reserved
+              <span className="pr-1">&copy;{currentDate.getFullYear()}</span>
+              rubyinteriors.co.ke. All rights reserved
             </p>
 
             <div className="flex justify-around w-48 mt-4 md:flex lg:w-44">
