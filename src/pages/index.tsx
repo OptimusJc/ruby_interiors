@@ -4,7 +4,7 @@ import Link from "next/link";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 
-import { assets, clients} from "../utils/imageUtils.ts"
+import { assets, clients} from "../utils/imageUtils"
 
 // component imports
 const Testimonial = dynamic(
