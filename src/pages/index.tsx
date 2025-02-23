@@ -66,8 +66,8 @@ const Home = () => {
 				<div className="bg-[url('../../public/desktop_hero.webp')] bg-cover bg-no-repeat">
 					<div className="container">
 						<div className="md:flex md:flex-row md:items-center md:justify-around md:px-10 md:py-14 xl:py-20">
-							<div className="py-6 px-2">
-								<h1 className="text-2xl font-bold lg:text-4xl">
+							<div className="py-8 px-2">
+								<h1 className="text-4xl font-bold lg:text-5xl">
 									Transform your space
 								</h1>
 								<p className="text-sm py-2 pb-8 md:w-4/6">
