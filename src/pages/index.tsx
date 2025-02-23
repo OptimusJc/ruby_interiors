@@ -2,23 +2,9 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import Carousel from "react-multi-carousel";
-
-import design40 from "../../public/client_logos/design40.png";
-import kenya_orient from "../../public/client_logos/kenya_orient.png";
-import b_arcade from "../../public/client_logos/logo.png";
-import optiven from "../../public/client_logos/optiven-group-logo.png";
-import national_treasury from "../../public/client_logos/TNT_Logo_New_Compressed.png";
-// client logos and background images
-import aside_hero_image from "../../public/new-hero-image.jpeg";
-import carpets from "../../public/products/Carpets-min.jpg";
-import contact_paper from "../../public/products/Contact Papers-min.jpg";
-import wall_murals from "../../public/products/Wall Murals-min.jpg";
-import wallpapers from "../../public/products/Wallpapers-min.jpg";
-import window_blinds from "../../public/products/Window Blinds (2)-min.jpg";
-// products n services images
-import window_films from "../../public/products/Window Films-min.jpg";
-
 import "react-multi-carousel/lib/styles.css";
+
+import { assets, clients} from "../utils/imageUtils.ts"
 
 // component imports
 const Testimonial = dynamic(
@@ -97,7 +83,7 @@ const Home = () => {
 							</div>
 							<div className="py-6 md:w-full lg:max-w-lg xl:max-w-xl lg:py-auto">
 								<Image
-									src={aside_hero_image}
+									src={assets.aside_hero_image}
 									width={400}
 									height={400}
 									className="lg:min-w-full"
@@ -130,13 +116,13 @@ const Home = () => {
 						<div className="md:flex md:flex-wrap md:justify-around">
 							{/* card  */}
 							<Product
-								url={window_blinds}
+								url={assets.window_blinds}
 								description="One stop shop for vertical blinds, roller blinds and zebra
 											blinds. Fabricated upon order to fit your window."
 								title="Window Blinds"
 							/>
 							<Product
-								url={window_films}
+								url={assets.window_films}
 								description="We stick window films on window glass to offer privacy,
 								reduce sun heat, light, glare and also to decorate the
 								windows."
@@ -144,21 +130,21 @@ const Home = () => {
 							/>
 
 							<Product
-								url={wallpapers}
+								url={assets.wallpapers}
 								description="We have modern design premium quality wallpapers with over
 								200 different designs to choose from."
 								title="Wallpapers"
 							/>
 
 							<Product
-								url={wall_murals}
+								url={assets.wall_murals}
 								description="We print 3D wallpapers or wall murals on order. You get
 								unique and personalised wallpaper designs."
 								title="Wall Murals"
 							/>
 
 							<Product
-								url={carpets}
+								url={assets.carpets}
 								description="We have a wide collection of superior quality Artificial
 								grass, wall to wall carpets and carpet tiles ideal for
 								home and office use."
@@ -166,7 +152,7 @@ const Home = () => {
 							/>
 
 							<Product
-								url={contact_paper}
+								url={assets.contact_paper}
 								description="Self Adhesive waterproof contact papers for covering
 								spaces like kitchen tops, bathrooms, table tops and more"
 								title="Contact Paper"
@@ -232,32 +218,16 @@ const Home = () => {
 							</h3>
 
 							<div className="flex flex-col justify-evenly items-center h-96 md:flex-row md:h-32">
-								<Image
-									src={optiven}
-									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-									alt="optiven logo"
-								/>
-
-								<Image
-									src={kenya_orient}
-									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-									alt="kenya orient logo"
-								/>
-								<Image
-									src={design40}
-									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-									alt="design40 logo"
-								/>
-								<Image
-									src={national_treasury}
-									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-									alt="national treasury logo"
-								/>
-								<Image
-									src={b_arcade}
-									className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-									alt="b-arcade logo"
-								/>
+                {
+                  clients.map((client, idx) => (
+                    <Image
+                      key={idx}
+                      src={client}
+                      className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
+                      alt="optiven logo"
+                    />
+                  ))
+                }
 							</div>
 						</div>
 					</div>
