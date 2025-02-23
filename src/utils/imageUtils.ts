@@ -13,7 +13,44 @@ import window_blinds from "../../public/products/Window Blinds (2)-min.jpg";
 // products n services images
 import window_films from "../../public/products/Window Films-min.jpg";
 
-const clients = [design40, kenya_orient, b_arcade, optiven, national_treasury]
-const assets = {aside_hero_image, carpets, contact_paper, wall_murals, wallpapers, window_blinds, window_films}
+const clients = [design40, kenya_orient, b_arcade, optiven, national_treasury];
+const productServices = [
+  {
+    url: carpets,
+    description:
+      "We have a wide collection of superior quality Artificial grass, wall to wall carpets and carpet tiles ideal for home and office use.",
+    title: "Carpets",
+  },
+  {
+    url: contact_paper,
+    description:
+      "Self Adhesive waterproof contact papers for covering spaces like kitchen tops, bathrooms, table tops and more",
+    title: "Contact Paper",
+  },
+  {
+    url: wall_murals,
+    description:
+      "We print 3D wallpapers or wall murals on order. You get unique and personalised wallpaper designs.",
+    title: "Wall Murals",
+  },
+  {
+    url: wallpapers,
+    description:
+      "We have modern design premium quality wallpapers with over 200 different designs to choose from.",
+    title: "Wallpapers",
+  },
+  {
+    url: window_blinds,
+    description:
+      "One stop shop for vertical blinds, roller blinds and zebra blinds. Fabricated upon order to fit your window.",
+    title: "Window Blinds",
+  },
+  {
+    url: window_films,
+    description:
+      "We stick window films on window glass to offer privacy, reduce sun heat, light, glare and also to decorate the windows.",
+    title: "Window Films",
+  },
+];
 
-export { clients, assets }
+export { clients, productServices, aside_hero_image };
