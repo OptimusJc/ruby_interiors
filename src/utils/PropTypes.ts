@@ -1,58 +1,67 @@
+import { StaticImageData } from "next/image";
+
 export interface Product {
-	id: number;
-	price: number;
-	title: string;
-	productDescription: string;
-	functionTitle: string;
-	functionDescription: string;
-    image: any;
-	optionalImages?: string[];
-	swatches?: Swatches;
+  id: number;
+  price: number;
+  title: string;
+  productDescription: string;
+  functionTitle: string;
+  functionDescription: string;
+  image: any;
+  optionalImages?: string[];
+  swatches?: Swatches;
 }
 export interface Blogs {
-	title: any;
-	date?: string;
-	description?: any;
-	id?: number;
-	url: string;
-	status?: string;
+  title: any;
+  date?: string;
+  description?: any;
+  id?: number;
+  url: string;
+  status?: string;
 }
 
 export interface OptionalImages {
-	id: any;
-	attributes: {
-		name: string;
-		url: string;
-	}
+  id: any;
+  attributes: {
+    name: string;
+    url: string;
+  };
 }
 
 export interface Swatches {
-	data: any[];
+  data: any[];
 }
 
 export interface PortfolioType {
-	id?: number;
-	title: string;
-	description: string;
-	image?: any;
-	name: string;
-	url: string;
+  id?: number;
+  title: string;
+  description: string;
+  image?: any;
+  name: string;
+  url: string;
 }
 
 export interface Testimony {
-	author_name: string;
-	text: string;
-	rating: number;
+  author_name: string;
+  text: string;
+  rating: number;
 }
 
 export interface ContactType {
-	location: string;
-	contact1: string;
-	contact2: string;
-	email: string;
-	operatingHours: {
-		sunday: string;
-		weekday: string;
-		saturday: string;
-	};
+  location: string;
+  contact1: string;
+  contact2: string;
+  email: string;
+  operatingHours: {
+    sunday: string;
+    weekday: string;
+    saturday: string;
+  };
 }
+
+export type Service = {
+  url: StaticImageData | string;
+  description: string;
+  title: string;
+};
+
