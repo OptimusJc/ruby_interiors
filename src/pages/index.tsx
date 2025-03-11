@@ -19,6 +19,7 @@ const Portfolio = dynamic(
   () => import("../components/portfolio/Portfolio") as any,
 );
 const Product = dynamic(() => import("../components/product/Product"));
+import heroImage from "../../public/desktop_hero.webp";
 
 import { Suspense } from "react";
 import { PortfolioType, Service, Testimony } from "../utils/PropTypes";
@@ -67,8 +68,18 @@ const Home = () => {
     <>
       <main>
         {/* hero section */}
-        <div className="bg-[url('../../public/desktop_hero.webp')] bg-cover bg-no-repeat">
-          <div className="container">
+        <div className="relative w-full h-[70vh] flex items-center justify-center ">
+          <Image
+            src={heroImage}
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 1280px, 1920px"
+            className="object-cover z-0"
+            alt="Hero Background Image"
+            fill
+            priority
+          />
+
+          <div className="absolute inset-0 bg-black bg-opacity-10 z-10"></div>
+          <div className="relative z-10 container">
             <div className="md:flex md:flex-row md:items-center md:justify-around md:px-10 md:py-14 xl:py-20">
               <div className="py-8 px-2">
                 <h1 className="text-4xl font-bold lg:text-5xl">
@@ -181,6 +192,7 @@ const Home = () => {
             </div>
           </div>
         </div>
+
         {/* client brands section */}
         <div className="bg-maroon-200 py-12">
           <div className="container">
