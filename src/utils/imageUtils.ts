@@ -4,7 +4,8 @@ import b_arcade from "../../public/client_logos/logo.png";
 import optiven from "../../public/client_logos/optiven-group-logo.png";
 import national_treasury from "../../public/client_logos/TNT_Logo_New_Compressed.png";
 // client logos and background images
-import aside_hero_image from "../../public/new-hero-image.jpeg";
+// import heroBackgroundImage from "../../public/desktop_hero.webp";
+// import aside_hero_image from "../../public/new-hero-image.jpeg";
 import carpets from "../../public/products/Carpets-min.jpg";
 import contact_paper from "../../public/products/Contact Papers-min.jpg";
 import wall_murals from "../../public/products/Wall Murals-min.jpg";
@@ -52,5 +53,4 @@ const productServices = [
     title: "Window Films",
   },
 ];
-
-export { clients, productServices, aside_hero_image };
+export { clients, productServices };
