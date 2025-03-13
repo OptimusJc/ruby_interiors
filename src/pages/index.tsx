@@ -1,16 +1,14 @@
 import dynamic from "next/dynamic";
+import { GetStaticProps, InferGetStaticPropsType } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 
-import {
-  productServices,
-  aside_hero_image,
-  clients,
-} from "../utils/imageUtils";
+import { productServices, clients } from "../utils/imageUtils";
 
 // component imports
+const Hero = dynamic(() => import("../components/hero/Hero"));
 const Testimonial = dynamic(
   () => import("../components/testimonial/Testimonial"),
 );
@@ -19,7 +17,6 @@ const Portfolio = dynamic(
   () => import("../components/portfolio/Portfolio") as any,
 );
 const Product = dynamic(() => import("../components/product/Product"));
-import heroImage from "../../public/desktop_hero.webp";
 
 import { Suspense } from "react";
 import { PortfolioType, Service, Testimony } from "../utils/PropTypes";
@@ -28,6 +25,20 @@ import Loading from "@/components/loading/Loading";
 import Requests from "@/utils/Requests";
 import fetchBlogs from "@/utils/fetchBlogs";
 import useSWR from "swr";
+
+type HeroPropType = {
+  heroBackgroundImage: string;
+  heroImage: string;
+};
+
+export const getStaticProps = (async () => {
+  return {
+    props: {
+      heroBackgroundImage: "/desktop_hero.webp",
+      heroImage: "/new-hero-image.jpeg",
+    },
+  };
+}) satisfies GetStaticProps<HeroPropType>;
 
 const responsive = {
   superLargeDesktop: {
@@ -53,7 +64,10 @@ const responsive = {
   },
 };
 
-const Home = () => {
+const Home = ({
+  heroBackgroundImage,
+  heroImage,
+}: InferGetStaticPropsType<typeof getStaticProps>) => {
   const { data: blogs, isLoading, error } = useSWR("/", fetchBlogs);
 
   if (isLoading) return;
@@ -68,48 +82,7 @@ const Home = () => {
     <>
       <main>
         {/* hero section */}
-        <div className="relative w-full h-[70vh] flex items-center justify-center ">
-          <Image
-            src={heroImage}
-            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 1280px, 1920px"
-            className="object-cover z-0"
-            alt="Hero Background Image"
-            fill
-            priority
-          />
-
-          <div className="absolute inset-0 bg-black bg-opacity-10 z-10"></div>
-          <div className="relative z-10 container">
-            <div className="md:flex md:flex-row md:items-center md:justify-around md:px-10 md:py-14 xl:py-20">
-              <div className="py-8 px-2">
-                <h1 className="text-4xl font-bold lg:text-5xl">
-                  Transform your space
-                </h1>
-                <p className="text-sm py-2 pb-8 md:w-4/6">
-                  Our designs must inspire and elevate the hearts and minds of
-                  all those who lay eyes on it
-                </p>
-                <Link
-                  href="quotes"
-                  className="font-medium capitalize rounded-sm p-4 text-sm md:p-3 lg:p-4 bg-maroon-500 text-white-100"
-                >
-                  Request Quote
-                </Link>
-              </div>
-              <div className="py-6 md:w-full lg:max-w-lg xl:max-w-xl lg:py-auto">
-                <Image
-                  src={aside_hero_image}
-                  width={400}
-                  height={400}
-                  className="lg:min-w-full"
-                  alt="Hero aside image"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <Hero heroBackgroundImage={heroBackgroundImage} heroImage={heroImage} />
         {/* intro section */}
         <div className="pt-12">
           <div className="container">
@@ -122,7 +95,6 @@ const Home = () => {
             </div>
           </div>
         </div>
-
         {/* products and services section */}
         <div className="text-center pt-12">
           <div className="container">
@@ -143,12 +115,25 @@ const Home = () => {
             </div>
           </div>
         </div>
-
         {/* portfolio section */}
-        <div className="bg-[url('../../public/desktop_hero.webp')] bg-cover bg-no-repeat pt-12 text-center">
-          <div className="container">
-            <h3 className="font-bold text-2xl pb-6 lg:text-3xl">Portfolio</h3>
-            <Portfolio />
+        <div className="relative w-full flex items-center justify-center py-12">
+          <Image
+            src={heroBackgroundImage}
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 1280px, 1920px"
+            className="object-cover z-0"
+            alt="Hero Background Image"
+            fill
+            priority
+          />
+
+          <div className="absolute inset-0 bg-black bg-opacity-20 z-10"></div>
+          <div className="relative z-10 container">
+            <div className="">
+              <h3 className="font-bold text-2xl pb-6 lg:text-3xl text-center">
+                Portfolio
+              </h3>
+              <Portfolio />
+            </div>
           </div>
         </div>
         {/* happy clients section */}
@@ -192,8 +177,7 @@ const Home = () => {
             </div>
           </div>
         </div>
-
-        {/* client brands section */}
+        client brands section
         <div className="bg-maroon-200 py-12">
           <div className="container">
             <div className="text-center">
@@ -214,7 +198,6 @@ const Home = () => {
             </div>
           </div>
         </div>
-
         {/* blog section */}
         <div className="py-12">
           <div className="container">
