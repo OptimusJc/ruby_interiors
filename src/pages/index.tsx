@@ -177,7 +177,7 @@ const Home = ({
             </div>
           </div>
         </div>
-        client brands section
+        {/* client brands section */}
         <div className="bg-maroon-200 py-12">
           <div className="container">
             <div className="text-center">
