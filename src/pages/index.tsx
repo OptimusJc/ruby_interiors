@@ -13,9 +13,7 @@ const Testimonial = dynamic(
   () => import("../components/testimonial/Testimonial"),
 );
 const Blog = dynamic(() => import("../components/blog/Blog"));
-const Portfolio = dynamic(
-  () => import("../components/portfolio/Portfolio") as any,
-);
+const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
 const Product = dynamic(() => import("../components/product/Product"));
 
 import { Suspense } from "react";
@@ -25,6 +23,7 @@ import Loading from "@/components/loading/Loading";
 import Requests from "@/utils/Requests";
 import fetchBlogs from "@/utils/fetchBlogs";
 import useSWR from "swr";
+import Head from "next/head";
 
 type HeroPropType = {
   heroBackgroundImage: string;
@@ -80,6 +79,15 @@ const Home = ({
 
   return (
     <>
+      <Head>
+        <link
+          fetchPriority="high"
+          rel="preload"
+          href={heroBackgroundImage}
+          as="image"
+        />
+        <link fetchPriority="high" rel="preload" href={heroImage} as="image" />
+      </Head>
       <main>
         {/* hero section */}
         <Hero heroBackgroundImage={heroBackgroundImage} heroImage={heroImage} />
