@@ -818,15 +818,16 @@
     "@sigstore/core" "^2.0.0"
     "@sigstore/protobuf-specs" "^0.4.1"
 
-"@sitecore-jss/sitecore-jss-dev-tools@22.6.0":
-  version "22.6.0"
-  resolved "https://registry.npmjs.org/@sitecore-jss/sitecore-jss-dev-tools/-/sitecore-jss-dev-tools-22.6.0.tgz"
-  integrity sha512-h7C3bAbnavhJ/9KOinj72wSicGQ/X1dz9WOQ+pLwJULN9dZRy4p3XChOd/UBD2jBBtYjVn0CAJA/33f9YxAgzw==
+"@sitecore-jss/sitecore-jss-dev-tools@21.9.0":
+  version "21.9.0"
+  resolved "https://registry.yarnpkg.com/@sitecore-jss/sitecore-jss-dev-tools/-/sitecore-jss-dev-tools-21.9.0.tgz#449caf3966b702d3e172b25b9ae8f5cea3180575"
+  integrity sha512-dNJ3e21UPRYECRyNfc44Fa4XtZjLxy9+V31Q2QcswDm92n0kaXM/9saUSwNUwo6oNqwAwHF/IhbgsYxBb0ieHg==
   dependencies:
     "@babel/parser" "^7.24.0"
-    "@sitecore-jss/sitecore-jss" "22.6.0"
+    "@sitecore-jss/sitecore-jss" "21.9.0"
+    axios "^1.3.2"
     chalk "^4.1.2"
-    chokidar "^3.6.0"
+    chokidar "^3.5.3"
     del "^6.0.0"
     express "^4.18.2"
     form-data "^4.0.0"
@@ -845,34 +846,36 @@
     uuid "^9.0.0"
     yargs "^17.6.2"
 
-"@sitecore-jss/sitecore-jss-nextjs@^22.6.0":
-  version "22.6.0"
-  resolved "https://registry.npmjs.org/@sitecore-jss/sitecore-jss-nextjs/-/sitecore-jss-nextjs-22.6.0.tgz"
-  integrity sha512-Cci3NyDi07+sLpo/dPNRsqAybjXW5hPen3Pp4qbi5swjR9MOdQKPkQoAoAYuBE31WVu1xq3yEtFzZWCFfmyEhQ==
+"@sitecore-jss/sitecore-jss-nextjs@~21.9.0":
+  version "21.9.0"
+  resolved "https://registry.yarnpkg.com/@sitecore-jss/sitecore-jss-nextjs/-/sitecore-jss-nextjs-21.9.0.tgz#43c8d82a8541a8013bab022443bbae520d221ce9"
+  integrity sha512-hcOXRuzc+USTfCHh3yUZZRsQXEFbYitpUvNevV3AnRrpy0Smyq3r7pxYjMsFQdqEAzd0WiZb4tTbNXwYHtI4Wg==
   dependencies:
-    "@sitecore-jss/sitecore-jss" "22.6.0"
-    "@sitecore-jss/sitecore-jss-dev-tools" "22.6.0"
-    "@sitecore-jss/sitecore-jss-react" "22.6.0"
+    "@sitecore-jss/sitecore-jss" "21.9.0"
+    "@sitecore-jss/sitecore-jss-dev-tools" "21.9.0"
+    "@sitecore-jss/sitecore-jss-react" "21.9.0"
     "@vercel/kv" "^0.2.1"
+    node-html-parser "^6.1.4"
     prop-types "^15.8.1"
     regex-parser "^2.2.11"
     sync-disk-cache "^2.1.0"
 
-"@sitecore-jss/sitecore-jss-react@22.6.0":
-  version "22.6.0"
-  resolved "https://registry.npmjs.org/@sitecore-jss/sitecore-jss-react/-/sitecore-jss-react-22.6.0.tgz"
-  integrity sha512-AjioAdkx8WtCnrQANw7hg22T8mMq/VjS8Ke0HmiM+LrSsdSuRVsXHALkk/vZ85uk0lHiELP3nLI+yCorVWC8AQ==
+"@sitecore-jss/sitecore-jss-react@21.9.0":
+  version "21.9.0"
+  resolved "https://registry.yarnpkg.com/@sitecore-jss/sitecore-jss-react/-/sitecore-jss-react-21.9.0.tgz#5b53ee73847155b546ca0e5ed215983b72f247f6"
+  integrity sha512-f0QSErRG9ZKJ8+OQFj2CqgAe0J9jyz+0ZhMcBYu1U7DmeXh6zM4TvqTJ9zLmXJMbW/AAmdrg2eQy2PTVS90d+Q==
   dependencies:
-    "@sitecore-jss/sitecore-jss" "22.6.0"
+    "@sitecore-jss/sitecore-jss" "21.9.0"
     fast-deep-equal "^3.1.3"
     prop-types "^15.8.1"
     style-attr "^1.3.0"
 
-"@sitecore-jss/sitecore-jss@22.6.0":
-  version "22.6.0"
-  resolved "https://registry.npmjs.org/@sitecore-jss/sitecore-jss/-/sitecore-jss-22.6.0.tgz"
-  integrity sha512-fkHqBcmO7yCcGx26b1gqwNip9RFU2qLmpsl6b1Zqe2MKV7bL4OTQBhF5lWWzwQtcBr+7Eohyef8V4r3L+IKguw==
+"@sitecore-jss/sitecore-jss@21.9.0":
+  version "21.9.0"
+  resolved "https://registry.yarnpkg.com/@sitecore-jss/sitecore-jss/-/sitecore-jss-21.9.0.tgz#58d83141503b47718c86774b2444c2ff340355a6"
+  integrity sha512-KpjniPTHs0vFEpN6tRdaT4QtQiREVHyyEo3PCaSB4uwCuJ3CBJPT94EoftVCbUfCKPIm8vqQyA6hgsFmjsO5LA==
   dependencies:
+    axios "^0.21.1"
     chalk "^4.1.0"
     debug "^4.3.1"
     graphql "^16.5.0"
@@ -1332,7 +1335,7 @@ ast-types-flow@^0.0.8:
 
 ast-types@^0.16.1:
   version "0.16.1"
-  resolved "https://registry.npmjs.org/ast-types/-/ast-types-0.16.1.tgz"
+  resolved "https://registry.yarnpkg.com/ast-types/-/ast-types-0.16.1.tgz#7a9da1617c9081bc121faafe91711b4c8bb81da2"
   integrity sha512-6t10qk83GOG8p0vKmaCr8eiilZwO171AvbROMtvvNiwrTly62t+7XkA8RdIIVbpMhCASAsxgAzdRSwh6nw/5Dg==
   dependencies:
     tslib "^2.0.1"
@@ -1371,7 +1374,7 @@ axe-core@^4.10.0:
   resolved "https://registry.npmjs.org/axe-core/-/axe-core-4.10.2.tgz"
   integrity sha512-RE3mdQ7P3FRSe7eqCWoeQ/Z9QXrtniSjp1wUjt5nRC3WIpz5rSCve6o3fsZ2aCpJtrZjSZgjwXAoTO5k4tEI0w==
 
-axios@^1.3.5:
+axios@^0.21.1, axios@^1.3.2, axios@^1.3.5:
   version "1.9.0"
   resolved "https://registry.npmjs.org/axios/-/axios-1.9.0.tgz"
   integrity sha512-re4CqKTJaURpzbLHtIi6XpDv20/CnpXOtjRY5/CU32L8gU8ek9UIivcfvSWvmKEngmVbrUtPpdDwWDWL7DNHvg==
@@ -1498,6 +1501,11 @@ body-parser@1.20.3:
     raw-body "2.5.2"
     type-is "~1.6.18"
     unpipe "1.0.0"
+
+boolbase@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/boolbase/-/boolbase-1.0.0.tgz#68dff5fbe60c51eb37725ea9e3ed310dcc1e776e"
+  integrity sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==
 
 brace-expansion@^1.1.7:
   version "1.1.11"
@@ -1633,7 +1641,7 @@ character-entities@^2.0.0:
   resolved "https://registry.npmjs.org/character-entities/-/character-entities-2.0.2.tgz"
   integrity sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==
 
-chokidar@^3.6.0:
+chokidar@^3.5.3, chokidar@^3.6.0:
   version "3.6.0"
   resolved "https://registry.npmjs.org/chokidar/-/chokidar-3.6.0.tgz"
   integrity sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==
@@ -1848,6 +1856,17 @@ css-color-keywords@^1.0.0:
   resolved "https://registry.npmjs.org/css-color-keywords/-/css-color-keywords-1.0.0.tgz"
   integrity sha512-FyyrDHZKEjXDpNJYvVsV960FiqQyXc/LlYmsxl2BcdMb2WPx0OGRVgTg55rPSyLSNMqP52R9r8geSp7apN3Ofg==
 
+css-select@^5.1.0:
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/css-select/-/css-select-5.1.0.tgz#b8ebd6554c3637ccc76688804ad3f6a6fdaea8a6"
+  integrity sha512-nwoRF1rvRRnnCqqY7updORDsuqKzqYJ28+oSMaJMMgOauh3fvwHqMS7EZpIPqK8GL+g9mKxF1vP/ZjSeNjEVHg==
+  dependencies:
+    boolbase "^1.0.0"
+    css-what "^6.1.0"
+    domhandler "^5.0.2"
+    domutils "^3.0.1"
+    nth-check "^2.0.1"
+
 css-to-react-native@^2.2.2:
   version "2.3.2"
   resolved "https://registry.npmjs.org/css-to-react-native/-/css-to-react-native-2.3.2.tgz"
@@ -1856,6 +1875,11 @@ css-to-react-native@^2.2.2:
     camelize "^1.0.0"
     css-color-keywords "^1.0.0"
     postcss-value-parser "^3.3.0"
+
+css-what@^6.1.0:
+  version "6.1.0"
+  resolved "https://registry.yarnpkg.com/css-what/-/css-what-6.1.0.tgz#fb5effcf76f1ddea2c81bdfaa4de44e79bac70f4"
+  integrity sha512-HTUrgRJ7r4dsZKU6GjmpfRK1O76h97Z8MfS1G0FozR+oF2kG6Vfe8JE6zwrkbxigziPHinCJ+gCPjA9EaBDtRw==
 
 cssesc@^3.0.0:
   version "3.0.0"
@@ -2054,6 +2078,36 @@ doctrine@^3.0.0:
   dependencies:
     esutils "^2.0.2"
 
+dom-serializer@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/dom-serializer/-/dom-serializer-2.0.0.tgz#e41b802e1eedf9f6cae183ce5e622d789d7d8e53"
+  integrity sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==
+  dependencies:
+    domelementtype "^2.3.0"
+    domhandler "^5.0.2"
+    entities "^4.2.0"
+
+domelementtype@^2.3.0:
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/domelementtype/-/domelementtype-2.3.0.tgz#5c45e8e869952626331d7aab326d01daf65d589d"
+  integrity sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==
+
+domhandler@^5.0.2, domhandler@^5.0.3:
+  version "5.0.3"
+  resolved "https://registry.yarnpkg.com/domhandler/-/domhandler-5.0.3.tgz#cc385f7f751f1d1fc650c21374804254538c7d31"
+  integrity sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==
+  dependencies:
+    domelementtype "^2.3.0"
+
+domutils@^3.0.1:
+  version "3.2.2"
+  resolved "https://registry.yarnpkg.com/domutils/-/domutils-3.2.2.tgz#edbfe2b668b0c1d97c24baf0f1062b132221bc78"
+  integrity sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==
+  dependencies:
+    dom-serializer "^2.0.0"
+    domelementtype "^2.3.0"
+    domhandler "^5.0.3"
+
 dunder-proto@^1.0.0, dunder-proto@^1.0.1:
   version "1.0.1"
   resolved "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz"
@@ -2119,6 +2173,11 @@ enhanced-resolve@^5.15.0:
   dependencies:
     graceful-fs "^4.2.4"
     tapable "^2.2.0"
+
+entities@^4.2.0:
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/entities/-/entities-4.5.0.tgz#5d268ea5e7113ec74c4d033b79ea5a35a488fb48"
+  integrity sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==
 
 env-paths@^2.2.0:
   version "2.2.1"
@@ -2485,7 +2544,7 @@ espree@^9.6.0, espree@^9.6.1:
 
 esprima@~4.0.0:
   version "4.0.1"
-  resolved "https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz"
+  resolved "https://registry.yarnpkg.com/esprima/-/esprima-4.0.1.tgz#13b04cdb3e6c5d19df91ab6987a8695619b0aa71"
   integrity sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==
 
 esquery@^1.4.2:
@@ -3046,6 +3105,11 @@ hast-util-whitespace@^2.0.0:
   version "2.0.1"
   resolved "https://registry.npmjs.org/hast-util-whitespace/-/hast-util-whitespace-2.0.1.tgz"
   integrity sha512-nAxA0v8+vXSBDt3AnRUNjyRIQ0rD+ntpbAp4LnPkumc5M9yUbSMa4XDU9Q6etY4f1Wp4bNgvc1yjiZtsTTrSng==
+
+he@1.2.0:
+  version "1.2.0"
+  resolved "https://registry.yarnpkg.com/he/-/he-1.2.0.tgz#84ae65fa7eafb165fddb61566ae14baf05664f0f"
+  integrity sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==
 
 heimdalljs@^0.2.6:
   version "0.2.6"
@@ -4437,6 +4501,14 @@ node-gyp@^11.0.0:
     tinyglobby "^0.2.12"
     which "^5.0.0"
 
+node-html-parser@^6.1.4:
+  version "6.1.13"
+  resolved "https://registry.yarnpkg.com/node-html-parser/-/node-html-parser-6.1.13.tgz#a1df799b83df5c6743fcd92740ba14682083b7e4"
+  integrity sha512-qIsTMOY4C/dAa5Q5vsobRpOOvPfC4pB61UVW2uSwZNUp0QU/jCekTal1vMmbO0DgdHeLUJpv/ARmDqErVxA3Sg==
+  dependencies:
+    css-select "^5.1.0"
+    he "1.2.0"
+
 node-releases@^2.0.19:
   version "2.0.19"
   resolved "https://registry.npmjs.org/node-releases/-/node-releases-2.0.19.tgz"
@@ -4624,6 +4696,13 @@ npm@^10.1.0:
     validate-npm-package-name "^6.0.0"
     which "^5.0.0"
     write-file-atomic "^6.0.0"
+
+nth-check@^2.0.1:
+  version "2.1.1"
+  resolved "https://registry.yarnpkg.com/nth-check/-/nth-check-2.1.1.tgz#c9eab428effce36cd6b92c924bdb000ef1f1ed1d"
+  integrity sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==
+  dependencies:
+    boolbase "^1.0.0"
 
 object-assign@^4, object-assign@^4.0.1, object-assign@^4.1.1:
   version "4.1.1"
@@ -5353,7 +5432,7 @@ readline-sync@^1.4.10:
 
 recast@^0.23.5:
   version "0.23.11"
-  resolved "https://registry.npmjs.org/recast/-/recast-0.23.11.tgz"
+  resolved "https://registry.yarnpkg.com/recast/-/recast-0.23.11.tgz#8885570bb28cf773ba1dc600da7f502f7883f73f"
   integrity sha512-YTUo+Flmw4ZXiWfQKGcwwc11KnoRAYgzAE2E7mXKCjSviTKShtxBsN6YUUBB2gtaBzKzeKunxhUwNHQuRryhWA==
   dependencies:
     ast-types "^0.16.1"
@@ -5777,7 +5856,7 @@ source-map-js@^1.0.2, source-map-js@^1.2.1:
 
 source-map@~0.6.1:
   version "0.6.1"
-  resolved "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz"
+  resolved "https://registry.yarnpkg.com/source-map/-/source-map-0.6.1.tgz#74722af32e9614e9c287a8d0bbde48b5e2f1a263"
   integrity sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==
 
 space-separated-tokens@^2.0.0:
@@ -6229,7 +6308,7 @@ tiny-case@^1.0.3:
 
 tiny-invariant@^1.3.3:
   version "1.3.3"
-  resolved "https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz"
+  resolved "https://registry.yarnpkg.com/tiny-invariant/-/tiny-invariant-1.3.3.tgz#46680b7a873a0d5d10005995eb90a70d74d60127"
   integrity sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==
 
 tiny-relative-date@^1.3.0:
