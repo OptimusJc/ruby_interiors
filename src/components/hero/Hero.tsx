@@ -8,7 +8,7 @@ type HeroPropType = {
 
 const Hero: React.FC<HeroPropType> = ({ heroBackgroundImage, heroImage }) => {
   return (
-    <div className="relative w-full h-[40vh] md:h-[70vh] flex items-center justify-center ">
+    <div className="relative w-full h-[70vh] md:h-[40vh] lg:h-auto flex items-center justify-center">
       <Image
         src={heroBackgroundImage}
         sizes="(max-width: 640px) 100vw, (max-width: 1280px) 1280px, 1920px"
