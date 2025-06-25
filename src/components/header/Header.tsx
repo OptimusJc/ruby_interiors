@@ -101,7 +101,7 @@ const Header = () => {
               return (
                 <li key={route}>
                   <Link
-                    href={`/${route}`}
+                    href={`/${route === "home" ? "/" : route}`}
                     className={`block text-base px-2 py-4 md:p-2 md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100 hover:bg-maroon-200 capitalize`}
                     onClick={() => setActive(!active)}
                   >
