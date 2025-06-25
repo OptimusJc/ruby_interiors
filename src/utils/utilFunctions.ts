@@ -1,0 +1,42 @@
+export function topFunction() {
+  document.body.scrollTop = 0; // For Safari
+  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+}
+
+// Utility functions for better separation of concerns
+export const formatItemCode = (imageName: string): string => {
+  return imageName?.replace(/\.(jpg|png)$/i, "").replace(/-/g, " ") || "";
+};
+
+export function getImageUrl(imageData: any): string {
+  const url = imageData?.data?.attributes?.url;
+  if (url?.startsWith("http")) return url;
+  return url ? `${url}` : "https://placehold.co/400";
+}
+
+export const createSlug = (text: string): string => {
+  return text.toLowerCase().replace(/\s+/g, "-");
+};
+
+export const RESPONSIVE_CONFIG = {
+  superLargeDesktop: {
+    breakpoint: { max: 4000, min: 3000 },
+    items: 6,
+    slidesToSlide: 5,
+  },
+  desktop: {
+    breakpoint: { max: 3000, min: 1024 },
+    items: 4,
+    slidesToSlide: 4,
+  },
+  tablet: {
+    breakpoint: { max: 1024, min: 464 },
+    items: 3,
+    slidesToSlide: 2,
+  },
+  mobile: {
+    breakpoint: { max: 464, min: 0 },
+    items: 1,
+    slidesToSlide: 1,
+  },
+} as const;
