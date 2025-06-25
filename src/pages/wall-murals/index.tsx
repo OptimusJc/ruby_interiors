@@ -20,9 +20,9 @@ import { RESPONSIVE_CONFIG } from "@/utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
 import useContactPaperState from "@/hooks/useContactPaperState";
 import ProductButton from "@/components/ProductButton";
-import CarouselItem from "@/components/CarouselItem";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ErrorMessage from "@/components/ErrorMessage";
+import CarouselImageItem from "@/components/CarouselImageItem";
 
 const WallMurals: React.FC = () => {
   const router = useRouter();
@@ -363,7 +363,7 @@ const WallMurals: React.FC = () => {
                 className="bg-white-200 py-4"
               >
                 {carouselImages.map((image: any) => (
-                  <CarouselItem
+                  <CarouselImageItem
                     key={image.id}
                     image={image}
                     onClick={handleImageSelection}
