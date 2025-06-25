@@ -339,7 +339,7 @@ const ContactPaper: React.FC = () => {
                 </div>
 
                 <button
-                  className="bg-maroon-500 hover:bg-maroon-600 text-white-100 rounded-lg px-6 py-3 font-semibold uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-maroon-500 focus:ring-offset-2"
+                  className="bg-maroon-500 hover:bg-maroon-600 text-white-100 rounded-lg px-6 py-3 font-semibold capitalize transition-colors focus:outline-none focus:ring-2 focus:ring-maroon-500 focus:ring-offset-2"
                   onClick={handlePlaceOrder}
                 >
                   Place Order
