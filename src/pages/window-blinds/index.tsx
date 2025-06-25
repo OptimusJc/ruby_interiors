@@ -29,7 +29,10 @@ import {
 } from "../../utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
 import useWindowFilmsState from "@/hooks/useWindowFilmsState";
-import ProductButton from "@/components/productButton";
+import ProductButton from "@/components/ProductButton";
+import CarouselItem from "@/components/CarouselItem";
+import LoadingSpinner from "@/components/LoadingSpinner";
+import ErrorMessage from "@/components/ErrorMessage";
 
 const formatSwatchName = (name: string): string => {
   const pattern = [
@@ -49,36 +52,6 @@ const formatSwatchName = (name: string): string => {
   return name.replace(regex, "");
 };
 
-const CarouselItem = memo(
-  ({
-    product,
-    onClick,
-  }: {
-    product: any;
-    onClick: (productId: number) => void;
-  }) => (
-    <button
-      type="button"
-      className="w-full h-full py-3 md:h-56 md:w-56 lg:h-60 lg:w-60 hover:bg-gray-100 hover:shadow-lg transition-colors rounded-lg"
-      onClick={() => onClick(product.id)}
-    >
-      <Image
-        src={product?.image?.data?.attributes?.url}
-        alt={String(product.id)}
-        width={400}
-        height={400}
-        className="h-44 object-cover rounded"
-        loading="lazy"
-      />
-      <p className="p-1 text-sm lg:w-54 overflow-hidden text-wrap">
-        {formatItemCode(product.image?.data?.attributes?.name)}
-      </p>
-    </button>
-  ),
-);
-
-CarouselItem.displayName = "CarouselItem";
-
 const SwatchItem = memo(({ swatch }: { swatch: any }) => (
   <div className="mx-1">
     <Image
@@ -94,22 +67,6 @@ const SwatchItem = memo(({ swatch }: { swatch: any }) => (
 ));
 
 SwatchItem.displayName = "SwatchItem";
-
-const LoadingSpinner = memo(() => (
-  <div className="flex justify-center items-center min-h-[200px]">
-    <ClapSpinner size={30} frontColor="#9b1c21" />
-  </div>
-));
-
-LoadingSpinner.displayName = "LoadingSpinner";
-
-const ErrorMessage = memo(({ message }: { message: string }) => (
-  <div className="text-maroon-500 text-lg font-semibold text-center p-8">
-    {message}
-  </div>
-));
-
-ErrorMessage.displayName = "ErrorMessage";
 
 const WindowBlinds: React.FC = () => {
   const router = useRouter();
@@ -352,7 +309,7 @@ const WindowBlinds: React.FC = () => {
           </section>
 
           <section className="pb-12 pt-6">
-            <div className="bg-gray-50 p-6 rounded-lg bg-red-300">
+            <div className="p-6 rounded-lg bg-red-300">
               <div className="flex justify-between items-center mb-4">
                 <span className="font-semibold text-gray-700">
                   Price per Meter
