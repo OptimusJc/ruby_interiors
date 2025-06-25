@@ -19,7 +19,7 @@ import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "../../utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
 import useWindowFilmsState from "@/hooks/useWindowFilmsState";
-import ProductButton from "@/components/productButton";
+import ProductButton from "@/components/ProductButton";
 
 const CarouselItem = memo(
   ({
