@@ -12,7 +12,6 @@ import {
   createSlug,
 } from "../../utils/utilFunctions";
 import useSWR from "swr";
-import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
 import Meta from "@/components/meta/Meta";
 import { useRouter } from "next/router";
@@ -376,9 +375,13 @@ const ContactPaper: React.FC = () => {
       </div>
 
       <ModalContent
-        itemCode={state.itemCode}
+        isOpen={state.showModal}
         onClose={handleCloseModal}
-        show={state.showModal}
+        onSubmit={undefined} // Let modal handle default behavior
+        itemCode={state.itemCode}
+        productTitle={displayedProduct?.title}
+        quantity={state.count}
+        totalPrice={totalPrice}
       />
     </div>
   );

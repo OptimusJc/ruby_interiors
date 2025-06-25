@@ -386,9 +386,13 @@ const WindowBlinds: React.FC = () => {
       </div>
 
       <ModalContent
-        itemCode={state.itemCode}
+        isOpen={state.showModal}
         onClose={handleCloseModal}
-        show={state.showModal}
+        onSubmit={undefined} // Let modal handle default behavior
+        itemCode={state.itemCode}
+        productTitle={displayedProduct?.title}
+        quantity={state.count}
+        totalPrice={totalPrice}
       />
     </div>
   );
