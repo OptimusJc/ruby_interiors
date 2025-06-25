@@ -1,436 +1,397 @@
-import Meta from "@/components/meta/Meta";
-import ModalContent from "@/components/modal/ModalContent";
+"use client";
 import Image from "next/image";
-import Link from "next/link";
-import { Suspense, useState } from "react";
-import ReactMarkdown from "react-markdown";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useState,
+  useCallback,
+  memo,
+} from "react";
 import Carousel from "react-multi-carousel";
-import { ClapSpinner } from "react-spinners-kit";
-import useSWR from "swr";
-
-import { Product } from "../../utils/PropTypes";
-import Requests from "../../utils/Requests";
-import topFunction from "../../utils/topFunction";
-
 import "react-multi-carousel/lib/styles.css";
+import Requests from "../../utils/Requests";
+import { Product } from "../../utils/PropTypes";
+import ModalContent from "@/components/modal/ModalContent";
+import {
+  topFunction,
+  formatItemCode,
+  createSlug,
+} from "../../utils/utilFunctions";
+import useSWR from "swr";
+import { ClapSpinner } from "react-spinners-kit";
+import ReactMarkdown from "react-markdown";
+import Meta from "@/components/meta/Meta";
+import { useRouter } from "next/router";
+import {
+  RESPONSIVE_CONFIG,
+  RESPONSIVE_SWATCH,
+} from "../../utils/utilFunctions";
+import useFetcher from "@/hooks/useFetcher";
+import useWindowFilmsState from "@/hooks/useWindowFilmsState";
+import ProductButton from "@/components/ProductButton";
+import CarouselItem from "@/components/CarouselItem";
+import LoadingSpinner from "@/components/LoadingSpinner";
+import ErrorMessage from "@/components/ErrorMessage";
 
-const responsive = {
-  superLargeDesktop: {
-    // the naming can be any, depends on you.
-    breakpoint: { max: 4000, min: 3000 },
-    items: 6,
-    slidesToSlide: 3, // optional, default to 1.
-  },
-  desktop: {
-    breakpoint: { max: 3000, min: 1024 },
-    items: 4,
-    slidesToSlide: 3, // optional, default to 1.
-  },
-  tablet: {
-    breakpoint: { max: 1024, min: 464 },
-    items: 3,
-    slidesToSlide: 2, // optional, default to 1.
-  },
-  mobile: {
-    breakpoint: { max: 464, min: 0 },
-    items: 1,
-    slidesToSlide: 1, // optional, default to 1.
-  },
+const formatSwatchName = (name: string): string => {
+  const pattern = [
+    "-Vertical Blinds Fabric.jpg",
+    "Vertical Blinds Fabric.jpg",
+    "-Vertical Blinds Fabric.jpg",
+    "- Vertical Blinds Fabric.jpg",
+    "-Vertical-blinds-.jpg",
+    "Office-roller-blinds-in-Kenya.jpg",
+    "office-blinds.jpg",
+    "Sheer-roller-Blinds.jpg",
+    "(2).jpg",
+    "Sunscreen-roller-blinds.jpg",
+    ".jpg",
+  ];
+  const regex = new RegExp(pattern.join("|"), "gi");
+  return name.replace(regex, "");
 };
 
-const responsiveSwatch = {
-  superLargeDesktop: {
-    // the naming can be any, depends on you.
-    breakpoint: { max: 4000, min: 3000 },
-    items: 6,
-    slidesToSlide: 3, // optional, default to 1.
-  },
-  desktop: {
-    breakpoint: { max: 3000, min: 1024 },
-    items: 4,
-    slidesToSlide: 3, // optional, default to 1.
-  },
-  tablet: {
-    breakpoint: { max: 1024, min: 464 },
-    items: 3,
-    slidesToSlide: 2, // optional, default to 1.
-  },
-  mobile: {
-    breakpoint: { max: 464, min: 0 },
-    items: 4,
-    slidesToSlide: 1, // optional, default to 1.
-  },
-};
+const SwatchItem = memo(({ swatch }: { swatch: any }) => (
+  <div className="mx-1">
+    <Image
+      src={swatch?.attributes?.url}
+      alt={String(swatch.id)}
+      width={120}
+      height={120}
+      className="w-24 h-24 object-cover rounded"
+      loading="lazy"
+    />
+    <p className="text-xs mt-1">{formatSwatchName(swatch?.attributes?.name)}</p>
+  </div>
+));
 
-const fetcher = async () => {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchBlinds}`
-  );
-  const data = await res.json();
-
-  return data.data;
-};
+SwatchItem.displayName = "SwatchItem";
 
 const WindowBlinds: React.FC = () => {
-  let [finalCurrent, setFinalCurrent] = useState<any>();
-  let [productListFinal, setProductListFinal] = useState<any[]>([]);
-  const [count, setCount] = useState<number>(1);
-  const [itemCode, setItemCode] = useState("");
-  const [showModal, setShowModal] = useState<boolean>(false);
-  const [results, setResults] = useState<any[]>([]);
+  const router = useRouter();
+  const { query } = router;
 
-  let current: any = undefined;
+  const state = useWindowFilmsState();
 
-  const { data: products, isLoading, error } = useSWR("window-blinds", fetcher);
-
-  if (isLoading)
-    return (
-      <div className="flex justify-center items-center">
-        <ClapSpinner size={30} frontColor="#9b1c21" />
-      </div>
-    );
-  if (error)
-    return (
-      <div className="text-maroon-500 text-lg font-semibold text-center">
-        Error loading data!
-      </div>
-    );
-
-  const handleCheck = (e: any) => {
-    products &&
-      products.map((product: any) => {
-        if (product.id == Number(e.target.id)) {
-          setResults(product.attributes.productInfo);
-          setFinalCurrent(undefined);
-          setProductListFinal([]);
-        }
-      });
-  };
-
-  let initialCurrent = products[0].attributes.productInfo[0];
-
-  let resultsList = results.filter((p) => p !== results[0]);
-  let initialProductList = products[0].attributes.productInfo.filter(
-    (p: any) => p !== initialCurrent
+  // Memoize the SWR key to prevent unnecessary refetches
+  const swrKey = useMemo(
+    () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchBlinds}`,
+    [],
   );
 
-  let productList: any;
+  const {
+    data: products,
+    isLoading,
+    error,
+  } = useSWR(swrKey, useFetcher, {
+    revalidateOnFocus: false,
+    revalidateOnReconnect: true,
+    dedupingInterval: 60000, // 1 minute
+  });
 
-  if (products.length && results.length == 0) {
-    productList = initialProductList;
-    current = initialCurrent;
-  } else if (results.length) {
-    productList = resultsList;
-    current = results[0];
-  }
+  // Get current subcategory from URL (fixed the parameter name)
+  const currentSlug = useMemo(
+    () => query.subcategory as string,
+    [query.subcategory],
+  );
 
-  let list: any[];
+  // Find the currently selected subcategory data
+  const currentSubcategoryData = useMemo(() => {
+    if (!products || !currentSlug) return null;
+    return products.find(
+      (product: any) =>
+        createSlug(product.attributes.subCategory) === currentSlug,
+    );
+  }, [products, currentSlug]);
 
-  const buttonHandler = (e: any) => {
-    productList.push(current);
-    for (let item of productList) {
-      if (item.id === Number(e.target.alt)) {
-        let temp = item;
-        current = temp;
+  // Get products for the current subcategory
+  const currentProducts = useMemo(() => {
+    if (!currentSubcategoryData?.attributes?.productInfo) return [];
+    return currentSubcategoryData.attributes.productInfo;
+  }, [currentSubcategoryData]);
+  console.log("currentProducts: ", currentProducts);
 
-        list = productList.filter((p: any) => p !== item);
+  // Find the currently displayed product
+  const displayedProduct = useMemo(() => {
+    if (!currentProducts.length) return null;
+
+    if (state.selectedProductId) {
+      const selected = currentProducts.find(
+        (p: any) => p.id === state.selectedProductId,
+      );
+      if (selected) return selected;
+    }
+
+    // Default to first product if none selected
+    return currentProducts[0];
+  }, [currentProducts, state.selectedProductId]);
+
+  // Get other products for the carousel (excluding the displayed one)
+  const otherProducts = useMemo(() => {
+    if (!currentProducts.length || !displayedProduct) return [];
+    return currentProducts.filter((p: any) => p.id !== displayedProduct.id);
+  }, [currentProducts, displayedProduct]);
+  console.log("otherProducts: ", otherProducts);
+
+  // Memoized event handlers
+  const handleSubCategoryClick = useCallback(
+    (subcategory: string) => {
+      state.resetAllState();
+      state.setSelectedSubcategory(subcategory);
+      router.push(`/window-blinds?subcategory=${subcategory}`, undefined, {
+        shallow: true,
+      });
+    },
+    [state, router],
+  );
+
+  const handleProductSelection = useCallback(
+    (productId: number) => {
+      state.setSelectedProductId(productId);
+      state.setCount(1); // Reset count when selecting new product
+      topFunction();
+    },
+    [state],
+  );
+
+  const handleIncrement = useCallback(() => {
+    state.setCount((prev) => prev + 1);
+  }, [state]);
+
+  const handleDecrement = useCallback(() => {
+    state.setCount((prev) => Math.max(1, prev - 1));
+  }, [state]);
+
+  const handlePlaceOrder = useCallback(() => {
+    const code = displayedProduct
+      ? formatItemCode(displayedProduct.image?.data?.attributes?.name)
+      : "";
+    state.setItemCode(code);
+    state.setShowModal(true);
+  }, [displayedProduct, state]);
+
+  const handleCloseModal = useCallback(() => {
+    state.setShowModal(false);
+  }, [state]);
+
+  // Effect for handling URL-based subcategory selection
+  useEffect(() => {
+    if (products && currentSlug && currentSlug !== state.selectedSubcategory) {
+      const matched = products.find(
+        (product: any) =>
+          createSlug(product.attributes.subCategory) === currentSlug,
+      );
+      if (matched) {
+        state.setSelectedSubcategory(currentSlug);
+        state.resetProductState(); // Reset product selection when subcategory changes
       }
     }
-    setProductListFinal(list);
-    setFinalCurrent(current);
+  }, [products, currentSlug, state]);
 
-    topFunction();
-  };
-
-  const increament = () => {
-    setCount((count) => count + 1);
-  };
-
-  const decreament = () => {
-    if (count > 1) {
-      setCount((count) => count - 1);
+  // Effect to set default subcategory if none is selected
+  useEffect(() => {
+    if (products && products.length > 0 && !currentSlug) {
+      const firstSubcategory = createSlug(products[0].attributes.subCategory);
+      router.replace(
+        `/window-blinds?subcategory=${firstSubcategory}`,
+        undefined,
+        {
+          shallow: true,
+        },
+      );
     }
-  };
+  }, [products, currentSlug, router]);
 
-  const getItemCode = () => {
-    const itemCode = finalCurrent
-      ? finalCurrent.image.data.attributes.name
-          .replace(/.jpg|.png/, "")
-          .replace(/-/gi, " ")
-      : current.image.data.attributes.name
-          .replace(/.jpg|.png/, "")
-          .replace(/-/gi, " ");
-    setItemCode(() => itemCode);
-    return itemCode;
-  };
+  // Early returns for loading and error states
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  if (error) {
+    return (
+      <ErrorMessage message="Error loading window films data. Please try again later." />
+    );
+  }
+
+  if (!products || products.length === 0) {
+    return <ErrorMessage message="No window films available at the moment." />;
+  }
+
+  if (!displayedProduct) {
+    return <LoadingSpinner />;
+  }
+
+  const totalPrice = (displayedProduct?.price || 0) * state.count;
 
   return (
     <div>
       <Meta
-        title="Window Blinds"
-        description="Window blinds are essential for any office space, providing privacy, light control, and sun protection. Choose from a variety of blind types, including roller blinds, sunscreen blinds, and office blinds, to create the perfect ambiance for your workspace."
-        keywords="Window Blinds in Kenya, Blinders, Office blinds, Office vertical blinds, Zebra blinds, Roller blinds, Sunscreen window blinds, Curtain blinds, Vertical Blind for Windows"
+        title="Window Films - Privacy, Security & UV Protection"
+        description="Discover our range of window films including frosted, decorative, privacy, and solar protection films. Professional installation available in Kenya."
+        keywords="Frosted window films, Window Tint, Decorative window films, Privacy window film Kenya, Solar protection, UV blocking"
       />
-      <div className="container text-sm">
-        <div>
-          <ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
-            {products &&
-              products.map((product: any) => {
-                return (
-                  <li onClick={handleCheck} key={product.id}>
-                    <Link
-                      href={`/window-blinds`}
-                      className="px-4 py-1 border-r-2 focus:bg-maroon-200 lg:px-6 lg:py-2 capitalize"
-                      id={product.id}
-                    >
-                      {product.attributes.subCategory}
-                    </Link>
-                  </li>
-                );
-              })}
-          </ul>
 
-          <Suspense fallback={<div>Data not found!</div>}>
-            <div className="my-4 lg:flex lg:justify-between xl:items-center xl:justify-around">
-              <div className="max-w-sm mb-4 overflow-hidden md:mb-0 md:h-96 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl lg:h-2/3">
-                <Image
-                  src={
-                    finalCurrent
-                      ? `${finalCurrent?.image.data.attributes.url}`
-                      : `${current && current.image.data.attributes.url}`
-                  }
-                  width={500}
-                  height={500}
-                  alt={
-                    finalCurrent
-                      ? `${finalCurrent?.image.data.attributes.name}`
-                      : `${current && current.image.data.attributes.name}`
-                  }
-                  className="md:w-full md:object-cover md:object-center xl:max-w-6xl"
+      <div className="container text-sm">
+        <nav className="mb-6">
+          <ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
+            {products.map((product: any) => {
+              const slug = createSlug(product.attributes.subCategory);
+              return (
+                <ProductButton
+                  key={product.id}
+                  product={product}
+                  isActive={currentSlug === slug}
+                  onClick={() => handleSubCategoryClick(slug)}
                 />
-                <div className="h-46 max-w-sm">
-                  <h4 className="font-bold text-lg my-4 lg:mb-0">Swatches:</h4>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <main>
+          <section className="my-4 lg:flex lg:justify-between xl:items-center xl:justify-around">
+            <div className="max-w-sm mb-4 overflow-hidden md:mb-0 md:h-96 md:max-w-2xl lg:w-[450px] lg:h-2/3">
+              <Image
+                priority
+                src={displayedProduct.image?.data?.attributes?.url}
+                width={500}
+                height={500}
+                alt={
+                  displayedProduct.image?.data?.attributes?.name ||
+                  "Window film"
+                }
+                className="md:w-full md:object-cover md:object-center rounded-lg shadow-lg"
+              />
+              {displayedProduct.swatches?.data?.length > 0 && (
+                <div className="h-46 max-w-sm mt-4">
+                  <h4 className="font-bold text-lg my-4 lg:mb-2">Swatches:</h4>
                   <Carousel
                     ssr
-                    // showDots={true}
                     itemClass="image-item"
-                    responsive={responsiveSwatch}
+                    responsive={RESPONSIVE_SWATCH}
                     className="mb-6 lg:mb-0"
-                    keyBoardControl={true}
+                    keyBoardControl
+                    showDots={false}
                   >
-                    {finalCurrent
-                      ? finalCurrent?.swatches?.data.map((product: any) => {
-                          const pattern = [
-                            "-Vertical Blinds Fabric.jpg",
-                            "Vertical Blinds Fabric.jpg",
-                            "-Vertical Blinds Fabric.jpg",
-                            "- Vertical Blinds Fabric.jpg",
-                            "-Vertical-blinds-.jpg",
-                            "Office-roller-blinds-in-Kenya.jpg",
-                            "office-blinds.jpg",
-                            "Sheer-roller-Blinds.jpg",
-                            "(2).jpg",
-                            "Sunscreen-roller-blinds.jpg",
-                            ".jpg",
-                          ];
-                          let regex = new RegExp(pattern.join("|"), "gi");
-
-                          return (
-                            <div key={product?.id} className="mx-1">
-                              <Image
-                                src={`${product?.attributes.url}`}
-                                alt={product.id}
-                                width={120}
-                                height={120}
-                                className="w-24 h-24"
-                              />
-
-                              <p className="text-xs">
-                                {product?.attributes.name.replace(regex, "")}
-                              </p>
-                            </div>
-                          );
-                        })
-                      : current &&
-                        current.swatches?.data.map((product: any) => {
-                          return (
-                            <div key={product?.id} className="mx-1">
-                              <Image
-                                src={`${product?.attributes?.url}`}
-                                alt={product.id}
-                                width={120}
-                                height={120}
-                                className="w-24 h-24"
-                              />
-
-                              <p className="text-xs">
-                                {product?.attributes.name.replace(
-                                  "Vertical Blinds Fabric.jpg",
-                                  ""
-                                )}
-                              </p>
-                            </div>
-                          );
-                        })}
+                    {displayedProduct.swatches.data.map((swatch: any) => (
+                      <SwatchItem key={swatch.id} swatch={swatch} />
+                    ))}
                   </Carousel>
                 </div>
-              </div>
-
-              <div className="p-4 lg:pl-6 md:max-w-xl lg:w-1/2">
-                <h3 className="text-2xl font-bold mb-4 capitalize">
-                  {finalCurrent
-                    ? `${finalCurrent?.title}`
-                    : `${current?.title}`}
-                </h3>
-                <article className="prose text-sm">
-                  <ReactMarkdown>
-                    {finalCurrent
-                      ? `${finalCurrent?.productDescription}`
-                      : `${current?.productDescription}`}
-                  </ReactMarkdown>
-                </article>
-                <h2 className="font-bold text-lg pt-5 pb-3 capitalize">
-                  {finalCurrent
-                    ? `${finalCurrent?.functionTitle}`
-                    : `${current?.functionTitle}`}
-                </h2>
-                <article className="prose text-sm">
-                  <ReactMarkdown>
-                    {finalCurrent
-                      ? `${finalCurrent?.functionDescription}`
-                      : `${current?.functionDescription}`}
-                  </ReactMarkdown>
-                </article>
-              </div>
+              )}{" "}
             </div>
 
-            <div>
-              <div className="pb-12 pt-6 flex flex-col justify-between lg:items-end">
-                <div className="font-bold flex justify-between my-4">
-                  <p className="mr-12">Amount/Meter</p>
-                  <div className="flex">
-                    <p className="text-lg pr-4">ksh</p>
-                    <p className="text-2xl">
-                      {finalCurrent
-                        ? `${finalCurrent?.price}`
-                        : `${current?.price}`}
-                    </p>
-                  </div>
-                </div>
-                <div className="font-bold flex justify-between my-4">
-                  <p className="mr-12">Total</p>
-                  <div className="flex">
-                    <p className="text-lg pr-4">ksh</p>
-                    <p className="text-2xl">
-                      {finalCurrent
-                        ? `${finalCurrent?.price * count}`
-                        : `${current?.price * count}`}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center">
-                  <div className="font-bold lg:mr-12">
-                    <button
-                      className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
-                      onClick={decreament}
-                    >
-                      -
-                    </button>
-                    <span className="p-4">{count}</span>
-                    <button
-                      className="rounded-2xl p-5 shadow-lg shadow-maroon-200"
-                      onClick={increament}
-                    >
-                      +
-                    </button>
-                  </div>
+            <div className="p-4 lg:pl-6 md:max-w-xl lg:w-1/2">
+              <h1 className="text-2xl font-bold mb-4 capitalize text-gray-900">
+                {displayedProduct.title}
+              </h1>
+
+              <article className="prose prose-sm max-w-none mb-6">
+                <ReactMarkdown>
+                  {displayedProduct.productDescription || ""}
+                </ReactMarkdown>
+              </article>
+
+              {displayedProduct.functionTitle && (
+                <>
+                  <h2 className="font-bold text-lg pt-5 pb-3 capitalize text-gray-900">
+                    {displayedProduct.functionTitle}
+                  </h2>
+                  <article className="prose prose-sm max-w-none">
+                    <ReactMarkdown>
+                      {displayedProduct.functionDescription || ""}
+                    </ReactMarkdown>
+                  </article>
+                </>
+              )}
+            </div>
+          </section>
+
+          <section className="pb-12 pt-6">
+            <div className="p-6 rounded-lg bg-red-300">
+              <div className="flex justify-between items-center mb-4">
+                <span className="font-semibold text-gray-700">
+                  Price per Meter
+                </span>
+                <span className="text-xl font-bold text-gray-900">
+                  KSh {displayedProduct.price?.toLocaleString() || 0}
+                </span>
+              </div>
+
+              <div className="flex justify-between items-center mb-6">
+                <span className="font-semibold text-gray-700">Total</span>
+                <span className="text-2xl font-bold text-maroon-600">
+                  KSh {totalPrice.toLocaleString()}
+                </span>
+              </div>
+
+              <div className="flex justify-between items-center">
+                <div className="flex items-center bg-white rounded-lg border">
                   <button
-                    className="bg-maroon-500 text-white-100 rounded flex items-center justify-center px-6 py-4 uppercase"
-                    onClick={() => {
-                      setShowModal(true);
-                      getItemCode();
-                    }}
+                    className="px-4 py-2 text-maroon-600 hover:bg-maroon-50 rounded-l-lg transition-colors"
+                    onClick={handleDecrement}
+                    disabled={state.count <= 1}
+                    aria-label="Decrease quantity"
                   >
-                    Place Order
+                    −
                   </button>
-                  <ModalContent
-                    itemCode={itemCode}
-                    onClose={() => setShowModal(false)}
-                    show={showModal}
-                  ></ModalContent>
+                  <span className="px-4 py-2 font-semibold min-w-[3rem] text-center">
+                    {state.count}
+                  </span>
+                  <button
+                    className="px-4 py-2 text-maroon-600 hover:bg-maroon-50 rounded-r-lg transition-colors"
+                    onClick={handleIncrement}
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
                 </div>
+
+                <button
+                  className="bg-red-800 hover:bg-red-900 text-white-100 rounded-lg px-6 py-3 font-semibold capitalize transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                  onClick={handlePlaceOrder}
+                >
+                  Place Order
+                </button>
               </div>
             </div>
+          </section>
 
-            <div className="mb-12">
-              <h3 className="text-lg font-semibold capitalize">
-                Colors available:{" "}
-              </h3>
+          {otherProducts.length > 0 && (
+            <section className="mb-12" aria-label="Related products">
+              <h2 className="text-xl font-bold mb-4 text-gray-900">
+                Related Products
+              </h2>
               <Carousel
                 ssr
-                draggable={true}
+                draggable
                 showDots={false}
-                itemClass="image-item"
-                responsive={responsive}
-                keyBoardControl={true}
-                className="bg-white-200"
+                itemClass="px-2"
+                responsive={RESPONSIVE_CONFIG}
+                keyBoardControl
+                className="bg-gray-200 py-4"
               >
-                {productListFinal?.length
-                  ? productListFinal?.map((product: any) => {
-                      return (
-                        <button
-                          type="button"
-                          key={product.id}
-                          // title={product.title}
-                          className="h-full w-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
-                          onClick={buttonHandler}
-                        >
-                          <Image
-                            src={`${product?.image.data.attributes.url}`}
-                            alt={product.id}
-                            width={400}
-                            height={400}
-                            className="h-44"
-                          />
-                          <p className="pt-2">
-                            {product?.image.data.attributes.name
-                              .replace(/.jpg|.png/, "")
-                              .replace(/-/gi, " ")}
-                          </p>
-                        </button>
-                      );
-                    })
-                  : productList?.map((product: any) => {
-                      return (
-                        <button
-                          type="button"
-                          // title={product.title}
-                          className="h-full w-full p-5 md:h-56 md:w-56 lg:h-60 lg:w-60"
-                          key={product.id}
-                          onClick={buttonHandler}
-                        >
-                          <Image
-                            src={`${product?.image.data.attributes.url}`}
-                            alt={product.id}
-                            width={400}
-                            height={400}
-                            className="h-44"
-                          />
-                          <p className="pt-2">
-                            {product?.image.data.attributes.name
-                              .replace(/.jpg|.png/, "")
-                              .replace(/-/gi, " ")}
-                          </p>
-                        </button>
-                      );
-                    })}
+                {otherProducts.map((product: any) => (
+                  <CarouselItem
+                    key={product.id}
+                    product={product}
+                    onClick={handleProductSelection}
+                  />
+                ))}
               </Carousel>
-            </div>
-          </Suspense>
-        </div>
+            </section>
+          )}
+        </main>
       </div>
+
+      <ModalContent
+        itemCode={state.itemCode}
+        onClose={handleCloseModal}
+        show={state.showModal}
+      />
     </div>
   );
 };
 
-export default WindowBlinds;
+export default memo(WindowBlinds);
