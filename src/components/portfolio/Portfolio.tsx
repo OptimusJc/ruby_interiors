@@ -1,32 +1,36 @@
 import { PortfolioType } from "../../utils/PropTypes";
 import Image from "next/image";
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import Loading from "../loading/Loading";
 import useSWR from "swr";
-
-const fetcher = async () => {
-  const res = await fetch(
-    "https://ruby-app-5zy29.ondigitalocean.app/api/portfolio?populate=deep",
-  );
-  const data = await res.json();
-  return data.data.attributes.portfolioItem;
-};
+import ErrorMessage from "../ErrorMessage";
+import useFetcher from "@/hooks/useFetcher";
 
 const Portfolio = () => {
-  const { data: portfolios, isLoading, error } = useSWR("/portfolios", fetcher);
+  const swrKey = useMemo(
+    () =>
+      "https://ruby-app-5zy29.ondigitalocean.app/api/portfolio?populate=deep",
+    [],
+  );
+
+  const {
+    data: portfolios,
+    isLoading,
+    error,
+  } = useSWR(swrKey, useFetcher, {
+    revalidateOnFocus: false,
+    revalidateOnReconnect: true,
+    dedupingInterval: 60000, // 1 minute
+  });
 
   if (isLoading) return;
-  if (error)
-    return (
-      <div className="text-maroon-500 text-lg font-semibold text-center">
-        <p>"Error Loading Portfolios!"</p>
-      </div>
-    );
+  if (error) <ErrorMessage message="Error loading Portfolios. Try again!" />;
+
   return (
     <div>
       <div className="pb-8 md:flex md:flex-wrap md:justify-around">
         {portfolios &&
-          portfolios?.map((portfolio: any) => {
+          portfolios?.attributes?.portfolioItem?.map((portfolio: any) => {
             return (
               <div key={portfolio.id}>
                 <Suspense
