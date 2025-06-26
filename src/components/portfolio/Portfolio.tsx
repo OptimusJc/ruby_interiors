@@ -53,7 +53,9 @@ const Portfolio = () => {
                       <h4 className="font-bold text-base xl:text-xl">
                         {portfolio.title}
                       </h4>
-                      <p className="text-sm py-3">{portfolio.description}</p>
+                      <p className="text-sm py-3 capitalize">
+                        {portfolio.description}
+                      </p>
                     </div>
                   </div>
                 </Suspense>
