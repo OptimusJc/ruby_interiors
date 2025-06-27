@@ -2,6 +2,7 @@ import { StaticImageData } from "next/image";
 
 export interface Product {
   id: number;
+  attributes: { subCategory: string };
   price: number;
   title: string;
   productDescription: string;
@@ -11,6 +12,9 @@ export interface Product {
   optionalImages?: string[];
   swatches?: Swatches;
 }
+
+export type ProductSlug = Product["attributes"];
+
 export interface Blogs {
   title: any;
   date?: string;
@@ -36,9 +40,14 @@ export interface PortfolioType {
   id?: number;
   title: string;
   description: string;
-  image?: any;
-  name: string;
-  url: string;
+  image: {
+    data: {
+      attributes: {
+        name: string;
+        url: string;
+      };
+    };
+  };
 }
 
 export interface Testimony {
@@ -64,4 +73,3 @@ export type Service = {
   description: string;
   title: string;
 };
-
