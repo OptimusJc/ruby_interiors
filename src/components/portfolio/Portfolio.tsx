@@ -30,38 +30,40 @@ const Portfolio = () => {
     <div>
       <div className="pb-8 md:flex md:flex-wrap md:justify-around">
         {portfolios &&
-          portfolios?.attributes?.portfolioItem?.map((portfolio: any) => {
-            return (
-              <div key={portfolio.id}>
-                <Suspense
-                  fallback={<Loading content="Loading portfolios..." />}
-                >
-                  <div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
-                    {/* card head  */}
-                    <span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
-                    <Image
-                      src={portfolio.image.data?.attributes?.url}
-                      className="h-56 md:h-36 lg:h-64"
-                      alt={portfolio.image.data?.attributes?.name}
-                      width={400}
-                      height={300}
-                      priority
-                    />
+          portfolios?.attributes?.portfolioItem?.map(
+            (portfolio: PortfolioType) => {
+              return (
+                <div key={portfolio.id}>
+                  <Suspense
+                    fallback={<Loading content="Loading portfolios..." />}
+                  >
+                    <div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
+                      {/* card head  */}
+                      <span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
+                      <Image
+                        src={portfolio.image.data?.attributes?.url}
+                        className="h-56 md:h-36 lg:h-64"
+                        alt={portfolio.image.data?.attributes?.name}
+                        width={400}
+                        height={300}
+                        priority
+                      />
 
-                    {/* card body */}
-                    <div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
-                      <h4 className="font-bold text-base xl:text-xl">
-                        {portfolio.title}
-                      </h4>
-                      <p className="text-sm py-3 capitalize">
-                        {portfolio.description}
-                      </p>
+                      {/* card body */}
+                      <div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
+                        <h4 className="font-bold text-base xl:text-xl">
+                          {portfolio.title}
+                        </h4>
+                        <p className="text-sm py-3 capitalize">
+                          {portfolio.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Suspense>
-              </div>
-            );
-          })}
+                  </Suspense>
+                </div>
+              );
+            },
+          )}
       </div>
     </div>
   );
