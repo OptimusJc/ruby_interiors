@@ -21,7 +21,7 @@ import {
 import useSWR from "swr";
 import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
-import Meta from "@/components/meta/Meta";
+import Meta from "@/components/Meta";
 import { useRouter } from "next/router";
 import {
   RESPONSIVE_CONFIG,
@@ -210,12 +210,12 @@ const WindowBlinds: React.FC = () => {
 
   if (error) {
     return (
-      <ErrorMessage message="Error loading window films data. Please try again later." />
+      <ErrorMessage message="Error loading window blinds data. Please try again later." />
     );
   }
 
   if (!products || products.length === 0) {
-    return <ErrorMessage message="No window films available at the moment." />;
+    return <ErrorMessage message="No window blinds available at the moment." />;
   }
 
   if (!displayedProduct) {
@@ -227,8 +227,8 @@ const WindowBlinds: React.FC = () => {
   return (
     <div>
       <Meta
-        title="Window Films - Privacy, Security & UV Protection"
-        description="Discover our range of window films including frosted, decorative, privacy, and solar protection films. Professional installation available in Kenya."
+        title="Window Blinds - Privacy, Security & UV Protection"
+        description="Discover our range of window blinds including frosted, decorative, privacy, and solar protection films. Professional installation available in Kenya."
         keywords="Frosted window films, Window Tint, Decorative window films, Privacy window film Kenya, Solar protection, UV blocking"
       />
 

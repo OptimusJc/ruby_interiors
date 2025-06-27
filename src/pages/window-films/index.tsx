@@ -12,9 +12,8 @@ import {
   createSlug,
 } from "../../utils/utilFunctions";
 import useSWR from "swr";
-import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
-import Meta from "@/components/meta/Meta";
+import Meta from "@/components/Meta";
 import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "../../utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
