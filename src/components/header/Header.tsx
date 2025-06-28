@@ -10,6 +10,18 @@ import Socials from "../Socials";
 const Header = () => {
   const [active, setActive] = useState(false);
 
+  const links = [
+    { path: "home", label: "home" },
+    { path: "wallpapers", label: "wallpapers" },
+    { path: "window-blinds", label: "window blinds" },
+    { path: "window-films", label: "window films" },
+    { path: "wall-murals", label: "wall murals" },
+    { path: "contact-paper", label: "contact paper" },
+    { path: "carpets", label: "carpets" },
+    { path: "contact", label: "contact us" },
+    { path: "quotes", label: "request quotes", highlight: true },
+  ];
+
   return (
     <div className="py-3">
       <div className="container">
@@ -87,41 +99,21 @@ const Header = () => {
 					md:block h-screen flex flex-col justify-between md:h-auto md:flex-row md:justify-start`}
         >
           <ul className="py-7 px-2 w-full md:px-0 md:flex md:justify-between md:py-1 lg:py-3">
-            {[
-              "home",
-              "wallpapers",
-              "window-blinds",
-              "window-films",
-              "wall-murals",
-              "contact-paper",
-              "carpets",
-              "contact",
-              "quotes",
-            ].map((route) => {
-              return (
-                <li key={route}>
-                  <Link
-                    href={`/${route}`}
-                    className={`block text-base px-2 py-4 md:p-2 md:cursor-pointer md:focus:bg-maroon-500 md:focus:text-white-100 hover:bg-maroon-200 capitalize`}
-                    onClick={() => setActive(!active)}
-                  >
-                    {route === "window-blinds"
-                      ? "window blinds"
-                      : route === "window-films"
-                        ? "window films"
-                        : route === "wall-murals"
-                          ? "wall murals"
-                          : route == "contact-paper"
-                            ? "contact paper"
-                            : route == "contact"
-                              ? "contact us"
-                              : route == "quotes"
-                                ? "request quotes"
-                                : route}
-                  </Link>
-                </li>
-              );
-            })}
+            {links.map(({ path, label, highlight }) => (
+              <li key={path}>
+                <Link
+                  href={path === "home" ? "/" : `/${path}`}
+                  className={`block text-base px-2 py-4 md:p-2 capitalize md:cursor-pointer hover:bg-red-100 md:focus:bg-red-700 md:focus:text-white-100 ${
+                    highlight
+                      ? "border-b-2 border-b-red-800 text-red-800 font-bold"
+                      : ""
+                  }`}
+                  onClick={() => setActive(!active)}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
 
           <div className="flex flex-col justify-center items-center pb-7 md:hidden">
