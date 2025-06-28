@@ -33,7 +33,7 @@ const WallMurals: React.FC = () => {
   // Memoize the SWR key to prevent unnecessary refetches
   const swrKey = useMemo(
     () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchMurals}`,
-    [],
+    []
   );
 
   const {
@@ -49,7 +49,7 @@ const WallMurals: React.FC = () => {
   // Get current subcategory from URL
   const currentSlug = useMemo(
     () => query.subcategory as string,
-    [query.subcategory],
+    [query.subcategory]
   );
 
   // Find the currently selected subcategory data
@@ -57,7 +57,7 @@ const WallMurals: React.FC = () => {
     if (!products || !currentSlug) return null;
     return products.find(
       (product: any) =>
-        createSlug(product.attributes.subCategory) === currentSlug,
+        createSlug(product.attributes.subCategory) === currentSlug
     );
   }, [products, currentSlug]);
 
@@ -73,7 +73,7 @@ const WallMurals: React.FC = () => {
 
     if (state.selectedProductId) {
       const selected = currentProducts.find(
-        (p: any) => p.id === state.selectedProductId,
+        (p: any) => p.id === state.selectedProductId
       );
       if (selected) return selected;
     }
@@ -89,7 +89,7 @@ const WallMurals: React.FC = () => {
     if (state.selectedImageId) {
       // Check if selected image is in optional images
       const optionalImage = displayedProduct.optionalImages?.data?.find(
-        (img: any) => img.id === state.selectedImageId,
+        (img: any) => img.id === state.selectedImageId
       );
       if (optionalImage) return optionalImage;
 
@@ -120,7 +120,7 @@ const WallMurals: React.FC = () => {
     // Add optional images (excluding the currently displayed one)
     if (displayedProduct.optionalImages?.data) {
       const filtered = displayedProduct.optionalImages.data.filter(
-        (img: any) => img.id !== currentImage?.id,
+        (img: any) => img.id !== currentImage?.id
       );
       allImages.push(...filtered);
     }
@@ -137,7 +137,7 @@ const WallMurals: React.FC = () => {
         shallow: true,
       });
     },
-    [state, router],
+    [state, router]
   );
 
   const handleProductSelection = useCallback(
@@ -147,7 +147,7 @@ const WallMurals: React.FC = () => {
       state.setCount(1); // Reset count when selecting new product
       topFunction();
     },
-    [state],
+    [state]
   );
 
   const handleImageSelection = useCallback(
@@ -156,7 +156,7 @@ const WallMurals: React.FC = () => {
       state.setCount(1); // Reset count when selecting new image
       topFunction();
     },
-    [state],
+    [state]
   );
 
   const handleIncrement = useCallback(() => {
@@ -184,7 +184,7 @@ const WallMurals: React.FC = () => {
     if (products && currentSlug && currentSlug !== state.selectedSubcategory) {
       const matched = products.find(
         (product: any) =>
-          createSlug(product.attributes.subCategory) === currentSlug,
+          createSlug(product.attributes.subCategory) === currentSlug
       );
       if (matched) {
         state.setSelectedSubcategory(currentSlug);
@@ -202,7 +202,7 @@ const WallMurals: React.FC = () => {
         undefined,
         {
           shallow: true,
-        },
+        }
       );
     }
   }, [products, currentSlug, router]);
@@ -339,7 +339,7 @@ const WallMurals: React.FC = () => {
                 </div>
 
                 <button
-                  className="bg-maroon-500 hover:bg-maroon-600 text-white-100 rounded-lg px-6 py-3 font-semibold uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-maroon-500 focus:ring-offset-2"
+                  className="bg-maroon-500 hover:bg-maroon-600 text-white-100 rounded-lg px-6 py-3 font-semibold capitalize transition-colors focus:outline-none focus:ring-2 focus:ring-maroon-500 focus:ring-offset-2"
                   onClick={handlePlaceOrder}
                 >
                   Place Order
