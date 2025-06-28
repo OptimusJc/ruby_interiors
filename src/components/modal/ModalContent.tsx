@@ -14,11 +14,9 @@ interface ModalContentProps {
 }
 
 interface FormValues {
-  firstName: string;
-  lastName: string;
+  fullName: string;
   email: string;
   contact: string;
-  subject: string;
   message: string;
 }
 
@@ -34,9 +32,9 @@ const ModalContent: React.FC<ModalContentProps> = ({
   const WHATSAPP_NUMBER: string = "+254791333689"; // Replace with your actual WhatsApp number
 
   // Validation schema
-  const validationSchema = Yup.object({
-    firstName: Yup.string()
-      .max(10, "Must be 10 characters or less!")
+  const validationSchema = Yup.object().shape({
+    fullName: Yup.string()
+      .max(15, "Must be 10 characters or less!")
       .required("Required"),
     email: Yup.string().email("Invalid email address").required("Required"),
     contact: Yup.string().max(13, "Max characters is 13").required("Required"),
@@ -52,11 +50,9 @@ const ModalContent: React.FC<ModalContentProps> = ({
   } = useForm<FormValues>({
     resolver: yupResolver(validationSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "lastname",
+      fullName: "",
       email: "",
       contact: "",
-      subject: "",
       message: "",
     },
   });
@@ -71,13 +67,13 @@ const ModalContent: React.FC<ModalContentProps> = ({
 
   const notify = (): void => {
     toast.success("Successfully Sent!", {
-      position: toast.POSITION.TOP_CENTER,
+      position: "top-center", // Fixed: Use string instead of toast.POSITION
     });
   };
 
   const isMobileDevice = (): boolean => {
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent
+      navigator.userAgent,
     );
   };
 
@@ -88,7 +84,7 @@ const ModalContent: React.FC<ModalContentProps> = ({
 *Product Code:* ${itemCode}
 
 *Customer Details:*
-Name: ${values.firstName}
+Name: ${values.fullName}
 Email: ${values.email}
 Phone: ${values.contact}
 
@@ -129,12 +125,10 @@ ${values.message}`;
 
       notify();
       reset({
-        firstName: "",
-        lastName: "",
+        fullName: "",
         email: "",
         contact: "",
         message: "",
-        subject: "",
       });
       setIsSubmitting(false);
     } catch (error) {
@@ -174,46 +168,21 @@ ${values.message}`;
                         htmlFor="firstName"
                         className="block text-sm text-white-200 font-medium"
                       >
-                        Name
+                        Full Name
                       </label>
                       <div className="my-2 md:my-2">
                         <input
                           type="text"
-                          id="firstName"
-                          placeholder="First Name"
+                          id="fullName"
+                          placeholder="Full Name"
                           autoComplete="name"
                           className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
-                          {...register("firstName")}
+                          {...register("fullName")}
                         />
 
-                        {errors.firstName && (
+                        {errors.fullName && (
                           <span className="text-white-100">
-                            {errors.firstName.message}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="hidden">
-                      <label
-                        htmlFor="lastName"
-                        className="block text-sm text-white-200 font-medium"
-                      >
-                        Name
-                      </label>
-                      <div className="my-2 md:my-2">
-                        <input
-                          type="text"
-                          id="lastName"
-                          placeholder="Last Name"
-                          autoComplete="name"
-                          className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
-                          {...register("lastName")}
-                        />
-
-                        {errors.lastName && (
-                          <span className="text-white-100">
-                            {errors.lastName.message}
+                            {errors.fullName.message}
                           </span>
                         )}
                       </div>
@@ -324,7 +293,12 @@ ${values.message}`;
   ) : null;
 
   if (isBrowser) {
-    return createPortal(modalContent, document.getElementById("modal-root"));
+    // Fixed: Add null check for modal root element
+    const modalRoot = document.getElementById("modal-root");
+    if (modalRoot) {
+      return createPortal(modalContent, modalRoot);
+    }
+    return null;
   } else {
     return null;
   }
