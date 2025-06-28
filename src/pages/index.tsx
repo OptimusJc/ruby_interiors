@@ -10,20 +10,20 @@ import { productServices, clients } from "../utils/imageUtils";
 // component imports
 const Hero = dynamic(() => import("../components/hero/Hero"));
 const Testimonial = dynamic(
-  () => import("../components/testimonial/Testimonial"),
+  () => import("../components/testimonial/Testimonial")
 );
 const Blog = dynamic(() => import("../components/blog/Blog"));
 const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
 const Product = dynamic(() => import("../components/product/Product"));
 
 import { Suspense } from "react";
-import { PortfolioType, Service, Testimony } from "../utils/PropTypes";
+import { Service, Testimony } from "../utils/PropTypes";
 import testimonies from "../components/testimonial/reviews.json";
 import Loading from "@/components/loading/Loading";
-import Requests from "@/utils/Requests";
 import fetchBlogs from "@/utils/fetchBlogs";
 import useSWR from "swr";
 import Head from "next/head";
+import { RESPONSIVE_CONFIG_2 } from "@/utils/utilFunctions";
 
 type HeroPropType = {
   heroBackgroundImage: string;
@@ -38,30 +38,6 @@ export const getStaticProps = (async () => {
     },
   };
 }) satisfies GetStaticProps<HeroPropType>;
-
-const responsive = {
-  superLargeDesktop: {
-    // the naming can be any, depends on you.
-    breakpoint: { max: 4000, min: 3000 },
-    items: 5,
-    slidesToSlide: 3, // optional, default to 1.
-  },
-  desktop: {
-    breakpoint: { max: 3000, min: 1024 },
-    items: 3,
-    slidesToSlide: 3, // optional, default to 1.
-  },
-  tablet: {
-    breakpoint: { max: 1024, min: 464 },
-    items: 2,
-    slidesToSlide: 2, // optional, default to 1.
-  },
-  mobile: {
-    breakpoint: { max: 464, min: 0 },
-    items: 1,
-    slidesToSlide: 1, // optional, default to 1.
-  },
-};
 
 const Home = ({
   heroBackgroundImage,
@@ -156,7 +132,7 @@ const Home = ({
                   swipeable={true}
                   draggable={true}
                   showDots={true}
-                  responsive={responsive}
+                  responsive={RESPONSIVE_CONFIG_2}
                   ssr
                   infinite={true}
                   autoPlay={true}
@@ -223,7 +199,7 @@ const Home = ({
                   swipeable={true}
                   draggable={false}
                   showDots={true}
-                  responsive={responsive}
+                  responsive={RESPONSIVE_CONFIG_2}
                   ssr
                   infinite={true}
                   autoPlay={false}
