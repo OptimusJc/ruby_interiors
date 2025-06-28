@@ -1,34 +1,57 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useFormik } from "formik";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
-import { sendContactForm } from "../../../lib/api";
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-("react-dom");
 
-const ModalContent = ({ show, onClose, itemCode }) => {
-  const [isBrowser, setIsBrowser] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+interface ModalContentProps {
+  show: boolean;
+  onClose: () => void;
+  itemCode: string;
+}
 
-  useEffect(() => {
-    setIsBrowser(true);
-  }, []);
+interface FormValues {
+  firstName: string;
+  lastName: string;
+  email: string;
+  contact: string;
+  subject: string;
+  message: string;
+}
 
-  const handleCloseClick = (e) => {
-    // e.preventDefault();
-    onClose();
-  };
+const ModalContent: React.FC<ModalContentProps> = ({
+  show,
+  onClose,
+  itemCode,
+}) => {
+  const [isBrowser, setIsBrowser] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  const notify = () =>
-    toast.success("Successfully Sent!", {
-      position: toast.POSITION.TOP_CENTER,
-    });
+  // Add your WhatsApp phone number here (include country code without + sign)
+  const WHATSAPP_NUMBER: string = "+254791333689"; // Replace with your actual WhatsApp number
 
-  const formik = useFormik({
-    enableReinitialize: true,
-    initialValues: {
+  // Validation schema
+  const validationSchema = Yup.object({
+    firstName: Yup.string()
+      .max(10, "Must be 10 characters or less!")
+      .required("Required"),
+    email: Yup.string().email("Invalid email address").required("Required"),
+    contact: Yup.string().max(13, "Max characters is 13").required("Required"),
+    message: Yup.string().required("Message cannot be empty"),
+  });
+
+  // React Hook Form setup
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: yupResolver(validationSchema),
+    defaultValues: {
       firstName: "",
       lastName: "lastname",
       email: "",
@@ -36,46 +59,94 @@ const ModalContent = ({ show, onClose, itemCode }) => {
       subject: "",
       message: "",
     },
-    validationSchema: Yup.object({
-      firstName: Yup.string()
-        .max(10, "Must be 10 characters or less!")
-        .required("Required"),
-      email: Yup.string().email("Invalid email address").required("Required"),
-      contact: Yup.string()
-        .max(13, "Max characters is 13")
-        .required("Required"),
-      message: Yup.string().required("Message cannot be empty"),
-    }),
-    onSubmit: async (values, { resetForm }) => {
-      values.message = `${itemCode}: \n ${values.message}`;
-      console.log(values.message);
-
-      try {
-        console.log(values);
-        setIsSubmitting(true);
-        await sendContactForm(values);
-        notify();
-        resetForm({
-          values: {
-            firstName: "",
-            lastName: "",
-            email: "",
-            contact: "",
-            message: "",
-            subject: "",
-          },
-        });
-        setIsSubmitting(false);
-      } catch (error) {
-        console.log(error);
-      }
-    },
   });
+
+  useEffect(() => {
+    setIsBrowser(true);
+  }, []);
+
+  const handleCloseClick = (e?: React.MouseEvent<HTMLButtonElement>): void => {
+    onClose();
+  };
+
+  const notify = (): void => {
+    toast.success("Successfully Sent!", {
+      position: toast.POSITION.TOP_CENTER,
+    });
+  };
+
+  const isMobileDevice = (): boolean => {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent
+    );
+  };
+
+  const sendToWhatsApp = (values: FormValues): void => {
+    // Format the message for WhatsApp
+    const message: string = `*Order Request*
+    
+*Product Code:* ${itemCode}
+
+*Customer Details:*
+Name: ${values.firstName}
+Email: ${values.email}
+Phone: ${values.contact}
+
+*Message:*
+${values.message}`;
+
+    // Encode the message for URL
+    const encodedMessage: string = encodeURIComponent(message);
+
+    // Create WhatsApp URLs for different platforms
+    const whatsappWebUrl: string = `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
+    const whatsappMobileUrl: string = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+    // Try mobile app first, fallback to web if on desktop or if mobile app fails
+    if (isMobileDevice()) {
+      // On mobile, try to open the app first
+      const mobileWindow = window.open(whatsappMobileUrl, "_blank");
+
+      // Fallback to web WhatsApp if mobile app doesn't open
+      setTimeout(() => {
+        if (mobileWindow && mobileWindow.closed) {
+          window.open(whatsappWebUrl, "_blank");
+        }
+      }, 1000);
+    } else {
+      // On desktop, open WhatsApp Web directly
+      window.open(whatsappWebUrl, "_blank");
+    }
+  };
+
+  const onSubmit = async (values: FormValues): Promise<void> => {
+    try {
+      console.log(values);
+      setIsSubmitting(true);
+
+      // Send to WhatsApp instead of email
+      sendToWhatsApp(values);
+
+      notify();
+      reset({
+        firstName: "",
+        lastName: "",
+        email: "",
+        contact: "",
+        message: "",
+        subject: "",
+      });
+      setIsSubmitting(false);
+    } catch (error) {
+      console.log(error);
+      setIsSubmitting(false);
+    }
+  };
 
   const modalContent = show ? (
     <div>
       <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none ">
-        <div className="relative my-6 mx-auto bg-maroon-500 text-white-100 w-80 max-w-2xl md:w-full md:max-w-xl lg:max-w-2xl rounded-md border-2 border-black-100">
+        <div className="relative my-6 mx-auto bg-red-800 text-white-100 w-80 max-w-2xl md:w-full md:max-w-xl lg:max-w-2xl rounded-md border-2 border-black-100">
           {/*content*/}
           <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none ">
             {/*header*/}
@@ -94,9 +165,7 @@ const ModalContent = ({ show, onClose, itemCode }) => {
             <div className="relative p-4 flex-auto text-sm">
               <form
                 className="py-2 md:flex md:flex-col md:justify-center px-2 shadow-md shadow-maroon-200"
-                action="https://formsubmit.co/otienoj.cruz@gmail.com"
-                method="POST"
-                onSubmit={formik.handleSubmit}
+                onSubmit={handleSubmit(onSubmit)}
               >
                 <div className="flex flex-col md:flex-row md:justify-evenly lg:justify-around">
                   <div className="md:w-6/12 md:mr-4">
@@ -110,21 +179,18 @@ const ModalContent = ({ show, onClose, itemCode }) => {
                       <div className="my-2 md:my-2">
                         <input
                           type="text"
-                          name="firstName"
                           id="firstName"
                           placeholder="First Name"
                           autoComplete="name"
-                          className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
-                          onChange={formik.handleChange}
-                          value={formik.values.firstName}
-                          onBlur={formik.handleBlur}
+                          className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
+                          {...register("firstName")}
                         />
 
-                        {formik.touched.firstName && formik.errors.firstName ? (
+                        {errors.firstName && (
                           <span className="text-white-100">
-                            {formik.errors.firstName}
+                            {errors.firstName.message}
                           </span>
-                        ) : null}
+                        )}
                       </div>
                     </div>
 
@@ -138,21 +204,18 @@ const ModalContent = ({ show, onClose, itemCode }) => {
                       <div className="my-2 md:my-2">
                         <input
                           type="text"
-                          name="lastName"
                           id="lastName"
                           placeholder="Last Name"
                           autoComplete="name"
-                          className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
-                          onChange={formik.handleChange}
-                          value={formik.values.lastName}
-                          onBlur={formik.handleBlur}
+                          className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
+                          {...register("lastName")}
                         />
 
-                        {formik.touched.lastName && formik.errors.lastName ? (
+                        {errors.lastName && (
                           <span className="text-white-100">
-                            {formik.errors.lastName}
+                            {errors.lastName.message}
                           </span>
-                        ) : null}
+                        )}
                       </div>
                     </div>
 
@@ -166,21 +229,18 @@ const ModalContent = ({ show, onClose, itemCode }) => {
                       <div className="my-2 md:my-2">
                         <input
                           id="email"
-                          name="email"
                           type="email"
                           placeholder="Email Address"
                           autoComplete="email"
-                          className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
-                          onChange={formik.handleChange}
-                          value={formik.values.email}
-                          onBlur={formik.handleBlur}
+                          className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
+                          {...register("email")}
                         />
 
-                        {formik.touched.email && formik.errors.email ? (
+                        {errors.email && (
                           <span className="text-white-100">
-                            {formik.errors.email}
+                            {errors.email.message}
                           </span>
-                        ) : null}
+                        )}
                       </div>
                     </div>
 
@@ -194,20 +254,17 @@ const ModalContent = ({ show, onClose, itemCode }) => {
                       <div className="my-2 md:my-2">
                         <input
                           type="tel"
-                          name="contact"
                           id="contact"
                           placeholder="Phone Number"
-                          className="shadow-sm focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
-                          onChange={formik.handleChange}
-                          value={formik.values.contact}
-                          onBlur={formik.handleBlur}
+                          className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
+                          {...register("contact")}
                         />
 
-                        {formik.touched.contact && formik.errors.contact ? (
+                        {errors.contact && (
                           <span className="text-white-100">
-                            {formik.errors.contact}
+                            {errors.contact.message}
                           </span>
-                        ) : null}
+                        )}
                       </div>
                     </div>
                   </div>
@@ -222,29 +279,27 @@ const ModalContent = ({ show, onClose, itemCode }) => {
                     <div className="my-2 ">
                       <textarea
                         id="message"
-                        name="message"
                         rows={4}
                         placeholder="Enter message"
-                        className="shadow-sm text-black-100 focus:ring-maroon-500 focus:border-maroon-500 block w-full text-sm border-maroon-500 rounded-md p-4 md:mb-8 bg-maroon-200 md:h-72"
-                        onChange={formik.handleChange}
-                        value={`${formik.values.message}`}
-                        onBlur={formik.handleBlur}
+                        className="shadow-sm text-black-100 focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-4 md:mb-8 bg-maroon-200 md:h-72"
+                        {...register("message")}
                       />
 
-                      {formik.touched.message && formik.errors.message ? (
+                      {errors.message && (
                         <span className="text-white-100">
-                          {formik.errors.message}
+                          {errors.message.message}
                         </span>
-                      ) : null}
+                      )}
                     </div>
                   </div>
                 </div>
                 <div className="md:text-center">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-maroon-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500 w-full md:w-72"
+                    className="inline-flex items-center justify-center px-6 py-3 border-2 border-white-200 border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-800 w-full md:w-72"
+                    disabled={isSubmitting}
                   >
-                    {isSubmitting ? "submitting..." : "Place Order"}
+                    {isSubmitting ? "Opening WhatsApp..." : "Send to WhatsApp"}
                   </button>
                   <ToastContainer />
                 </div>

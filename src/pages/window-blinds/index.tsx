@@ -77,7 +77,7 @@ const WindowBlinds: React.FC = () => {
   // Memoize the SWR key to prevent unnecessary refetches
   const swrKey = useMemo(
     () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchBlinds}`,
-    [],
+    []
   );
 
   const {
@@ -93,7 +93,7 @@ const WindowBlinds: React.FC = () => {
   // Get current subcategory from URL (fixed the parameter name)
   const currentSlug = useMemo(
     () => query.subcategory as string,
-    [query.subcategory],
+    [query.subcategory]
   );
 
   // Find the currently selected subcategory data
@@ -101,7 +101,7 @@ const WindowBlinds: React.FC = () => {
     if (!products || !currentSlug) return null;
     return products.find(
       (product: any) =>
-        createSlug(product.attributes.subCategory) === currentSlug,
+        createSlug(product.attributes.subCategory) === currentSlug
     );
   }, [products, currentSlug]);
 
@@ -110,7 +110,6 @@ const WindowBlinds: React.FC = () => {
     if (!currentSubcategoryData?.attributes?.productInfo) return [];
     return currentSubcategoryData.attributes.productInfo;
   }, [currentSubcategoryData]);
-  console.log("currentProducts: ", currentProducts);
 
   // Find the currently displayed product
   const displayedProduct = useMemo(() => {
@@ -118,7 +117,7 @@ const WindowBlinds: React.FC = () => {
 
     if (state.selectedProductId) {
       const selected = currentProducts.find(
-        (p: any) => p.id === state.selectedProductId,
+        (p: any) => p.id === state.selectedProductId
       );
       if (selected) return selected;
     }
@@ -132,7 +131,6 @@ const WindowBlinds: React.FC = () => {
     if (!currentProducts.length || !displayedProduct) return [];
     return currentProducts.filter((p: any) => p.id !== displayedProduct.id);
   }, [currentProducts, displayedProduct]);
-  console.log("otherProducts: ", otherProducts);
 
   // Memoized event handlers
   const handleSubCategoryClick = useCallback(
@@ -143,7 +141,7 @@ const WindowBlinds: React.FC = () => {
         shallow: true,
       });
     },
-    [state, router],
+    [state, router]
   );
 
   const handleProductSelection = useCallback(
@@ -152,7 +150,7 @@ const WindowBlinds: React.FC = () => {
       state.setCount(1); // Reset count when selecting new product
       topFunction();
     },
-    [state],
+    [state]
   );
 
   const handleIncrement = useCallback(() => {
@@ -180,7 +178,7 @@ const WindowBlinds: React.FC = () => {
     if (products && currentSlug && currentSlug !== state.selectedSubcategory) {
       const matched = products.find(
         (product: any) =>
-          createSlug(product.attributes.subCategory) === currentSlug,
+          createSlug(product.attributes.subCategory) === currentSlug
       );
       if (matched) {
         state.setSelectedSubcategory(currentSlug);
@@ -198,7 +196,7 @@ const WindowBlinds: React.FC = () => {
         undefined,
         {
           shallow: true,
-        },
+        }
       );
     }
   }, [products, currentSlug, router]);
