@@ -1,6 +1,9 @@
 import { GetStaticProps } from "next";
-import Form from "../../components/forms/Form";
 import { ContactType } from "@/utils/PropTypes";
+import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
+import Form from "../../components/forms/Form";
+
+const SITEKEY = "6LcVGGsrAAAAAAowmNw3jtymjxP6_oKtlhIrAME_";
 
 const Contact: React.FC = ({ contactInfo }: any) => {
   const lat = -1.27707;
@@ -131,8 +134,9 @@ const Contact: React.FC = ({ contactInfo }: any) => {
             </div>
           </div>
 
-          {/* forms  */}
-          <Form title="Send Message" />
+          <GoogleReCaptchaProvider reCaptchaKey={SITEKEY}>
+            <Form title="Send Message" />
+          </GoogleReCaptchaProvider>
         </div>
       </div>
     </div>

@@ -1,24 +1,15 @@
 import { NextApiRequest, NextApiResponse } from "next";
-import { FormData } from "@/utils/types";
+import { FormData } from "@/utils/PropTypes";
 import { generateMailOptions, transporter } from "../../../config/nodemailer";
 
 const secret = process.env.RECAPTCHA_SECRET_KEY;
 
-export async function handler(req: NextApiRequest, res: NextApiResponse) {
-  try {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
     // Parse JSON directly
-    let data: FormData;
+    const data: FormData = req.body;
     if (req.headers["content-type"] !== "application/json") {
       return res.status(400).json(
         { error: "Content-Type must be application/json" }
-      );
-    }
-
-    try {
-      data = await req.json();
-    } catch (parseError) {
-      return res.status(400).json(
-        { error: `Invalid JSON format: ${parseError.message}` }
       );
     }
 
@@ -34,6 +25,8 @@ export async function handler(req: NextApiRequest, res: NextApiResponse) {
         { error: "All fields are required" }
       );
     }
+
+    try {
 
     const verifyRes = await fetch(
       "https://www.google.com/recaptcha/api/siteverify",
@@ -55,7 +48,6 @@ export async function handler(req: NextApiRequest, res: NextApiResponse) {
 
     return res.status(200).json({ message: "Form submitted successfully" });
   } catch (error) {
-    console.error("Error sending email:", error);
     return res.status(500).json(
       { error: "Failed to send email" }
     );

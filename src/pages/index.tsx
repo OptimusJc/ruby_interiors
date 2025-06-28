@@ -17,10 +17,9 @@ const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
 const Product = dynamic(() => import("../components/product/Product"));
 
 import { Suspense } from "react";
-import { PortfolioType, Service, Testimony } from "../utils/PropTypes";
+import { Service, Testimony } from "../utils/PropTypes";
 import testimonies from "../components/testimonial/reviews.json";
 import Loading from "@/components/loading/Loading";
-import Requests from "@/utils/Requests";
 import fetchBlogs from "@/utils/fetchBlogs";
 import useSWR from "swr";
 import Head from "next/head";

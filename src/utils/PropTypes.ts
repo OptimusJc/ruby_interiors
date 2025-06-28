@@ -73,3 +73,12 @@ export type Service = {
   description: string;
   title: string;
 };
+
+export type FormData = {
+  firstName: string;
+  lastName: string;
+  contact: string;
+  email: string;
+  message: string;
+  token?: string; // reCAPTCHA token
+};
