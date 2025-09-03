@@ -4,7 +4,6 @@ import { useEffect, useMemo, useCallback, memo } from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { OptionalImages, Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import {
   topFunction,
@@ -12,9 +11,8 @@ import {
   createSlug,
 } from "../../utils/utilFunctions";
 import useSWR from "swr";
-import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
-import Meta from "@/components/meta/Meta";
+import Meta from "@/components/Meta";
 import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "@/utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
@@ -229,7 +227,7 @@ const Wallpapers: React.FC = () => {
   return (
     <div>
       <Meta
-        title="Contact Papers"
+        title="Wallpapers"
         description="Contact papers are self-adhesive decorative papers that can be used for a variety of projects, such as lining shelves and drawers, covering furniture, and creating new home decor items. Discover how versatile and practical they can be."
         keywords="Contact Papers for walls, Contact Papers, Contact Papers Designs"
       />

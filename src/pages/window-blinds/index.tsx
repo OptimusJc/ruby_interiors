@@ -1,17 +1,9 @@
 "use client";
 import Image from "next/image";
-import {
-  Suspense,
-  useEffect,
-  useMemo,
-  useState,
-  useCallback,
-  memo,
-} from "react";
+import { useEffect, useMemo, useCallback, memo } from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import {
   topFunction,
@@ -19,7 +11,6 @@ import {
   createSlug,
 } from "../../utils/utilFunctions";
 import useSWR from "swr";
-import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
 import Meta from "@/components/Meta";
 import { useRouter } from "next/router";
@@ -110,7 +101,6 @@ const WindowBlinds: React.FC = () => {
     if (!currentSubcategoryData?.attributes?.productInfo) return [];
     return currentSubcategoryData.attributes.productInfo;
   }, [currentSubcategoryData]);
-  console.log("currentProducts: ", currentProducts);
 
   // Find the currently displayed product
   const displayedProduct = useMemo(() => {
@@ -227,9 +217,9 @@ const WindowBlinds: React.FC = () => {
   return (
     <div>
       <Meta
-        title="Window Blinds - Privacy, Security & UV Protection"
-        description="Discover our range of window blinds including frosted, decorative, privacy, and solar protection films. Professional installation available in Kenya."
-        keywords="Frosted window films, Window Tint, Decorative window films, Privacy window film Kenya, Solar protection, UV blocking"
+        title="Vertical Blinds in Kenya | Modern & Affordable Window Blinds – Ruby Interiors"
+        description="Discover stylish and affordable vertical blinds in Kenya. Perfect for offices and homes, Ruby Interiors offers premium window blinds with free consultation."
+        keywords="'Why choose vertical blinds', 'Our range of vertical blinds', 'Blinds installation in Kenya', 'Frequently asked questions about vertical blinds'"
       />
 
       <div className="container text-sm">
@@ -259,7 +249,7 @@ const WindowBlinds: React.FC = () => {
                 height={500}
                 alt={
                   displayedProduct.image?.data?.attributes?.name ||
-                  "Window film"
+                  "Window Blinds"
                 }
                 className="md:w-full md:object-cover md:object-center rounded-lg shadow-lg"
               />

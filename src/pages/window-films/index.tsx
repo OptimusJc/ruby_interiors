@@ -4,7 +4,6 @@ import { useEffect, useMemo, useCallback, memo } from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import {
   topFunction,
