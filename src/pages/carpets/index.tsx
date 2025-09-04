@@ -288,7 +288,7 @@ const Carpets: React.FC = () => {
           </section>
 
           <section className="pb-12 pt-6">
-            <div className="bg-gray-50 p-6 rounded-lg bg-red-300">
+            <div className="p-6 rounded-lg bg-red-300">
               <div className="flex justify-between items-center mb-4">
                 <span className="font-semibold text-gray-700">
                   Price per Meter
