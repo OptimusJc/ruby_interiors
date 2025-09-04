@@ -138,15 +138,15 @@ const Wallpapers: React.FC = () => {
     [state, router],
   );
 
-  const handleProductSelection = useCallback(
-    (productId: number) => {
-      state.setSelectedProductId(productId);
-      state.setSelectedImageId(null); // Reset image selection
-      state.setCount(1); // Reset count when selecting new product
-      topFunction();
-    },
-    [state],
-  );
+  // const handleProductSelection = useCallback(
+  //   (productId: number) => {
+  //     state.setSelectedProductId(productId);
+  //     state.setSelectedImageId(null); // Reset image selection
+  //     state.setCount(1); // Reset count when selecting new product
+  //     topFunction();
+  //   },
+  //   [state],
+  // );
 
   const handleImageSelection = useCallback(
     (imageId: number) => {
