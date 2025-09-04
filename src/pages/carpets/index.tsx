@@ -4,7 +4,6 @@ import { useEffect, useMemo, useCallback, memo } from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import {
   topFunction,
@@ -14,7 +13,7 @@ import {
 import useSWR from "swr";
 import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
-import Meta from "@/components/meta/Meta";
+import Meta from "@/components/Meta";
 import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "../../utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
@@ -220,9 +219,9 @@ const Carpets: React.FC = () => {
   return (
     <div>
       <Meta
-        title="Window Films - Privacy, Security & UV Protection"
-        description="Discover our range of window films including frosted, decorative, privacy, and solar protection films. Professional installation available in Kenya."
-        keywords="Frosted window films, Window Tint, Decorative window films, Privacy window film Kenya, Solar protection, UV blocking"
+        title="Turf & Grass Carpets Kenya | Durable, Low-Maintenance Green – Ruby Interiors"
+        description="Explore realistic turf & grass carpets in Kenya—UV-resistant, easy-to-clean, pet-friendly, 10–50 mm options. Fast delivery across Nairobi & beyond."
+        keywords="'Turf grass carpets Kenya', 'Artificial grass carpet Kenya', 'Turf carpet Nairobi', 'Grass carpet installation Kenya', 'Synthetic grass Kenya', 'Balcony grass carpet Kenya', '50mm turf carpet Kenya'"
       />
 
       <div className="container text-sm">

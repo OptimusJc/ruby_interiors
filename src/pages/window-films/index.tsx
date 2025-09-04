@@ -4,7 +4,6 @@ import { useEffect, useMemo, useCallback, memo } from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import {
   topFunction,
@@ -12,9 +11,8 @@ import {
   createSlug,
 } from "../../utils/utilFunctions";
 import useSWR from "swr";
-import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
-import Meta from "@/components/meta/Meta";
+import Meta from "@/components/Meta";
 import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "../../utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
@@ -33,7 +31,7 @@ const WindowFilms: React.FC = () => {
   // Memoize the SWR key to prevent unnecessary refetches
   const swrKey = useMemo(
     () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWindowFilms}`,
-    []
+    [],
   );
 
   const {
@@ -49,7 +47,7 @@ const WindowFilms: React.FC = () => {
   // Get current subcategory from URL (fixed the parameter name)
   const currentSlug = useMemo(
     () => query.subcategory as string,
-    [query.subcategory]
+    [query.subcategory],
   );
 
   // Find the currently selected subcategory data
@@ -57,7 +55,7 @@ const WindowFilms: React.FC = () => {
     if (!products || !currentSlug) return null;
     return products.find(
       (product: any) =>
-        createSlug(product.attributes.subCategory) === currentSlug
+        createSlug(product.attributes.subCategory) === currentSlug,
     );
   }, [products, currentSlug]);
 
@@ -73,7 +71,7 @@ const WindowFilms: React.FC = () => {
 
     if (state.selectedProductId) {
       const selected = currentProducts.find(
-        (p: any) => p.id === state.selectedProductId
+        (p: any) => p.id === state.selectedProductId,
       );
       if (selected) return selected;
     }
@@ -97,7 +95,7 @@ const WindowFilms: React.FC = () => {
         shallow: true,
       });
     },
-    [state, router]
+    [state, router],
   );
 
   const handleProductSelection = useCallback(
@@ -106,7 +104,7 @@ const WindowFilms: React.FC = () => {
       state.setCount(1); // Reset count when selecting new product
       topFunction();
     },
-    [state]
+    [state],
   );
 
   const handleIncrement = useCallback(() => {
@@ -134,7 +132,7 @@ const WindowFilms: React.FC = () => {
     if (products && currentSlug && currentSlug !== state.selectedSubcategory) {
       const matched = products.find(
         (product: any) =>
-          createSlug(product.attributes.subCategory) === currentSlug
+          createSlug(product.attributes.subCategory) === currentSlug,
       );
       if (matched) {
         state.setSelectedSubcategory(currentSlug);
@@ -152,7 +150,7 @@ const WindowFilms: React.FC = () => {
         undefined,
         {
           shallow: true,
-        }
+        },
       );
     }
   }, [products, currentSlug, router]);
