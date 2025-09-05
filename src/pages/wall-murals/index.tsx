@@ -4,7 +4,6 @@ import { useEffect, useMemo, useCallback, memo } from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { OptionalImages, Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import {
   topFunction,
@@ -12,9 +11,8 @@ import {
   createSlug,
 } from "../../utils/utilFunctions";
 import useSWR from "swr";
-import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
-import Meta from "@/components/meta/Meta";
+import Meta from "@/components/Meta";
 import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "@/utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
@@ -33,7 +31,7 @@ const WallMurals: React.FC = () => {
   // Memoize the SWR key to prevent unnecessary refetches
   const swrKey = useMemo(
     () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchMurals}`,
-    []
+    [],
   );
 
   const {
@@ -49,7 +47,7 @@ const WallMurals: React.FC = () => {
   // Get current subcategory from URL
   const currentSlug = useMemo(
     () => query.subcategory as string,
-    [query.subcategory]
+    [query.subcategory],
   );
 
   // Find the currently selected subcategory data
@@ -57,7 +55,7 @@ const WallMurals: React.FC = () => {
     if (!products || !currentSlug) return null;
     return products.find(
       (product: any) =>
-        createSlug(product.attributes.subCategory) === currentSlug
+        createSlug(product.attributes.subCategory) === currentSlug,
     );
   }, [products, currentSlug]);
 
@@ -73,7 +71,7 @@ const WallMurals: React.FC = () => {
 
     if (state.selectedProductId) {
       const selected = currentProducts.find(
-        (p: any) => p.id === state.selectedProductId
+        (p: any) => p.id === state.selectedProductId,
       );
       if (selected) return selected;
     }
@@ -89,7 +87,7 @@ const WallMurals: React.FC = () => {
     if (state.selectedImageId) {
       // Check if selected image is in optional images
       const optionalImage = displayedProduct.optionalImages?.data?.find(
-        (img: any) => img.id === state.selectedImageId
+        (img: any) => img.id === state.selectedImageId,
       );
       if (optionalImage) return optionalImage;
 
@@ -120,7 +118,7 @@ const WallMurals: React.FC = () => {
     // Add optional images (excluding the currently displayed one)
     if (displayedProduct.optionalImages?.data) {
       const filtered = displayedProduct.optionalImages.data.filter(
-        (img: any) => img.id !== currentImage?.id
+        (img: any) => img.id !== currentImage?.id,
       );
       allImages.push(...filtered);
     }
@@ -137,18 +135,18 @@ const WallMurals: React.FC = () => {
         shallow: true,
       });
     },
-    [state, router]
+    [state, router],
   );
 
-  const handleProductSelection = useCallback(
-    (productId: number) => {
-      state.setSelectedProductId(productId);
-      state.setSelectedImageId(null); // Reset image selection
-      state.setCount(1); // Reset count when selecting new product
-      topFunction();
-    },
-    [state]
-  );
+  // const handleProductSelection = useCallback(
+  //   (productId: number) => {
+  //     state.setSelectedProductId(productId);
+  //     state.setSelectedImageId(null); // Reset image selection
+  //     state.setCount(1); // Reset count when selecting new product
+  //     topFunction();
+  //   },
+  //   [state],
+  // );
 
   const handleImageSelection = useCallback(
     (imageId: number) => {
@@ -156,7 +154,7 @@ const WallMurals: React.FC = () => {
       state.setCount(1); // Reset count when selecting new image
       topFunction();
     },
-    [state]
+    [state],
   );
 
   const handleIncrement = useCallback(() => {
@@ -184,7 +182,7 @@ const WallMurals: React.FC = () => {
     if (products && currentSlug && currentSlug !== state.selectedSubcategory) {
       const matched = products.find(
         (product: any) =>
-          createSlug(product.attributes.subCategory) === currentSlug
+          createSlug(product.attributes.subCategory) === currentSlug,
       );
       if (matched) {
         state.setSelectedSubcategory(currentSlug);
@@ -202,7 +200,7 @@ const WallMurals: React.FC = () => {
         undefined,
         {
           shallow: true,
-        }
+        },
       );
     }
   }, [products, currentSlug, router]);
@@ -233,9 +231,9 @@ const WallMurals: React.FC = () => {
   return (
     <div>
       <Meta
-        title="Contact Papers"
-        description="Contact papers are self-adhesive decorative papers that can be used for a variety of projects, such as lining shelves and drawers, covering furniture, and creating new home decor items. Discover how versatile and practical they can be."
-        keywords="Contact Papers for walls, Contact Papers, Contact Papers Designs"
+        title="Nature-Inspired Wall Murals Kenya | Serene & Custom – Ruby Interiors"
+        description="Discover stunning nature-inspired wall murals in Kenya—lush forests, waterfalls, wildlife. Custom designs, durable materials, and expert installation across Nairobi & beyond."
+        keywords="'nature-inspired wall murals Kenya', 'Nature wall murals Nairobi', 'Forest mural Kenya', 'Waterfall wall mural Kenya', 'Wildlife wall murals Kenya', 'Scenic wall murals Kenya'"
       />
 
       <div className="container text-sm">

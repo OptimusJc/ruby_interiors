@@ -2,12 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
 
-import facebook from "../../../public/facebook.svg";
-import instagram from "../../../public/instagram.svg";
-import linkedin from "../../../public/linkedin.svg";
 import logo from "../../../public/ruby_logo.webp";
-import whatsapp from "../../../public/whatsapp.svg";
-import youtube from "../../../public/youtube.svg";
+import Socials from "../Socials";
 
 const Footer = () => {
   const LAT = -1.27707;
@@ -180,22 +176,22 @@ const Footer = () => {
                 </svg>
               </div>
               <span>
-                <a
+                <Link
                   href="tel:+2547791333689"
                   className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto"
                 >
                   0791333689
-                </a>
+                </Link>
               </span>
               <span className="px-2">|</span>
 
               <span>
-                <a
+                <Link
                   href="tel:+254797982789"
                   className="text-xs capitalize md:w-32 break-words lg:w-auto"
                 >
                   0797982789
-                </a>
+                </Link>
               </span>
             </div>
           </div>
@@ -206,55 +202,10 @@ const Footer = () => {
               rubyinteriors.co.ke. All rights reserved
             </p>
 
-            <div className="flex justify-around w-48 mt-4 md:flex lg:w-44">
-              <Link href="https://wa.me/+254791333689" target="_blank">
-                <Image
-                  src={whatsapp}
-                  className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
-                  alt="whatsapp icon"
-                />
-              </Link>
-              <Link
-                href="https://www.facebook.com/RubyInteriorsLtd/?_rdc=2&_rdr"
-                target="_blank"
-              >
-                <Image
-                  src={facebook}
-                  className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
-                  alt="facebook icon"
-                />
-              </Link>
-              <Link
-                href="https://www.linkedin.com/in/ruby-interiors-ke-2420a7211/?originalSubdomain=ke"
-                target="_blank"
-              >
-                <Image
-                  src={linkedin}
-                  className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
-                  alt="linkedin icon"
-                />
-              </Link>
-              <Link
-                href="https://www.instagram.com/rubyinteriors.co.ke/"
-                target="_blank"
-              >
-                <Image
-                  src={instagram}
-                  className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
-                  alt="instagram icon"
-                />
-              </Link>
-              <Link
-                href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw"
-                target="_blank"
-              >
-                <Image
-                  src={youtube}
-                  className="w-8 md:w-7 lg:w-8 lg:cursor-pointer"
-                  alt="youtube icon"
-                />
-              </Link>
-            </div>
+            <Socials
+              classname="flex gap-x-2 mt-4"
+              size="w-7 h-7 hover:scale-110 transition-transform"
+            />
           </div>
         </div>
       </footer>

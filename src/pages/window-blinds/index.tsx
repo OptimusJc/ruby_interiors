@@ -1,17 +1,9 @@
 "use client";
 import Image from "next/image";
-import {
-  Suspense,
-  useEffect,
-  useMemo,
-  useState,
-  useCallback,
-  memo,
-} from "react";
+import { useEffect, useMemo, useCallback, memo } from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import Requests from "../../utils/Requests";
-import { Product } from "../../utils/PropTypes";
 import ModalContent from "@/components/modal/ModalContent";
 import {
   topFunction,
@@ -19,9 +11,8 @@ import {
   createSlug,
 } from "../../utils/utilFunctions";
 import useSWR from "swr";
-import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
-import Meta from "@/components/meta/Meta";
+import Meta from "@/components/Meta";
 import { useRouter } from "next/router";
 import {
   RESPONSIVE_CONFIG,
@@ -77,7 +68,7 @@ const WindowBlinds: React.FC = () => {
   // Memoize the SWR key to prevent unnecessary refetches
   const swrKey = useMemo(
     () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchBlinds}`,
-    []
+    [],
   );
 
   const {
@@ -93,7 +84,7 @@ const WindowBlinds: React.FC = () => {
   // Get current subcategory from URL (fixed the parameter name)
   const currentSlug = useMemo(
     () => query.subcategory as string,
-    [query.subcategory]
+    [query.subcategory],
   );
 
   // Find the currently selected subcategory data
@@ -101,7 +92,7 @@ const WindowBlinds: React.FC = () => {
     if (!products || !currentSlug) return null;
     return products.find(
       (product: any) =>
-        createSlug(product.attributes.subCategory) === currentSlug
+        createSlug(product.attributes.subCategory) === currentSlug,
     );
   }, [products, currentSlug]);
 
@@ -117,7 +108,7 @@ const WindowBlinds: React.FC = () => {
 
     if (state.selectedProductId) {
       const selected = currentProducts.find(
-        (p: any) => p.id === state.selectedProductId
+        (p: any) => p.id === state.selectedProductId,
       );
       if (selected) return selected;
     }
@@ -141,7 +132,7 @@ const WindowBlinds: React.FC = () => {
         shallow: true,
       });
     },
-    [state, router]
+    [state, router],
   );
 
   const handleProductSelection = useCallback(
@@ -150,7 +141,7 @@ const WindowBlinds: React.FC = () => {
       state.setCount(1); // Reset count when selecting new product
       topFunction();
     },
-    [state]
+    [state],
   );
 
   const handleIncrement = useCallback(() => {
@@ -178,7 +169,7 @@ const WindowBlinds: React.FC = () => {
     if (products && currentSlug && currentSlug !== state.selectedSubcategory) {
       const matched = products.find(
         (product: any) =>
-          createSlug(product.attributes.subCategory) === currentSlug
+          createSlug(product.attributes.subCategory) === currentSlug,
       );
       if (matched) {
         state.setSelectedSubcategory(currentSlug);
@@ -196,7 +187,7 @@ const WindowBlinds: React.FC = () => {
         undefined,
         {
           shallow: true,
-        }
+        },
       );
     }
   }, [products, currentSlug, router]);
@@ -225,9 +216,9 @@ const WindowBlinds: React.FC = () => {
   return (
     <div>
       <Meta
-        title="Window Films - Privacy, Security & UV Protection"
-        description="Discover our range of window films including frosted, decorative, privacy, and solar protection films. Professional installation available in Kenya."
-        keywords="Frosted window films, Window Tint, Decorative window films, Privacy window film Kenya, Solar protection, UV blocking"
+        title="Vertical Blinds in Kenya | Modern & Affordable Window Blinds – Ruby Interiors"
+        description="Discover stylish and affordable vertical blinds in Kenya. Perfect for offices and homes, Ruby Interiors offers premium window blinds with free consultation."
+        keywords="'Vertical window blinds Kenya', 'Buy vertical blinds Nairobi', 'Office blinds Kenya', 'Window blinds installation Kenya', 'Modern window blinds Kenya', 'Window blinds supplier Kenya', 'Affordable window blinds Nairobi', 'Custom blinds Kenya'"
       />
 
       <div className="container text-sm">
