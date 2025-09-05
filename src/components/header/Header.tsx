@@ -30,13 +30,16 @@ const Header = () => {
           <div className="hidden md:block md:w-52 lg:w-auto">
             <p className="text-xs capitalize lg:text-sm">
               <span>call us: </span>
-              <a href="tel:+254791333689">+254791333689</a> |{" "}
-              <a href="tel:+254791333689">+254797982789</a>
+              <Link href="tel:+254791333689">+254791333689</Link> |{" "}
+              <Link href="tel:+254791333689">+254797982789</Link>
               <br />
               <span>email us: </span>
-              <a href="mailto:info@rubyinteriors.co.ke" className="lowercase">
+              <Link
+                href="mailto:info@rubyinteriors.co.ke"
+                className="lowercase"
+              >
                 info@rubyinteriors.co.ke
-              </a>
+              </Link>
             </p>
           </div>
           {/* logo */}
@@ -88,7 +91,10 @@ const Header = () => {
             </div>
 
             <div className="hidden w-40 justify-around md:flex lg:w-44">
-              <Socials />
+              <Socials
+                classname="flex gap-x-2"
+                size="w-6 h-6 hover:scale-110 transition-transform"
+              />
             </div>
           </div>
         </div>
@@ -119,16 +125,19 @@ const Header = () => {
           <div className="flex flex-col justify-center items-center pb-7 md:hidden">
             <p className="text-sm capitalize">
               <span>call us: </span>
-              <a href="tel:+254791333689">+254791333689</a> |{" "}
-              <a href="tel:+254791333689">+2547797982789</a>
+              <Link href="tel:+254791333689">+254791333689</Link> |{" "}
+              <Link href="tel:+254791333689">+2547797982789</Link>
               <br />
               <span>email us: </span>
-              <a href="mailto:info@rubyinteriors.co.ke" className="lowercase">
+              <Link
+                href="mailto:info@rubyinteriors.co.ke"
+                className="lowercase"
+              >
                 info@rubyinteriors.co.ke
-              </a>
+              </Link>
             </p>
             <div className="flex flex-row pt-4 w-48 justify-around">
-              <Socials />
+              <Socials classname="flex gap-2" size="w-7 h-7" />
             </div>
           </div>
         </nav>

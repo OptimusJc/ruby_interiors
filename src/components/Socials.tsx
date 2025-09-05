@@ -1,43 +1,60 @@
 import Link from "next/link";
-import Image from "next/image";
-// icon imports
-import whatsapp from "../../public/whatsapp.svg";
-import facebook from "../../public/facebook.svg";
-import linkedin from "../../public/linkedin.svg";
-import youtube from "../../public/youtube.svg";
-import instagram from "../../public/instagram.svg";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faFacebookF,
+  faInstagram,
+  faLinkedinIn,
+  faWhatsapp,
+  faYoutube,
+} from "@fortawesome/free-brands-svg-icons";
 
-export default function Socials() {
+interface FooterProps {
+  classname: string;
+  size: string;
+}
+
+export default function Socials({ classname, size }: FooterProps) {
   return (
-    <>
+    <div className={classname}>
       <Link href="https://wa.me/+254797982789" target="_blank">
-        <Image src={whatsapp} className="w-8 lg:w-10" alt="whatsapp icon" />
+        <FontAwesomeIcon
+          icon={faWhatsapp}
+          className={`text-green-500 ${size}`}
+        />
       </Link>
       <Link
         href="https://web.facebook.com/RubyInteriorsLtd/?_rdc=1&_rdr"
         target="_blank"
       >
-        <Image src={facebook} className="w-8 lg:w-10" alt="facebook icon" />
+        <FontAwesomeIcon
+          icon={faFacebookF}
+          className={`text-blue-500 ${size}`}
+        />
       </Link>
       <Link
         href="https://www.linkedin.com/in/ruby-interiors-ke-2420a7211/?originalSubdomain=ke"
         target="_blank"
       >
-        <Image src={linkedin} className="w-8 lg:w-10" alt="linkedin icon" />
+        <FontAwesomeIcon
+          icon={faLinkedinIn}
+          className={`text-blue-800 ${size}`}
+        />
       </Link>
       <Link
         href="https://www.instagram.com/rubyinteriors.co.ke/"
         target="_blank"
       >
-        <Image src={instagram} className="w-8 lg:w-10" alt="instagram icon" />
+        <FontAwesomeIcon
+          icon={faInstagram}
+          className={`text-pink-600 ${size}`}
+        />
       </Link>
-
       <Link
         href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw"
         target="_blank"
       >
-        <Image src={youtube} className="w-8 lg:w-10" alt="youtube icon" />
+        <FontAwesomeIcon icon={faYoutube} className={`text-red-600 ${size}`} />
       </Link>
-    </>
+    </div>
   );
 }

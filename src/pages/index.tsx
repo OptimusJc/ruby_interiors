@@ -10,7 +10,7 @@ import { productServices, clients } from "../utils/imageUtils";
 // component imports
 const Hero = dynamic(() => import("../components/hero/Hero"));
 const Testimonial = dynamic(
-  () => import("../components/testimonial/Testimonial")
+  () => import("../components/testimonial/Testimonial"),
 );
 const Blog = dynamic(() => import("../components/blog/Blog"));
 const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
