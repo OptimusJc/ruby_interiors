@@ -26,7 +26,7 @@ const Footer = () => {
         <div className="md:flex md:justify-between">
           <div className="basis-1/4 mb-4">
             <Image
-              src={"/public/ruby_logo.webp"}
+              src={logo}
               width={112}
               height={150}
               alt="footer logo"
