@@ -11,9 +11,14 @@ const Requests = {
     "/api/categories?[filters][parents][subCategory][$eq]=Carpets&populate=deep",
   fetchBlinds:
     "/api/categories?[filters][parents][subCategory][$eq]=window blinds&populate=deep",
-    fetchWallpaper: "/api/categories?[filters][parents][subCategory][$eq]=wallpapers&populate=deep",
-    fetchMurals: "/api/categories?[filters][parents][subCategory][$eq]=wallMurals&populate=deep",
-    fetchContactPaper: "/api/categories?[filters][parents][subCategory][$eq]=contactPaper&populate=deep"
+  fetchWallpaper:
+    "/api/categories?[filters][parents][subCategory][$eq]=wallpapers&populate=deep",
+  fetchMurals:
+    "/api/categories?[filters][parents][subCategory][$eq]=wallMurals&populate=deep",
+  fetchContactPaper:
+    "/api/categories?[filters][parents][subCategory][$eq]=contactPaper&populate=deep",
+  fetchFlutedPanels:
+    "/api/categories?[filters][parents][subCategory][$eq]=fluted panels&populate=deep",
 };
 
 export default Requests;
