@@ -3,14 +3,18 @@ import Link from "next/link";
 
 type ProductType<T> = {
   key: T;
+  href: string;
   url: any;
   title: string;
   description: string;
 };
 
-function Product<T>({ key, url, title, description }: ProductType<T>) {
+function Product<T>({ key, href, url, title, description }: ProductType<T>) {
   return (
-    <Link href="window-blinds" className="mt-6 md:w-52 lg:w-80 xl:w-96">
+    <Link
+      href={`/${href}`}
+      className="border border-gray-300 mt-6 md:w-52 lg:w-80 xl:w-96 hover:shadow-xl"
+    >
       <div>
         {/* card head  */}
 
