@@ -13,23 +13,23 @@ const CarouselImageItem = memo(
                  active:scale-95"
       onClick={() => onClick(image.id)}
     >
-      <div className="overflow-hidden rounded-t-xl">
+      <div className="overflow-hidden rounded-t-xl h-40 md:h-48 lg:h-52">
         <Image
           src={image?.attributes?.url}
           alt={String(image.id)}
           width={400}
           height={400}
-          className="w-full object-cover transition-transform duration-200 ease-in-out 
+          className="w-full h-full object-cover transition-transform duration-200 ease-in-out 
                      hover:scale-110"
           loading="lazy"
         />
-        <p
-          className="bg-blue-50 m-2 p-2 text-xs lg:w-54 overflow-hidden text-wrap
-                   transition-colors duration-300 ease-in-out"
-        >
-          {formatItemCode(image.attributes.name)}
-        </p>
       </div>
+      <p
+        className="bg-blue-50 m-2 p-2 text-xs lg:w-54 overflow-hidden text-wrap
+                   transition-colors duration-300 ease-in-out"
+      >
+        {formatItemCode(image.attributes.name)}
+      </p>
     </button>
   ),
 );

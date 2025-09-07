@@ -19,13 +19,13 @@ const CarouselItem = memo(
                  active:scale-95"
       onClick={() => onClick(product.id)}
     >
-      <div className="overflow-hidden rounded-t-xl">
+      <div className="overflow-hidden rounded-t-xl h-40 md:h-48 lg:h-52">
         <Image
           src={product?.image?.data?.attributes?.url}
           alt={String(product.id)}
           width={400}
           height={400}
-          className="w-full object-cover transition-transform duration-200 ease-in-out 
+          className="w-full h-full object-cover transition-transform duration-200 ease-in-out 
                      hover:scale-110"
           loading="lazy"
         />
