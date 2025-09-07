@@ -70,6 +70,7 @@ export interface ContactType {
 
 export type Service = {
   url: StaticImageData | string;
+  href: string;
   description: string;
   title: string;
 };
@@ -82,3 +83,4 @@ export type FormData = {
   message: string;
   token?: string; // reCAPTCHA token
 };
+
