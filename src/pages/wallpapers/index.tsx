@@ -354,7 +354,7 @@ const Wallpapers: React.FC = () => {
                 itemClass="px-2"
                 responsive={RESPONSIVE_CONFIG}
                 keyBoardControl
-                className="bg-white-200 py-4"
+                className="bg-gray-200 py-4"
               >
                 {carouselImages.map((image: any) => (
                   <CarouselImageItem
