@@ -111,7 +111,7 @@ const Header = () => {
                   href={path === "home" ? "/" : `/${path}`}
                   className={`block text-base px-2 py-4 md:p-2 capitalize md:cursor-pointer hover:bg-red-100 md:focus:bg-red-700 md:focus:text-white-100 ${
                     highlight
-                      ? "border-b-2 border-b-red-800 text-red-800 font-bold"
+                      ? "w-fit border-b-2 border-b-red-800 text-red-800 font-bold"
                       : ""
                   }`}
                   onClick={() => setActive(!active)}
