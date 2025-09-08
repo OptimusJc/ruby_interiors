@@ -18,6 +18,14 @@ export const createSlug = (text: string): string => {
   return text.toLowerCase().replace(/\s+/g, "-");
 };
 
+export function chunkArray(array: any[], size: number) {
+  const chunked: any[] = [];
+  for (let i = 0; i < array.length; i += size) {
+    chunked.push(array.slice(i, i + size));
+  }
+  return chunked;
+}
+
 export const RESPONSIVE_CONFIG = {
   superLargeDesktop: {
     breakpoint: { max: 4000, min: 3000 },

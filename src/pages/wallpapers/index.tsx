@@ -21,6 +21,7 @@ import ProductButton from "@/components/ProductButton";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ErrorMessage from "@/components/ErrorMessage";
 import CarouselImageItem from "@/components/CarouselImageItem";
+import { chunkArray } from "../../utils/utilFunctions";
 
 const Wallpapers: React.FC = () => {
   const router = useRouter();
@@ -356,12 +357,16 @@ const Wallpapers: React.FC = () => {
                 keyBoardControl
                 className="bg-gray-200 py-4"
               >
-                {carouselImages.map((image: any) => (
-                  <CarouselImageItem
-                    key={image.id}
-                    image={image}
-                    onClick={handleImageSelection}
-                  />
+                {chunkArray(carouselImages, 2).map((chunk, idx) => (
+                  <div key={idx} className="grid grid-rows-2 gap-4">
+                    {chunk.map((image: any) => (
+                      <CarouselImageItem
+                        key={image.id}
+                        image={image}
+                        onClick={handleImageSelection}
+                      />
+                    ))}
+                  </div>
                 ))}
               </Carousel>
             </section>

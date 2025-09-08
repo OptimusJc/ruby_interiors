@@ -24,6 +24,7 @@ import ProductButton from "@/components/ProductButton";
 import CarouselItem from "@/components/CarouselItem";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ErrorMessage from "@/components/ErrorMessage";
+import { chunkArray } from "../../utils/utilFunctions";
 
 const formatSwatchName = (name: string): string => {
   const pattern = [
@@ -361,12 +362,16 @@ const WindowBlinds: React.FC = () => {
                 keyBoardControl
                 className="bg-gray-200 py-4"
               >
-                {otherProducts.map((product: any) => (
-                  <CarouselItem
-                    key={product.id}
-                    product={product}
-                    onClick={handleProductSelection}
-                  />
+                {chunkArray(otherProducts, 2).map((chunk, idx) => (
+                  <div key={idx} className="grid grid-rows-2 gap-4">
+                    {chunk.map((product: any) => (
+                      <CarouselItem
+                        key={product.id}
+                        product={product}
+                        onClick={handleProductSelection}
+                      />
+                    ))}
+                  </div>
                 ))}
               </Carousel>
             </section>
