@@ -23,7 +23,10 @@ import Loading from "@/components/loading/Loading";
 import fetchBlogs from "@/utils/fetchBlogs";
 import useSWR from "swr";
 import Head from "next/head";
-import { RESPONSIVE_CONFIG_2 } from "@/utils/utilFunctions";
+import {
+  RESPONSIVE_CONFIG_TESTIMONIALS,
+  RESPONSIVE_CONFIG_2,
+} from "@/utils/utilFunctions";
 
 type HeroPropType = {
   heroBackgroundImage: string;
@@ -121,46 +124,124 @@ const Home = ({
           </div>
         </div>
         {/* happy clients section */}
-        <div className="py-12">
-          <div className="container text-center">
-            <div>
-              <h3 className="font-bold text-2xl pb-6 lg:text-3xl">
-                Happy Clients
-              </h3>
-              <div className="bg-white-200">
-                <Carousel
-                  swipeable={true}
-                  draggable={true}
-                  showDots={true}
-                  responsive={RESPONSIVE_CONFIG_2}
-                  ssr
-                  infinite={true}
-                  autoPlay={true}
-                  autoPlaySpeed={4000}
-                  keyBoardControl={true}
-                  customTransition="all .5"
-                  transitionDuration={600}
-                  containerClass="carousel-container"
-                  removeArrowOnDeviceType={["tablet", "mobile"]}
-                  dotListClass="custom-dot-list-style"
-                  itemClass="carousel-item-padding-40-px"
+
+        <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
+          <div className="container mx-auto px-4">
+            {/* Section Header */}
+            <div className="text-center mb-12">
+              <div
+                className="inline-flex items-center justify-center w-16 h-16 
+                      bg-gradient-to-br from-maroon-500 to-red-700 
+                      rounded-full mb-6 shadow-lg"
+              >
+                <svg
+                  className="w-8 h-8 text-gray-50"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
                 >
-                  {testimonies &&
-                    testimonies?.result.reviews.map((testimony: Testimony) => {
-                      return (
-                        <Testimonial
-                          key={testimony.author_name}
-                          text={testimony.text}
-                          author_name={testimony.author_name}
-                          rating={testimony.rating}
-                        />
-                      );
-                    })}
-                </Carousel>
+                  <path d="M12 2L13.09 8.26L22 9L13.09 15.74L12 22L10.91 15.74L2 9L10.91 8.26L12 2Z" />
+                </svg>
+              </div>
+
+              <h2 className="text-4xl font-bold text-gray-900 mb-4 lg:text-5xl">
+                Happy <span className="text-red-700">Clients</span>
+              </h2>
+
+              <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
+                Don't just take our word for it. Here's what our satisfied
+                customers have to say about their experience with us.
+              </p>
+
+              {/* Decorative Line */}
+              <div className="mt-8 flex justify-center">
+                <div className="w-24 h-1 bg-gradient-to-r from-maroon-400 to-maroon-600 rounded-full" />
               </div>
             </div>
+
+            {/* Testimonials Carousel */}
+            <div className="relative bg-gray-100">
+              <Carousel
+                swipeable={true}
+                draggable={true}
+                showDots={true}
+                responsive={RESPONSIVE_CONFIG_TESTIMONIALS}
+                ssr={true}
+                infinite={true}
+                autoPlay={true}
+                autoPlaySpeed={5000}
+                keyBoardControl={true}
+                customTransition="transform 600ms ease-in-out"
+                transitionDuration={600}
+                containerClass="testimonial-carousel-container"
+                removeArrowOnDeviceType={["tablet", "mobile"]}
+                dotListClass="custom-testimonial-dots !mt-8"
+                itemClass="testimonial-item h-full"
+                sliderClass="h-full"
+                arrows={true}
+                renderArrowsWhenDisabled={false}
+                customLeftArrow={
+                  <button
+                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4
+                           bg-gray-200/30 shadow-lg rounded-full p-4 z-10
+                           hover:bg-red-700/10 hover:shadow-xl
+                           transition-all duration-300 group border border-gray-300"
+                  >
+                    <svg
+                      className="w-5 h-5 text-gray-600 group-hover:text-red-700 
+                           transition-colors duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                  </button>
+                }
+                customRightArrow={
+                  <button
+                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4
+                           bg-gray-200/30 shadow-lg rounded-full p-4 z-10
+                           hover:bg-red-700/10 hover:shadow-xl
+                           transition-all duration-300 group border border-gray-300"
+                  >
+                    <svg
+                      className="w-5 h-5 text-gray-600 group-hover:text-red-700 
+                           transition-colors duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </button>
+                }
+              >
+                {testimonies &&
+                  testimonies?.result.reviews.map((testimony: Testimony) => {
+                    return (
+                      <Testimonial
+                        key={testimony.author_name}
+                        text={testimony.text}
+                        author_name={testimony.author_name}
+                        rating={testimony.rating}
+                      />
+                    );
+                  })}
+              </Carousel>
+            </div>
           </div>
-        </div>
+        </section>
+
         {/* client brands section */}
         <div className="bg-maroon-200 py-12">
           <div className="container">
