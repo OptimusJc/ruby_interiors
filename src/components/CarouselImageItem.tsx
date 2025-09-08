@@ -6,18 +6,30 @@ const CarouselImageItem = memo(
   ({ image, onClick }: { image: any; onClick: (imageId: number) => void }) => (
     <button
       type="button"
-      className="w-full h-full p-3 md:h-56 md:w-56 lg:h-60 lg:w-60 hover:bg-gray-100 hover:shadow-lg transition-colors rounded-lg"
+      className="border border-blue-300 w-full rounded-xl hover:bg-gray-200 hover:shadow-lg 
+                 transform transition-all duration-200 ease-in-out 
+                 hover:scale-105 hover:-translate-y-1 
+                 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-50
+                 active:scale-95"
       onClick={() => onClick(image.id)}
     >
-      <Image
-        src={image?.attributes?.url}
-        alt={String(image.id)}
-        width={400}
-        height={400}
-        className="h-44 object-cover rounded"
-        loading="lazy"
-      />
-      <p className="pt-2 text-sm">{formatItemCode(image.attributes.name)}</p>
+      <div className="overflow-hidden rounded-t-xl h-40 md:h-48 lg:h-52">
+        <Image
+          src={image?.attributes?.url}
+          alt={String(image.id)}
+          width={400}
+          height={400}
+          className="w-full h-full object-cover transition-transform duration-200 ease-in-out 
+                     hover:scale-110"
+          loading="lazy"
+        />
+      </div>
+      <p
+        className="bg-blue-50 m-2 p-2 text-xs lg:w-54 overflow-hidden text-wrap
+                   transition-colors duration-300 ease-in-out"
+      >
+        {formatItemCode(image.attributes.name)}
+      </p>
     </button>
   ),
 );

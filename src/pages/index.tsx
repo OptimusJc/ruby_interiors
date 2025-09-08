@@ -83,7 +83,7 @@ const Home = ({
           </div>
         </div>
         {/* products and services section */}
-        <div className="text-center pt-12">
+        <div className="text-center py-12">
           <div className="container">
             <h3 className="font-bold text-4xl pb-6 lg:text-5xl">
               Products & Services
@@ -94,6 +94,7 @@ const Home = ({
               {productServices.map((service: Service) => (
                 <Product
                   key={service.title}
+                  href={service.href}
                   url={service.url}
                   description={service.description}
                   title={service.title}
