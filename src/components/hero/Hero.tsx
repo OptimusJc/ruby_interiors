@@ -22,10 +22,10 @@ const Hero: React.FC<HeroPropType> = ({ heroBackgroundImage, heroImage }) => {
       <div className="relative z-10 container">
         <div className="md:flex md:flex-row md:items-center md:justify-around md:px-10 md:py-14 xl:py-20">
           <div className="py-8 px-2">
-            <h1 className="text-4xl font-bold lg:text-5xl">
+            <h1 className="text-4xl font-bold lg:text-6xl">
               Transform your space
             </h1>
-            <p className="text-sm py-2 pb-8 md:w-4/6">
+            <p className="text-base py-2 pb-8 md:w-4/6">
               Our designs must inspire and elevate the hearts and minds of all
               those who lay eyes on it
             </p>

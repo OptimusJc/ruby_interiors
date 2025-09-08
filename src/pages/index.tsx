@@ -74,7 +74,7 @@ const Home = ({
         <div className="pt-12">
           <div className="container">
             <div className="intro md:flex md:justify-center">
-              <p className="text-lg font-semibold py-10 italic  border-y-2 text-center md:w-72 md:text-base lg:text-lg lg:w-80">
+              <p className="text-lg font-semibold py-10 italic  border-y-2 text-center md:w-72 md:text-base lg:text-xl lg:w-96">
                 Ruby Interiors offers high-quality, beautiful, and affordable
                 decor options for your home. We believe that every home deserves
                 to have a facelift.
@@ -85,7 +85,7 @@ const Home = ({
         {/* products and services section */}
         <div className="text-center pt-12">
           <div className="container">
-            <h3 className="font-bold text-2xl pb-6 lg:text-3xl">
+            <h3 className="font-bold text-4xl pb-6 lg:text-5xl">
               Products & Services
             </h3>
 
@@ -116,7 +116,7 @@ const Home = ({
           <div className="absolute inset-0 bg-black bg-opacity-20 z-10"></div>
           <div className="relative z-10 container">
             <div className="">
-              <h3 className="font-bold text-2xl pb-6 lg:text-3xl text-center">
+              <h3 className="font-bold text-4xl pb-6 lg:text-5xl text-center">
                 Portfolio
               </h3>
               <Portfolio />
@@ -246,7 +246,7 @@ const Home = ({
         <div className="bg-maroon-200 py-12">
           <div className="container">
             <div className="text-center">
-              <h3 className="font-bold text-2xl pb-6 lg:text-3xl">
+              <h3 className="font-bold text-4xl pb-6 lg:text-5xl">
                 Our Clients
               </h3>
 
@@ -267,7 +267,7 @@ const Home = ({
         <div className="py-12">
           <div className="container">
             <div>
-              <h3 className="font-bold text-2xl pb-6 lg:text-3xl">Our Blogs</h3>
+              <h3 className="font-bold text-4xl pb-6 lg:text-5xl">Our Blogs</h3>
               <Link
                 href="blogs"
                 className="capitalize text-maroon-500 border-b-2 border-maroon-500"
