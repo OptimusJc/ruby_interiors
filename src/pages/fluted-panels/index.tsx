@@ -217,9 +217,9 @@ const FlutedPanels: React.FC = () => {
     <div>
       {/* TODO: update this meta tag */}
       <Meta
-        title="Vertical Blinds in Kenya | Modern & Affordable Window Blinds – Ruby Interiors"
-        description="Discover stylish and affordable vertical blinds in Kenya. Perfect for offices and homes, Ruby Interiors offers premium window blinds with free consultation."
-        keywords="'Vertical window blinds Kenya', 'Buy vertical blinds Nairobi', 'Office blinds Kenya', 'Window blinds installation Kenya', 'Modern window blinds Kenya', 'Window blinds supplier Kenya', 'Affordable window blinds Nairobi', 'Custom blinds Kenya'"
+        title="Fluted Wall Panels in Kenya | Modern Decorative & Acoustic Panels"
+        description="Shop premium fluted panels in Nairobi, Kenya. Elegant, modern, and acoustic-friendly panels for walls & ceilings. Perfect for homes and offices"
+        keywords="'Fluted wall panels Kenya', 'Decorative wall panels Nairobi', 'Acoustic fluted panels Kenya', 'Modern wall panels Nairobi', 'Interior wall cladding Kenya', 'Wooden fluted panels Nairobi', 'Textured wall panels Kenya'"
       />
 
       <div className="container text-sm">
