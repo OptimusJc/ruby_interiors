@@ -86,3 +86,30 @@ export const RESPONSIVE_CONFIG_2 = {
     slidesToSlide: 1,
   },
 } as const;
+
+export const RESPONSIVE_CONFIG_TESTIMONIALS = {
+  superLargeDesktop: {
+    breakpoint: { max: 4000, min: 1536 },
+    items: 3,
+    slidesToSlide: 1,
+    partialVisibilityGutter: 40,
+  },
+  desktop: {
+    breakpoint: { max: 1536, min: 1024 },
+    items: 3,
+    slidesToSlide: 1,
+    partialVisibilityGutter: 30,
+  },
+  tablet: {
+    breakpoint: { max: 1024, min: 640 },
+    items: 2,
+    slidesToSlide: 1,
+    partialVisibilityGutter: 20,
+  },
+  mobile: {
+    breakpoint: { max: 640, min: 0 },
+    items: 1,
+    slidesToSlide: 1,
+    partialVisibilityGutter: 10,
+  },
+};

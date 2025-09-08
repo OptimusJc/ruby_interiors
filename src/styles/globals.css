@@ -30,3 +30,44 @@
     text-decoration: none;
   }
 }
+
+.custom-testimonial-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 2rem !important;
+  }
+  
+  .custom-testimonial-dots li {
+    margin: 0 !important;
+  }
+  
+  .custom-testimonial-dots li button {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background-color: #d1d5db !important;
+    border: none !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .custom-testimonial-dots li.react-multi-carousel-dot--active button {
+    background-color: #dc2626 !important;
+    transform: scale(1.2) !important;
+  }
+  
+  .testimonial-carousel-container {
+    padding: 2rem 3rem !important;
+  }
+  
+  .testimonial-item {
+    padding: 0 0.75rem !important;
+    height: 100% !important;
+  }
+  
+  @media (max-width: 768px) {
+    .testimonial-carousel-container {
+      padding: 1rem 1rem !important;
+    }
+  }
