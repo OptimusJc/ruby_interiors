@@ -14,6 +14,7 @@ const Header = () => {
     { path: "home", label: "home" },
     { path: "wallpapers", label: "wallpapers" },
     { path: "window-blinds", label: "window blinds" },
+    { path: "fluted-panels", label: "fluted-panels" },
     { path: "window-films", label: "window films" },
     { path: "wall-murals", label: "wall murals" },
     { path: "contact-paper", label: "contact paper" },
@@ -24,10 +25,10 @@ const Header = () => {
 
   return (
     <div className="py-3">
-      <div className="container">
+      <div className="container border border-red-100">
         <div className="flex flex-row justify-between md:items-center">
           {/* top header contacts */}
-          <div className="hidden md:block md:w-52 lg:w-auto">
+          <div className="hidden lg:block lg:w-auto">
             <p className="text-xs capitalize lg:text-sm">
               <span>call us: </span>
               <Link href="tel:+254791333689">+254791333689</Link> |{" "}
@@ -64,10 +65,10 @@ const Header = () => {
               onClick={() => console.log("clicked")}
             />
 
-            <div className={styles.checkDiv}>
+            <div>
               <input
                 type="checkbox"
-                className={styles.checkbox}
+                className="hidden"
                 id="checkInput"
                 placeholder="checkbox"
                 onClick={() => setActive(!active)}
@@ -79,7 +80,7 @@ const Header = () => {
                   viewBox="0 0 24 24"
                   strokeWidth={1.5}
                   stroke="currentColor"
-                  className="w-8 h-8 ml-3 md:hidden"
+                  className="w-8 h-8 ml-3 lg:hidden"
                 >
                   <path
                     strokeLinecap="round"
@@ -90,7 +91,7 @@ const Header = () => {
               </label>
             </div>
 
-            <div className="hidden w-40 justify-around md:flex lg:w-44">
+            <div className="hidden w-40 justify-around lg:flex lg:w-44">
               <Socials
                 classname="flex gap-x-2"
                 size="w-6 h-6 hover:scale-110 transition-transform"
@@ -102,16 +103,16 @@ const Header = () => {
         {/* TODO: work on the menu state  */}
         <nav
           className={`${active ? "" : "hidden"}
-					md:block h-screen flex flex-col justify-between md:h-auto md:flex-row md:justify-start`}
+					lg:block h-fit flex flex-col gap-y-2 justify-between md:h-auto md:flex-row md:justify-start`}
         >
-          <ul className="py-7 px-2 w-full md:px-0 md:flex md:justify-between md:py-1 lg:py-3">
+          <ul className="py-4 px-2 w-full md:px-0 lg:flex md:justify-between md:py-1 lg:py-3">
             {links.map(({ path, label, highlight }) => (
               <li key={path}>
                 <Link
                   href={path === "home" ? "/" : `/${path}`}
-                  className={`block text-base px-2 py-4 md:p-2 capitalize md:cursor-pointer hover:bg-red-100 md:focus:bg-red-700 md:focus:text-white-100 ${
+                  className={`inline-block text-base capitalize px-2 py-3 md:p-2 md:my-1 md:text-sm md:cursor-pointer hover:bg-red-700 hover:text-white-100 md:focus:bg-red-700 md:focus:text-white-100 ${
                     highlight
-                      ? "border-b-2 border-b-red-800 text-red-800 font-bold"
+                      ? "w-fit border-b-2 border-b-red-800 text-red-800 font-bold"
                       : ""
                   }`}
                   onClick={() => setActive(!active)}

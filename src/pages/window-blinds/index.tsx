@@ -199,12 +199,12 @@ const WindowBlinds: React.FC = () => {
 
   if (error) {
     return (
-      <ErrorMessage message="Error loading window films data. Please try again later." />
+      <ErrorMessage message="Error loading window blinds data. Please try again later." />
     );
   }
 
   if (!products || products.length === 0) {
-    return <ErrorMessage message="No window films available at the moment." />;
+    return <ErrorMessage message="No window blinds available at the moment." />;
   }
 
   if (!displayedProduct) {
@@ -248,7 +248,7 @@ const WindowBlinds: React.FC = () => {
                 height={500}
                 alt={
                   displayedProduct.image?.data?.attributes?.name ||
-                  "Window film"
+                  "Window blinds"
                 }
                 className="md:w-full md:object-cover md:object-center rounded-lg shadow-lg"
               />
