@@ -20,6 +20,7 @@ import useFetcher from "@/hooks/useFetcher";
 import useWindowFilmsState from "@/hooks/useWindowFilmsState";
 import ProductButton from "@/components/ProductButton";
 import CarouselItem from "@/components/CarouselItem";
+import { chunkArray } from "../../utils/utilFunctions";
 
 const LoadingSpinner = memo(() => (
   <div className="flex justify-center items-center min-h-[200px]">
@@ -322,12 +323,16 @@ const Carpets: React.FC = () => {
                 keyBoardControl
                 className="bg-gray-200 py-4"
               >
-                {otherProducts.map((product: any) => (
-                  <CarouselItem
-                    key={product.id}
-                    product={product}
-                    onClick={handleProductSelection}
-                  />
+                {chunkArray(otherProducts, 2).map((chunk, idx) => (
+                  <div key={idx} className="grid grid-rows-2 gap-4">
+                    {chunk.map((product: any) => (
+                      <CarouselItem
+                        key={product.id}
+                        product={product}
+                        onClick={handleProductSelection}
+                      />
+                    ))}
+                  </div>
                 ))}
               </Carousel>
             </section>
