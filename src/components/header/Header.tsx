@@ -1,149 +1,329 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-// style imports
-import styles from "./header.module.css";
 import logo from "../../../public/ruby_logo.webp";
 import Button from "../button/Button";
 import Socials from "../Socials";
 
 const Header = () => {
-  const [active, setActive] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
 
-  const links = [
-    { path: "home", label: "home" },
-    { path: "wallpapers", label: "wallpapers" },
-    { path: "window-blinds", label: "window blinds" },
-    { path: "fluted-panels", label: "fluted-panels" },
-    { path: "window-films", label: "window films" },
-    { path: "wall-murals", label: "wall murals" },
-    { path: "contact-paper", label: "contact paper" },
-    { path: "carpets", label: "carpets" },
-    { path: "contact", label: "contact us" },
-    { path: "quotes", label: "request quotes", highlight: true },
+  const productCategories = {
+    wallCoverings: [
+      { path: "/wallpapers", label: "Wallpapers" },
+      { path: "/wall-murals", label: "Wall Murals" },
+      { path: "/fluted-panels", label: "Fluted-Panels" },
+      { path: "/contact-paper", label: "Contact Paper" },
+    ],
+    windowFloorCoverings: [
+      { path: "/window-blinds", label: "Window Blinds" },
+      { path: "/window-films", label: "Window Films" },
+      { path: "/carpets", label: "Carpets" },
+    ],
+  };
+
+  const navLinks = [
+    { path: "/", label: "Home" },
+    { path: "/contact", label: "Contact" },
+    { path: "/shop", label: "Shop" },
   ];
 
   return (
-    <div className="py-3">
-      <div className="container border border-red-100">
-        <div className="flex flex-row justify-between md:items-center">
-          {/* top header contacts */}
-          <div className="hidden lg:block lg:w-auto">
-            <p className="text-xs capitalize lg:text-sm">
-              <span>call us: </span>
-              <Link href="tel:+254791333689">+254791333689</Link> |{" "}
-              <Link href="tel:+254791333689">+254797982789</Link>
-              <br />
-              <span>email us: </span>
+    <header className="bg-white shadow-sm">
+      {/* Top Contact Bar - Hidden on mobile */}
+      <div className="hidden lg:block bg-red-700 border-b">
+        <div className="container mx-auto px-4 py-2">
+          <div className="flex justify-between items-center text-xs text-gray-50">
+            <p>
+              <span>Call us: </span>
+              <Link href="tel:+254791333689" className="hover:text-gray-200">
+                +254791333689
+              </Link>
+              {" | "}
+              <Link href="tel:+254797982789" className="hover:text-gray-200">
+                +254797982789
+              </Link>
+            </p>
+            <p>
+              <span>Email us: </span>
               <Link
                 href="mailto:info@rubyinteriors.co.ke"
-                className="lowercase"
+                className="hover:text-gray-200"
               >
                 info@rubyinteriors.co.ke
               </Link>
             </p>
           </div>
-          {/* logo */}
-          <div>
-            <Link href="/">
-              <Image
-                src={logo}
-                className="w-28 lg:w-40"
-                width="112"
-                height="150"
-                alt="Logo Image"
-                placeholder="blur"
-              />
-            </Link>
-          </div>
+        </div>
+      </div>
 
-          <div className="flex flex-row justify-between items-center">
-            <Button
-              url="quotes"
-              title="request quote"
-              className="border-maroon-500 border-2 text-xs text-maroon-500 md:mr-5 lg:hidden"
-              onClick={() => console.log("clicked")}
+      {/* Main Header */}
+      <div className="container mx-auto px-4 py-3">
+        <div className="flex justify-between items-center">
+          {/* Logo */}
+          <Link href="/">
+            <Image
+              src={logo}
+              className="w-28 lg:w-40"
+              width={112}
+              height={150}
+              alt="Ruby Interiors Logo"
+              placeholder="blur"
             />
+          </Link>
 
-            <div>
-              <input
-                type="checkbox"
-                className="hidden"
-                id="checkInput"
-                placeholder="checkbox"
-                onClick={() => setActive(!active)}
-              />
-              <label htmlFor="checkInput">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-8">
+            {navLinks.map(({ path, label }) => (
+              <Link
+                key={path}
+                href={path}
+                className="text-gray-700 hover:text-red-700 font-medium transition-colors"
+              >
+                {label}
+              </Link>
+            ))}
+
+            {/* Products Dropdown */}
+            <div
+              className="relative group"
+              onMouseEnter={() => setProductsDropdownOpen(true)}
+              onMouseLeave={() => setProductsDropdownOpen(false)}
+            >
+              <button className="flex items-center gap-1 text-gray-700 hover:text-red-700 font-medium transition-colors">
+                Products
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
-                  strokeWidth={1.5}
+                  strokeWidth={2}
                   stroke="currentColor"
-                  className="w-8 h-8 ml-3 lg:hidden"
+                  className={`w-4 h-4 transition-transform ${
+                    productsDropdownOpen ? "rotate-180" : ""
+                  }`}
                 >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M3.75 9h16.5m-16.5 6.75h16.5"
+                    d="M19.5 8.25l-7.5 7.5-7.5-7.5"
                   />
                 </svg>
-              </label>
-            </div>
+              </button>
 
-            <div className="hidden w-40 justify-around lg:flex lg:w-44">
-              <Socials
-                classname="flex gap-x-2"
-                size="w-6 h-6 hover:scale-110 transition-transform"
-              />
+              {/* Dropdown Menu */}
+              {productsDropdownOpen && (
+                <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-4 w-[650px] bg-gradient-to-br from-gray-50 to-orange-50 rounded-xl shadow-2xl border border-gray-200 p-8 z-50 before:content-[''] before:absolute before:-top-4 before:left-0 before:right-0 before:h-4">
+                  <div className="grid grid-cols-2 gap-10">
+                    {/* Wall Coverings */}
+                    <div>
+                      <h3 className="text-red-700 font-bold text-lg mb-5 pb-2 border-b-2 border-red-100">
+                        Wall Coverings
+                      </h3>
+                      <div className="space-y-1">
+                        {productCategories.wallCoverings.map(
+                          ({ path, label }) => (
+                            <Link
+                              key={path}
+                              href={path}
+                              className="flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-md transition-all duration-200 group/item"
+                            >
+                              <span className="text-gray-700 group-hover/item:text-red-700 font-medium">
+                                {label}
+                              </span>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={2}
+                                stroke="currentColor"
+                                className="w-5 h-5 text-gray-400 group-hover/item:text-red-700 group-hover/item:translate-x-1 transition-all"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                                />
+                              </svg>
+                            </Link>
+                          ),
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Window & Floor Coverings */}
+                    <div>
+                      <h3 className="text-red-700 font-bold text-lg mb-5 pb-2 border-b-2 border-red-100">
+                        Window & Floor Coverings
+                      </h3>
+                      <div className="space-y-1">
+                        {productCategories.windowFloorCoverings.map(
+                          ({ path, label }) => (
+                            <Link
+                              key={path}
+                              href={path}
+                              className="flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-md transition-all duration-200 group/item"
+                            >
+                              <span className="text-gray-700 group-hover/item:text-red-700 font-medium">
+                                {label}
+                              </span>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={2}
+                                stroke="currentColor"
+                                className="w-5 h-5 text-gray-400 group-hover/item:text-red-700 group-hover/item:translate-x-1 transition-all"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                                />
+                              </svg>
+                            </Link>
+                          ),
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
+          </nav>
+
+          {/* Right Side Actions */}
+          <div className="flex items-center gap-4">
+            {/* Request Quote Button */}
+            <Button
+              url="/quotes"
+              title="Request Quote"
+              className="hidden lg:block border-2 lg:rounded-lg border-red-700 text-red-700 hover:bg-red-700 hover:text-gray-50 transition-colors"
+            />
+
+            {/* Mobile Menu Toggle */}
+            <button
+              className="lg:hidden"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="w-8 h-8"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3.75 9h16.5m-16.5 6.75h16.5"
+                />
+              </svg>
+            </button>
           </div>
         </div>
 
-        {/* TODO: work on the menu state  */}
-        <nav
-          className={`${active ? "" : "hidden"}
-					lg:block h-fit flex flex-col gap-y-2 justify-between md:h-auto md:flex-row md:justify-start`}
-        >
-          <ul className="py-4 px-2 w-full md:px-0 lg:flex md:justify-between md:py-1 lg:py-3">
-            {links.map(({ path, label, highlight }) => (
-              <li key={path}>
-                <Link
-                  href={path === "home" ? "/" : `/${path}`}
-                  className={`inline-block text-base capitalize px-2 py-3 md:p-2 md:my-1 md:text-sm md:cursor-pointer hover:bg-red-700 hover:text-white-100 md:focus:bg-red-700 md:focus:text-white-100 ${
-                    highlight
-                      ? "w-fit border-b-2 border-b-red-800 text-red-800 font-bold"
-                      : ""
-                  }`}
-                  onClick={() => setActive(!active)}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <nav className="lg:hidden mt-4 pb-4 border-t pt-4">
+            <ul className="space-y-2">
+              {navLinks.map(({ path, label }) => (
+                <li key={path}>
+                  <Link
+                    href={path}
+                    className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
 
-          <div className="flex flex-col justify-center items-center pb-7 md:hidden">
-            <p className="text-sm capitalize">
-              <span>call us: </span>
-              <Link href="tel:+254791333689">+254791333689</Link> |{" "}
-              <Link href="tel:+254791333689">+2547797982789</Link>
-              <br />
-              <span>email us: </span>
-              <Link
-                href="mailto:info@rubyinteriors.co.ke"
-                className="lowercase"
-              >
-                info@rubyinteriors.co.ke
-              </Link>
-            </p>
-            <div className="flex flex-row pt-4 w-48 justify-around">
-              <Socials classname="flex gap-2" size="w-7 h-7" />
+              {/* Mobile Products Section */}
+              <li>
+                <button
+                  className="w-full text-left px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors flex justify-between items-center"
+                  onClick={() => setProductsDropdownOpen(!productsDropdownOpen)}
+                >
+                  Products
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2}
+                    stroke="currentColor"
+                    className={`w-4 h-4 transition-transform ${
+                      productsDropdownOpen ? "rotate-180" : ""
+                    }`}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                    />
+                  </svg>
+                </button>
+
+                {productsDropdownOpen && (
+                  <div className="mt-2 ml-4 space-y-1">
+                    <p className="text-xs font-semibold text-red-700 px-4 py-2">
+                      Wall Coverings
+                    </p>
+                    {productCategories.wallCoverings.map(({ path, label }) => (
+                      <Link
+                        key={path}
+                        href={path}
+                        className="block px-4 py-2 text-sm text-gray-600 hover:bg-red-50 hover:text-red-700 rounded-md"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {label}
+                      </Link>
+                    ))}
+
+                    <p className="text-xs font-semibold text-red-700 px-4 py-2 mt-3">
+                      Window & Floor Coverings
+                    </p>
+                    {productCategories.windowFloorCoverings.map(
+                      ({ path, label }) => (
+                        <Link
+                          key={path}
+                          href={path}
+                          className="block px-4 py-2 text-sm text-gray-600 hover:bg-red-50 hover:text-red-700 rounded-md"
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          {label}
+                        </Link>
+                      ),
+                    )}
+                  </div>
+                )}
+              </li>
+            </ul>
+
+            {/* Mobile Contact Info */}
+            <div className="mt-6 pt-6 border-t text-center">
+              <p className="text-sm text-gray-600 mb-2">
+                <span>Call us: </span>
+                <Link href="tel:+254791333689" className="text-red-700">
+                  +254791333689
+                </Link>
+              </p>
+              <p className="text-sm text-gray-600 mb-4">
+                <Link
+                  href="mailto:info@rubyinteriors.co.ke"
+                  className="text-red-700"
+                >
+                  info@rubyinteriors.co.ke
+                </Link>
+              </p>
+              <Socials classname="flex gap-4 justify-center" size="w-7 h-7" />
             </div>
-          </div>
-        </nav>
+          </nav>
+        )}
       </div>
-    </div>
+    </header>
   );
 };
 
