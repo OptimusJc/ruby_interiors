@@ -13,6 +13,7 @@ import {
 import useSWR from "swr";
 import ReactMarkdown from "react-markdown";
 import Meta from "@/components/Meta";
+import Breadcrumb from "@/components/Breadcrumb";
 import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "@/utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
@@ -237,6 +238,7 @@ const WallMurals: React.FC = () => {
         keywords="'nature-inspired wall murals Kenya', 'Nature wall murals Nairobi', 'Forest mural Kenya', 'Waterfall wall mural Kenya', 'Wildlife wall murals Kenya', 'Scenic wall murals Kenya'"
       />
 
+      <Breadcrumb route={router.route} subcategory={currentSlug} />
       <div className="container text-sm">
         <nav className="mb-6">
           <ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
