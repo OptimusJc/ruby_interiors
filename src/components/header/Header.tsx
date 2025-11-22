@@ -30,7 +30,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="bg-white shadow-sm">
+    <header className="bg-white shadow-sm border-b border-gray-300">
       {/* Top Contact Bar - Hidden on mobile */}
       <div className="hidden lg:block bg-red-700 border-b">
         <div className="container mx-auto px-4 py-2">
