@@ -223,7 +223,7 @@ function ProductDetailPageContent() {
     message += `Code: *${product.productCode}*\n`;
     message += `Title: ${product.productTitle}\n`;
 
-    if (product.attributes && Object.keys(product.attributes).length > 0) {
+    if (product?.attributes && Object.keys(product.attributes).length > 0) {
       message += `\n*Attributes:*\n`;
       Object.entries(product.attributes).forEach(([key, value]) => {
         const formattedKey = key.charAt(0).toUpperCase() + key.slice(1);
@@ -320,13 +320,13 @@ function ProductDetailPageContent() {
                 )}
                 <Badge
                   variant={
-                    product.stockStatus === "Out of Stock"
+                    product?.stockStatus === "Out of Stock"
                       ? "destructive"
                       : "outline"
                   }
                   className={cn(
                     "text-sm",
-                    product.stockStatus === "In Stock" &&
+                    product?.stockStatus === "In Stock" &&
                       "text-green-600 border-green-600/40",
                   )}
                 >
@@ -348,7 +348,7 @@ function ProductDetailPageContent() {
             )}
 
             {/* Attributes/Details */}
-            {Object.keys(product.attributes).length > 0 && (
+            {Object.keys(product?.attributes).length > 0 && (
               <>
                 <Separator />
                 <div>
@@ -357,7 +357,7 @@ function ProductDetailPageContent() {
                   </h2>
                   <div className="border rounded-lg overflow-hidden">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-                      {Object.entries(product.attributes).map(
+                      {Object.entries(product?.attributes).map(
                         ([key, value], index) => (
                           <div
                             key={key}
@@ -415,7 +415,7 @@ function ProductDetailPageContent() {
                 asChild
                 size="lg"
                 className="w-full sm:w-auto bg-green-500 hover:bg-green-600 rounded-full text-white"
-                disabled={product.stockStatus === "Out of Stock"}
+                disabled={product?.stockStatus === "Out of Stock"}
               >
                 <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="mr-2 h-5 w-5" />
