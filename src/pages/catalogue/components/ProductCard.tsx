@@ -24,7 +24,7 @@ export default function ProductCard({
 }: ProductCardProps) {
   const router = useRouter();
   const [isModalOpen, setModalOpen] = useState(false);
-  const isOutOfStock = product.stockStatus === "Out of Stock";
+  const isOutOfStock = product?.stockStatus === "Out of Stock";
 
   const handleCardClick = () => {
     if (isOutOfStock) return;
