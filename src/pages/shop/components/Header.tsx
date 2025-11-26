@@ -91,7 +91,7 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background shadow-sm">
+    <header className="sticky top-0 z-40 w-full border-b bg-background shadow-sm border-2 border-red-500">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         {hasNav && (
           <div className="hidden lg:flex flex-1 justify-end">

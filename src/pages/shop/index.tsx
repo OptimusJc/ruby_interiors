@@ -12,21 +12,18 @@ import {
   where,
 } from "firebase/firestore";
 import type { Product, Category, Attribute } from "@/types";
-import FacetedSearch from "./components/FacetedSearch";
 import ProductCard from "./components/ProductCard";
-import Header from "./components/Header";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
+import AsideFacetedSearch from "./components/AsideFacetedSearch";
 
 function CatalogContent() {
   const firestore = useFirestore();
   const searchParams = useSearchParams();
-  const isMobile = useIsMobile();
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
@@ -61,7 +58,6 @@ function CatalogContent() {
         name: c.name,
       }));
 
-      // We only care about published products in the buyers's database for the shop
       const db = "buyers";
 
       for (const cat of productCategories) {
@@ -205,36 +201,35 @@ function CatalogContent() {
     }));
   }, [attributesData]);
 
-  const facetedSearchComponent = isLoadingAttributes ? (
-    <Skeleton className="h-[600px] w-full" />
-  ) : (
-    <FacetedSearch
-      attributes={consolidatedAttributes}
-      appliedFilters={filters}
-      onFilterChange={setFilters}
-      isMobile={isMobile}
-      onClose={() => setMobileFiltersOpen(false)}
-    />
-  );
+  const handleSearchKeyDown = (
+    event: React.KeyboardEvent<HTMLInputElement>,
+  ) => {
+    if (event.key === "Enter") {
+      setMobileSearchOpen(false);
+    }
+  };
 
   return (
     <div className="bg-muted/40 min-h-screen">
-      <Header
-        basePath="/shop"
-        categories={memoizedCategories}
-        appliedFilters={filters}
-        onFilterChange={setFilters}
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-        openMobileFilters={() => setMobileFiltersOpen(true)}
-      />
       <main className="container mx-auto px-4 py-6">
         <div className="grid lg:grid-cols-4 gap-8 items-start">
+          {/* Desktop Sidebar */}
           <aside className="hidden lg:block lg:col-span-1 sticky top-24">
-            {facetedSearchComponent}
+            {isLoadingAttributes ? (
+              <Skeleton className="h-[600px] w-full" />
+            ) : (
+              <AsideFacetedSearch
+                attributes={consolidatedAttributes}
+                appliedFilters={filters}
+                onFilterChange={setFilters}
+                categories={memoizedCategories}
+              />
+            )}
           </aside>
 
+          {/* Main Content */}
           <section className="lg:col-span-3">
+            {/* Desktop Search Bar */}
             <div className="hidden lg:flex items-center gap-4 mb-6">
               <div className="relative w-full">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -258,15 +253,46 @@ function CatalogContent() {
                 )}
               </div>
             </div>
-            <Dialog
-              open={mobileFiltersOpen}
-              onOpenChange={setMobileFiltersOpen}
-            >
-              <DialogContent className="p-0 h-[100dvh] w-full max-w-full sm:max-w-full overflow-y-auto block !rounded-none !border-0">
-                {facetedSearchComponent}
+
+            {/* Mobile Search Dialog */}
+            <Dialog open={mobileSearchOpen} onOpenChange={setMobileSearchOpen}>
+              <DialogTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="lg:hidden fixed bottom-6 left-6 z-[100] shadow-2xl bg-white hover:bg-gray-50 border-2 rounded-full h-16 w-16 p-0 transition-all hover:scale-110 active:scale-95"
+                  aria-label="Search products"
+                >
+                  <Search className="h-7 w-7 text-gray-700" />
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-md top-[25%]">
+                <div className="relative w-full">
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                  <Input
+                    type="search"
+                    placeholder="Search by product name, code, or characteristics..."
+                    className="pl-12 pr-10 py-3 h-12 text-base rounded-md shadow-sm"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onKeyDown={handleSearchKeyDown}
+                  />
+                  {searchTerm && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full"
+                      onClick={() => setSearchTerm("")}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  )}
+                </div>
               </DialogContent>
             </Dialog>
 
+            {/* Products Grid */}
             {isLoading ? (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {[...Array(12)].map((_, i) => (
@@ -275,6 +301,12 @@ function CatalogContent() {
               </div>
             ) : (
               <>
+                <div className="mb-4 flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">
+                    {filteredProducts.length} product
+                    {filteredProducts.length !== 1 ? "s" : ""} found
+                  </p>
+                </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   {filteredProducts.map((product, index) => (
                     <ProductCard
