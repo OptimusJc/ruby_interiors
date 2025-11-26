@@ -270,7 +270,7 @@ function ProductDetailPageContent() {
                 >
                   <Image
                     src={img}
-                    alt={`${product.name} thumbnail ${index + 1}`}
+                    alt={`${product?.name} thumbnail ${index + 1}`}
                     width={80}
                     height={80}
                     className="object-cover w-full h-full"
@@ -303,13 +303,13 @@ function ProductDetailPageContent() {
             {/* Title and Price */}
             <div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-mono">
-                {product.productCode}
+                {product?.productCode}
               </h1>
               <p className="mt-2 text-base sm:text-lg text-muted-foreground">
-                {product.productTitle}
+                {product?.productTitle}
               </p>
               <div className="flex items-baseline gap-4 mt-4">
-                {product.price ? (
+                {product?.price ? (
                   <p className="text-2xl font-bold text-primary">
                     Ksh {product.price.toFixed(2)}
                   </p>
@@ -336,7 +336,7 @@ function ProductDetailPageContent() {
             </div>
 
             {/* Product Description */}
-            {product.productDescription && (
+            {product?.productDescription && (
               <div>
                 <h2 className="text-sm font-semibold tracking-wider uppercase text-muted-foreground mb-2">
                   Description
@@ -430,7 +430,7 @@ function ProductDetailPageContent() {
           <div className="mt-16 lg:mt-24">
             <h2 className="text-2xl font-bold mb-6">Related Items</h2>
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {relatedProducts.map((related) => (
+              {relatedProducts?.map((related) => (
                 <ProductCard
                   key={related.id}
                   product={related}

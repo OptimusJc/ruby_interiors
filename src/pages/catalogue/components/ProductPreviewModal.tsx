@@ -65,11 +65,11 @@ export default function ProductPreviewModal({
     let message = `*Product Inquiry*\n\n`;
     message += `Hello, I'm interested in this product. Could you please confirm its availability and price?\n\n`;
     message += `*Product Details:*\n`;
-    message += `Code: *${product.productCode}*\n`;
-    message += `Title: ${product.productTitle}\n`;
+    message += `Code: *${product?.productCode}*\n`;
+    message += `Title: ${product?.productTitle}\n`;
 
     if (typeof window !== "undefined") {
-      message += `\nLink: ${window.location.origin}${basePath}/${product.id}`;
+      message += `\nLink: ${window.location.origin}${basePath}/${product?.id}`;
     }
 
     return encodeURIComponent(message);
@@ -117,7 +117,7 @@ export default function ProductPreviewModal({
         onEscapeKeyDown={handleEscapeKeyDown}
       >
         <DialogHeader className="sr-only">
-          <DialogTitle>Product Preview: {product.name}</DialogTitle>
+          <DialogTitle>Product Preview: {product?.name}</DialogTitle>
         </DialogHeader>
         <ScrollArea className="flex-grow">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
@@ -126,7 +126,7 @@ export default function ProductPreviewModal({
                 {activeImage && (
                   <Image
                     src={activeImage}
-                    alt={product.name}
+                    alt={product?.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
@@ -143,7 +143,7 @@ export default function ProductPreviewModal({
                   >
                     <Image
                       src={img}
-                      alt={`${product.name} thumbnail ${index + 1}`}
+                      alt={`${product?.name} thumbnail ${index + 1}`}
                       width={100}
                       height={100}
                       className="object-cover w-full h-full"
@@ -155,25 +155,25 @@ export default function ProductPreviewModal({
             <div className="p-6 space-y-4">
               <div>
                 <h1 className="text-3xl font-bold font-mono">
-                  {product.productCode}
+                  {product?.productCode}
                 </h1>
                 <p className="mt-1 text-lg text-muted-foreground">
-                  {product.productTitle}
+                  {product?.productTitle}
                 </p>
               </div>
 
-              {product.productDescription && (
+              {product?.productDescription && (
                 <div>
                   <h2 className="text-sm font-semibold tracking-wider uppercase text-muted-foreground">
                     Description
                   </h2>
                   <p className="mt-1 text-sm text-foreground/80">
-                    {product.productDescription}
+                    {product?.productDescription}
                   </p>
                 </div>
               )}
 
-              {Object.keys(product.attributes).length > 0 && (
+              {Object.keys(product?.attributes).length > 0 && (
                 <>
                   <Separator />
                   <div>
@@ -182,7 +182,7 @@ export default function ProductPreviewModal({
                     </h2>
                     <div className="border rounded-lg overflow-hidden">
                       <div className="grid grid-cols-2 text-sm">
-                        {Object.entries(product.attributes).map(
+                        {Object.entries(product?.attributes || {}).map(
                           ([key, value], index) => (
                             <div
                               key={key}
