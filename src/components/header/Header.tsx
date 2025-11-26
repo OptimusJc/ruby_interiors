@@ -16,18 +16,12 @@ const Header = () => {
       { path: "/fluted-panels", label: "Fluted-Panels" },
       { path: "/contact-paper", label: "Contact Paper" },
     ],
-    windowFloorCoverings: [
+    windowTreatment: [
       { path: "/window-blinds", label: "Window Blinds" },
       { path: "/window-films", label: "Window Films" },
-      { path: "/carpets", label: "Carpets" },
     ],
+    flooring: [{ path: "/carpets", label: "Carpets" }],
   };
-
-  const navLinks = [
-    { path: "/", label: "Home" },
-    { path: "/contact", label: "Contact" },
-    { path: "/shop", label: "Shop" },
-  ];
 
   return (
     <header className="bg-white shadow-sm border-b border-gray-300">
@@ -75,15 +69,12 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map(({ path, label }) => (
-              <Link
-                key={path}
-                href={path}
-                className="text-gray-700 hover:text-red-700 font-medium transition-colors"
-              >
-                {label}
-              </Link>
-            ))}
+            <Link
+              href="/"
+              className="text-gray-700 hover:text-red-700 font-medium transition-colors"
+            >
+              Home
+            </Link>
 
             {/* Products Dropdown */}
             <div
@@ -117,7 +108,7 @@ const Header = () => {
                   <div className="grid grid-cols-2 gap-10">
                     {/* Wall Coverings */}
                     <div>
-                      <h3 className="text-red-700 font-bold text-lg mb-5 pb-2 border-b-2 border-red-100">
+                      <h3 className="text-red-700 font-bold text-base mb-5 pb-2 border-b-2 border-red-100">
                         Wall Coverings
                       </h3>
                       <div className="space-y-1">
@@ -128,7 +119,7 @@ const Header = () => {
                               href={path}
                               className="flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-md transition-all duration-200 group/item"
                             >
-                              <span className="text-gray-700 group-hover/item:text-red-700 font-medium">
+                              <span className="text-gray-700 group-hover/item:text-red-700 text-sm font-medium">
                                 {label}
                               </span>
                               <svg
@@ -151,20 +142,20 @@ const Header = () => {
                       </div>
                     </div>
 
-                    {/* Window & Floor Coverings */}
+                    {/* Window Treatment */}
                     <div>
-                      <h3 className="text-red-700 font-bold text-lg mb-5 pb-2 border-b-2 border-red-100">
-                        Window & Floor Coverings
+                      <h3 className="text-red-700 font-bold text-base mb-5 pb-2 border-b-2 border-red-100">
+                        Window Treatment
                       </h3>
                       <div className="space-y-1">
-                        {productCategories.windowFloorCoverings.map(
+                        {productCategories.windowTreatment.map(
                           ({ path, label }) => (
                             <Link
                               key={path}
                               href={path}
                               className="flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-md transition-all duration-200 group/item"
                             >
-                              <span className="text-gray-700 group-hover/item:text-red-700 font-medium">
+                              <span className="text-gray-700 group-hover/item:text-red-700 text-sm font-medium">
                                 {label}
                               </span>
                               <svg
@@ -186,10 +177,56 @@ const Header = () => {
                         )}
                       </div>
                     </div>
+
+                    {/* Floor Coverings */}
+                    <div>
+                      <h3 className="text-red-700 font-bold text-base mb-5 pb-2 border-b-2 border-red-100">
+                        Flooring
+                      </h3>
+                      <div className="space-y-1">
+                        {productCategories.flooring.map(({ path, label }) => (
+                          <Link
+                            key={path}
+                            href={path}
+                            className="flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-md transition-all duration-200 group/item"
+                          >
+                            <span className="text-gray-700 group-hover/item:text-red-700 text-sm font-medium">
+                              {label}
+                            </span>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              strokeWidth={2}
+                              stroke="currentColor"
+                              className="w-5 h-5 text-gray-400 group-hover/item:text-red-700 group-hover/item:translate-x-1 transition-all"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                              />
+                            </svg>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
             </div>
+            <Link
+              href="/catalogue"
+              className="text-gray-700 hover:text-red-700 font-medium transition-colors"
+            >
+              Ruby Catalogue
+            </Link>
+            <Link
+              href="/contact"
+              className="text-gray-700 hover:text-red-700 font-medium transition-colors"
+            >
+              Contact
+            </Link>
           </nav>
 
           {/* Right Side Actions */}
@@ -229,17 +266,15 @@ const Header = () => {
         {mobileMenuOpen && (
           <nav className="lg:hidden mt-4 pb-4 border-t pt-4">
             <ul className="space-y-2">
-              {navLinks.map(({ path, label }) => (
-                <li key={path}>
-                  <Link
-                    href={path}
-                    className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link
+                  href="/"
+                  className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Home
+                </Link>
+              </li>
 
               {/* Mobile Products Section */}
               <li>
@@ -283,9 +318,9 @@ const Header = () => {
                     ))}
 
                     <p className="text-xs font-semibold text-red-700 px-4 py-2 mt-3">
-                      Window & Floor Coverings
+                      Window Treatment
                     </p>
-                    {productCategories.windowFloorCoverings.map(
+                    {productCategories.windowTreatment.map(
                       ({ path, label }) => (
                         <Link
                           key={path}
@@ -297,8 +332,39 @@ const Header = () => {
                         </Link>
                       ),
                     )}
+                    <p className="text-xs font-semibold text-red-700 px-4 py-2 mt-3">
+                      Flooring
+                    </p>
+                    {productCategories.flooring.map(({ path, label }) => (
+                      <Link
+                        key={path}
+                        href={path}
+                        className="block px-4 py-2 text-sm text-gray-600 hover:bg-red-50 hover:text-red-700 rounded-md"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {label}
+                      </Link>
+                    ))}
                   </div>
                 )}
+              </li>
+              <li>
+                <Link
+                  href="/catalogue"
+                  className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Catalogue
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Contact
+                </Link>
               </li>
             </ul>
 
