@@ -35,15 +35,15 @@ export default function ProductPreviewModal({
 
   React.useEffect(() => {
     if (open) {
-      setActiveImage(product.productImages?.[0] || "");
+      setActiveImage(product?.productImages?.[0] || "");
     }
   }, [open, product.productImages]);
 
   const allImages = React.useMemo(() => {
     if (!product) return [];
     return [
-      ...(product.productImages || []),
-      ...(product.additionalImages || []),
+      ...(product?.productImages || []),
+      ...(product?.additionalImages || []),
     ];
   }, [product]);
 
