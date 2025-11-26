@@ -22,7 +22,7 @@ interface ProductPreviewModalProps {
   basePath: string;
 }
 
-export function ProductPreviewModal({
+export default function ProductPreviewModal({
   product,
   children,
   open,

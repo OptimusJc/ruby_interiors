@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { ProductPreviewModal } from "./ProductPreviewModal";
+import ProductPreviewModal from "./ProductPreviewModal";
 import { useState } from "react";
 import { cn } from "@/utils/classname";
 import { Ban } from "lucide-react";
