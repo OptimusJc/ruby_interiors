@@ -313,7 +313,7 @@ function CatalogContent() {
                       key={product.id}
                       product={product}
                       priority={index < 4}
-                      basePath="/shop"
+                      basePath="/catalogue"
                     />
                   ))}
                 </div>

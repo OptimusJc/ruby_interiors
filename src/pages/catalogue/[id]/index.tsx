@@ -22,7 +22,6 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { WhatsAppIcon } from "@/components/icons/WhatsappIcon";
 import Link from "next/link";
-import ProductDetailHeader from "../components/ProductDetailHeader";
 import { Separator } from "@/components/ui/separator";
 import { ChevronLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -210,17 +209,12 @@ function ProductDetailPageContent() {
         <p className="text-muted-foreground mt-2">
           The product you are looking for does not exist or is not available.
         </p>
-        <Button onClick={() => router.push("/shop")} className="mt-6">
-          Back to Shop
+        <Button onClick={() => router.push("/catalogue")} className="mt-6">
+          Back to catalogue
         </Button>
       </div>
     );
   }
-
-  const handleFilterChange = (filters: Record<string, any[]>) => {
-    const encodedFilters = btoa(JSON.stringify(filters));
-    router.push(`/shop?filters=${encodedFilters}`);
-  };
 
   const generateWhatsAppMessage = () => {
     let message = `*Product Inquiry*\n\n`;
@@ -249,7 +243,6 @@ function ProductDetailPageContent() {
 
   return (
     <>
-      <ProductDetailHeader basePath="/shop" />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-6">
           <Button
@@ -257,9 +250,9 @@ function ProductDetailPageContent() {
             asChild
             className="text-muted-foreground hover:text-foreground/50"
           >
-            <Link href="/shop" prefetch={false}>
+            <Link href="/catalogue" prefetch={false}>
               <ChevronLeft className="mr-2 h-4 w-4" />
-              Back to Shop
+              Back to catalogue
             </Link>
           </Button>
         </div>
@@ -441,7 +434,7 @@ function ProductDetailPageContent() {
                 <ProductCard
                   key={related.id}
                   product={related}
-                  basePath="/shop"
+                  basePath="/catalogue"
                 />
               ))}
             </div>

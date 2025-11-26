@@ -61,7 +61,7 @@ export default function ProductPreviewModal({
       .filter(Boolean);
   }, [product]);
 
-  const generateWhatsAppMessage = () => {
+  const generateWhatsAppMessage = React.useCallback(() => {
     let message = `*Product Inquiry*\n\n`;
     message += `Hello, I'm interested in this product. Could you please confirm its availability and price?\n\n`;
     message += `*Product Details:*\n`;
@@ -73,30 +73,48 @@ export default function ProductPreviewModal({
     }
 
     return encodeURIComponent(message);
-  };
+  }, [product.productCode, product.productTitle, product.id, basePath]);
 
   const whatsAppUrl = `https://wa.me/?text=${generateWhatsAppMessage()}`;
 
+  const handleOpenChange = React.useCallback(
+    (newOpen: boolean) => {
+      onOpenChange(newOpen);
+    },
+    [onOpenChange],
+  );
+
+  const handlePointerDownOutside = React.useCallback(
+    (e: Event) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onOpenChange(false);
+    },
+    [onOpenChange],
+  );
+
+  const handleInteractOutside = React.useCallback((e: Event) => {
+    e.stopPropagation();
+  }, []);
+
+  const handleCloseAutoFocus = React.useCallback((e: Event) => {
+    e.preventDefault();
+    e.stopPropagation();
+  }, []);
+
+  const handleEscapeKeyDown = React.useCallback((e: KeyboardEvent) => {
+    e.stopPropagation();
+  }, []);
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       {children}
       <DialogContent
         className="max-w-4xl h-[90vh] flex flex-col p-0"
-        onPointerDownOutside={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          onOpenChange(false);
-        }}
-        onInteractOutside={(e) => {
-          e.stopPropagation();
-        }}
-        onCloseAutoFocus={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-        }}
-        onEscapeKeyDown={(e) => {
-          e.stopPropagation();
-        }}
+        onPointerDownOutside={handlePointerDownOutside}
+        onInteractOutside={handleInteractOutside}
+        onCloseAutoFocus={handleCloseAutoFocus}
+        onEscapeKeyDown={handleEscapeKeyDown}
       >
         <DialogHeader className="sr-only">
           <DialogTitle>Product Preview: {product.name}</DialogTitle>

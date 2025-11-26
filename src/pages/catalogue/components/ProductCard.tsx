@@ -48,6 +48,10 @@ export default function ProductCard({
     setModalOpen(true);
   };
 
+  const handleOpenChange = (open: boolean) => {
+    setModalOpen(open);
+  };
+
   return (
     <div
       className={cn(
@@ -78,7 +82,7 @@ export default function ProductCard({
               <ProductPreviewModal
                 product={product}
                 open={isModalOpen}
-                onOpenChange={setModalOpen}
+                onOpenChange={handleOpenChange}
                 basePath={basePath}
               >
                 <Button
@@ -126,9 +130,7 @@ export default function ProductCard({
               Ksh {product.price.toFixed(2)}
             </p>
           ) : (
-            <p className="text-xs text-muted-foreground mt-2">
-              Price on inquiry
-            </p>
+            <p className="text-xs text-muted-foreground mt-2">0.00</p>
           )}
         </CardContent>
       </Card>
