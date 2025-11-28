@@ -16,7 +16,7 @@ import {
   getDoc,
 } from "firebase/firestore";
 import type { Product, Category } from "@/types";
-import ProductCard from "../components/ProductCard";
+import ProductCard from "@/components/catalogue/ProductCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";

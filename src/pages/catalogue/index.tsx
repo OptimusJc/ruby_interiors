@@ -12,13 +12,13 @@ import {
   where,
 } from "firebase/firestore";
 import type { Product, Category, Attribute } from "@/types";
-import ProductCard from "./components/ProductCard";
+import ProductCard from "@/components/catalogue/ProductCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import AsideFacetedSearch from "./components/AsideFacetedSearch";
+import AsideFacetedSearch from "@/components/catalogue/AsideFacetedSearch";
 
 function CatalogContent() {
   const firestore = useFirestore();
@@ -69,8 +69,8 @@ function CatalogContent() {
           );
           const querySnapshot = await getDocs(q);
 
-          querySnapshot.forEach((doc) => {
-            const data = doc.data() as DocumentData;
+          querySnapshot?.forEach((doc) => {
+            const data = doc?.data() as DocumentData;
             const product: Product = {
               id: doc.id,
               name: data.productTitle,
@@ -82,9 +82,12 @@ function CatalogContent() {
               status: "Published",
               stockStatus: data.stockStatus,
               attributes: data.attributes,
-              imageUrl:
-                data.productImages?.[0] || "https://placehold.co/600x600",
-              productImages: data.productImages,
+              imageUrl: Array.isArray(data.productImages)
+                ? data.productImages[0]
+                : "https://placehold.co/600x600",
+              productImages: Array.isArray(data.productImages)
+                ? data.productImages
+                : [],
               additionalImages: data.additionalImages,
               specifications: data.specifications,
               db: db,
@@ -218,12 +221,15 @@ function CatalogContent() {
             {isLoadingAttributes ? (
               <Skeleton className="h-[600px] w-full" />
             ) : (
-              <AsideFacetedSearch
-                attributes={consolidatedAttributes}
-                appliedFilters={filters}
-                onFilterChange={setFilters}
-                categories={memoizedCategories}
-              />
+              attributesData &&
+              consolidatedAttributes.length > 0 && (
+                <AsideFacetedSearch
+                  attributes={consolidatedAttributes}
+                  appliedFilters={filters}
+                  onFilterChange={setFilters}
+                  categories={memoizedCategories}
+                />
+              )
             )}
           </aside>
 

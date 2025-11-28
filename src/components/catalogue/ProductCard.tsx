@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import type { Product } from "@/types";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "../ui/card";
+import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
 import ProductPreviewModal from "./ProductPreviewModal";
 import { useState } from "react";
@@ -28,7 +28,7 @@ export default function ProductCard({
 
   const handleCardClick = () => {
     if (isOutOfStock) return;
-    router.push(`${basePath}/${product.id}`);
+    router.push(`${basePath}/${product?.id}`);
   };
 
   const handleSimilarClick = (e: React.MouseEvent) => {
@@ -36,7 +36,7 @@ export default function ProductCard({
     if (isOutOfStock) return;
 
     const filters = {
-      category: [product.category],
+      category: [product?.category],
     };
     const encodedFilters = btoa(JSON.stringify(filters));
     router.push(`${basePath}?filters=${encodedFilters}`);
@@ -63,15 +63,15 @@ export default function ProductCard({
       <Card className="flex flex-col overflow-hidden h-full bg-white shadow-sm group-hover:shadow-lg transition-shadow duration-300 rounded-3xl border border-gray-200 relative">
         <div className="aspect-[5/4] relative rounded-t-lg overflow-hidden">
           <Image
-            src={product.imageUrl}
-            alt={product.name}
+            src={product?.imageUrl}
+            alt={product?.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className={cn(
               "object-cover transition-transform duration-300 group-hover:scale-105",
               isOutOfStock && "grayscale",
             )}
-            data-ai-hint={product.imageHint}
+            data-ai-hint={product?.imageHint}
             priority={priority}
           />
           {!isOutOfStock && (
@@ -113,19 +113,19 @@ export default function ProductCard({
         </div>
         <CardContent className="p-3 flex-grow flex flex-col">
           <h3 className="text-base font-bold text-gray-800">
-            {product.productCode}
+            {product?.productCode}
           </h3>
-          <p className="text-sm text-gray-600 mt-1">{product.productTitle}</p>
+          <p className="text-sm text-gray-600 mt-1">{product?.productTitle}</p>
           <div className="flex-grow"></div>
           <div className="text-xs text-gray-500 mt-1">
-            Dimensions: {product.specifications || "N/A"}
+            Dimensions: {product?.specifications || "N/A"}
           </div>
           <div className="mt-3">
             <Badge variant="outline" className="border-gray-300 text-gray-600">
               Premium Quality
             </Badge>
           </div>
-          {product.price ? (
+          {product?.price ? (
             <p className="text-sm font-semibold text-primary mt-2">
               Ksh {product.price.toFixed(2)}
             </p>
