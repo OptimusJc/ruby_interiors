@@ -173,7 +173,7 @@ export default function ProductPreviewModal({
                 </div>
               )}
 
-              {Object.keys(product?.attributes).length > 0 && (
+              {Object.keys(product?.attributes)?.length > 0 && (
                 <>
                   <Separator />
                   <div>

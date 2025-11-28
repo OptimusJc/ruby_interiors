@@ -53,7 +53,7 @@ function CatalogContent() {
 
       const productList: Product[] = [];
 
-      const productCategories = categoriesData.map((c) => ({
+      const productCategories = categoriesData?.map((c) => ({
         slug: c.name.toLowerCase().replace(/\s+/g, "-"),
         name: c.name,
       }));
@@ -193,7 +193,7 @@ function CatalogContent() {
       }
     });
 
-    return Array.from(attributeMap.entries()).map(([name, group]) => ({
+    return Array.from(attributeMap.entries())?.map(([name, group]) => ({
       id: group.id,
       name: name,
       category: "All",
@@ -308,7 +308,7 @@ function CatalogContent() {
                   </p>
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  {filteredProducts.map((product, index) => (
+                  {filteredProducts?.map((product, index) => (
                     <ProductCard
                       key={product.id}
                       product={product}

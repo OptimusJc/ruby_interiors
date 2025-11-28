@@ -34,7 +34,7 @@ function FilterContent({
   const activeCategory = appliedFilters?.category?.[0] || null;
 
   const handleCategoryChange = (categoryName: string) => {
-    const newFilters = { ...appliedFilters };
+    const newFilters = { ...(appliedFilters ?? {}) };
 
     if (categoryName === activeCategory) {
       delete newFilters.category;
@@ -78,7 +78,7 @@ function FilterContent({
     { id: "cat_04", name: "Carpets" },
   ];
 
-  const totalFiltersApplied = Object.keys(appliedFilters).filter(
+  const totalFiltersApplied = Object.keys(appliedFilters)?.filter(
     (key) => key !== "category",
   ).length;
 
@@ -244,7 +244,7 @@ export default function AsideFacetedSearch({
 }: AsideFacetedSearchProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const totalFiltersApplied = Object.keys(appliedFilters).filter(
+  const totalFiltersApplied = Object.keys(appliedFilters)?.filter(
     (key) => key !== "category",
   ).length;
 
