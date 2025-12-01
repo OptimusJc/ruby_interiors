@@ -60,7 +60,7 @@ export default function ProductCard({
       )}
       onClick={handleCardClick}
     >
-      <Card className="flex flex-col overflow-hidden h-full bg-white shadow-sm group-hover:shadow-lg transition-shadow duration-300 rounded-3xl border border-gray-200 relative">
+      <Card className="flex flex-col overflow-hidden h-full bg-gray-100 shadow-sm group-hover:shadow-lg transition-shadow duration-300 rounded-3xl border border-gray-200 relative">
         <div className="aspect-[5/4] relative rounded-t-lg overflow-hidden">
           <Image
             src={product?.imageUrl}
@@ -77,7 +77,7 @@ export default function ProductCard({
           {!isOutOfStock && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              className="absolute inset-0 bg-black/30 flex flex-col justify-center items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             >
               <ProductPreviewModal
                 product={product}
@@ -87,7 +87,7 @@ export default function ProductCard({
               >
                 <Button
                   variant="secondary"
-                  className="w-32 rounded-3xl hover:bg-red-600 hover:text-white"
+                  className="w-32 rounded-3xl bg-gray-50 hover:bg-red-600 hover:text-gray-50"
                   onClick={handlePreviewClick}
                 >
                   See Preview
@@ -95,7 +95,7 @@ export default function ProductCard({
               </ProductPreviewModal>
               <Button
                 variant="secondary"
-                className="w-32 rounded-3xl hover:bg-red-600 hover:text-white"
+                className="w-32 rounded-3xl bg-gray-50 hover:bg-red-600 hover:text-gray-50"
                 onClick={handleSimilarClick}
               >
                 Similar Items
