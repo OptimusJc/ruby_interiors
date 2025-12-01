@@ -13,6 +13,7 @@ import {
 import useSWR from "swr";
 import ReactMarkdown from "react-markdown";
 import Meta from "@/components/Meta";
+import Breadcrumb from "@/components/Breadcrumb";
 import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "@/utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
@@ -236,6 +237,7 @@ const ContactPaper: React.FC = () => {
         description="Discover versatile, waterproof contact paper in Kenya. Self-adhesive, removable vinyl for DIY decor—perfect for cabinets, furniture, counters. Shop now!"
         keywords="'Contact paper Kenya', 'Contact paper Nairobi', 'Vinyl contact paper Kenya', 'Marble contact paper Kenya', 'Cheap contact paper Kenya', 'Self-adhesive contact paper'"
       />
+      <Breadcrumb route={router.route} subcategory={currentSlug} />
 
       <div className="container text-sm">
         <nav className="mb-6">

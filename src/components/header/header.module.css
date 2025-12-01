@@ -1,7 +1,0 @@
-.checkDiv .checkbox {
-	display: none;
-}
-
-.checkDiv .checkbox:checked .nav {
-	display: none;
-}

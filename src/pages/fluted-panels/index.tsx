@@ -13,6 +13,7 @@ import {
 import useSWR from "swr";
 import ReactMarkdown from "react-markdown";
 import Meta from "@/components/Meta";
+import Breadcrumb from "@/components/Breadcrumb";
 import { useRouter } from "next/router";
 import {
   RESPONSIVE_CONFIG,
@@ -222,6 +223,7 @@ const FlutedPanels: React.FC = () => {
         keywords="'Fluted wall panels Kenya', 'Decorative wall panels Nairobi', 'Acoustic fluted panels Kenya', 'Modern wall panels Nairobi', 'Interior wall cladding Kenya', 'Wooden fluted panels Nairobi', 'Textured wall panels Kenya'"
       />
 
+      <Breadcrumb route={router.route} subcategory={currentSlug} />
       <div className="container text-sm">
         <nav className="mb-6">
           <ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">

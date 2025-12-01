@@ -14,6 +14,7 @@ import useSWR from "swr";
 import { ClapSpinner } from "react-spinners-kit";
 import ReactMarkdown from "react-markdown";
 import Meta from "@/components/Meta";
+import Breadcrumb from "@/components/Breadcrumb";
 import { useRouter } from "next/router";
 import { RESPONSIVE_CONFIG } from "../../utils/utilFunctions";
 import useFetcher from "@/hooks/useFetcher";
@@ -195,6 +196,7 @@ const Carpets: React.FC = () => {
         description="Explore realistic turf & grass carpets in Kenya—UV-resistant, easy-to-clean, pet-friendly, 10–50 mm options. Fast delivery across Nairobi & beyond."
         keywords="'Turf grass carpets Kenya', 'Artificial grass carpet Kenya', 'Turf carpet Nairobi', 'Grass carpet installation Kenya', 'Synthetic grass Kenya', 'Balcony grass carpet Kenya', '50mm turf carpet Kenya'"
       />
+      <Breadcrumb route={router.route} subcategory={currentSlug} />
 
       <div className="container text-sm">
         <nav className="mb-6">
