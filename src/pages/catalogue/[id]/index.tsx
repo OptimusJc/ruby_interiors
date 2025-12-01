@@ -265,7 +265,7 @@ function ProductDetailPageContent() {
               {allImages.map((img, index) => (
                 <div
                   key={index}
-                  className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${activeImage === img ? "border-primary ring-2 ring-primary/20" : "border-gray-200 dark:border-gray-700 hover:border-gray-300"}`}
+                  className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${activeImage === img ? "border-primary ring-2 ring-primary/20" : "border-gray-200 hover:border-gray-300"}`}
                   onClick={() => setActiveImage(img)}
                 >
                   <Image
@@ -281,7 +281,7 @@ function ProductDetailPageContent() {
 
             {/* Main Image */}
             <div className="flex-grow order-1 md:order-2">
-              <div className="bg-gray-200 dark:bg-gray-800/50 rounded-2xl py-4 md:p-4 h-full flex items-center justify-center">
+              <div className="bg-gray-200 rounded-2xl py-4 md:p-4 h-full flex items-center justify-center">
                 <div className="aspect-[5/4] w-full max-w-2xl rounded-xl overflow-hidden bg-muted relative">
                   {activeImage && (
                     <Image
@@ -302,7 +302,7 @@ function ProductDetailPageContent() {
           <div className="space-y-6">
             {/* Title and Price */}
             <div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-mono">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
                 {product?.productCode}
               </h1>
               <p className="mt-2 text-base sm:text-lg text-muted-foreground">
@@ -315,7 +315,7 @@ function ProductDetailPageContent() {
                   </p>
                 ) : (
                   <p className="text-lg font-semibold text-muted-foreground">
-                    Price on inquiry
+                    0.00
                   </p>
                 )}
                 <Badge
@@ -363,10 +363,10 @@ function ProductDetailPageContent() {
                             key={key}
                             className="grid grid-cols-2 text-sm border-b last:border-b-0 lg:border-b lg:last:border-b-0 lg:even:border-l"
                           >
-                            <div className="font-medium capitalize p-3 bg-gray-100 dark:bg-gray-800">
+                            <div className="font-medium capitalize p-3 bg-gray-100">
                               {key}
                             </div>
-                            <div className="text-muted-foreground p-3 bg-white dark:bg-gray-900">
+                            <div className="text-muted-foreground p-3 bg-white">
                               {Array.isArray(value) ? value.join(", ") : value}
                             </div>
                           </div>

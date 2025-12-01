@@ -105,7 +105,7 @@ export default function ProductPreviewModal({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       {children}
       <DialogContent
-        className="max-w-4xl h-[90vh] flex flex-col p-0"
+        className="max-w-4xl h-[90vh] xl:h-[60vh] flex flex-col p-0"
         onPointerDownOutside={handlePointerDownOutside}
         onInteractOutside={handleInteractOutside}
         onCloseAutoFocus={handleCloseAutoFocus}
@@ -149,9 +149,7 @@ export default function ProductPreviewModal({
             </div>
             <div className="p-6 space-y-4">
               <div>
-                <h1 className="text-3xl font-bold font-mono">
-                  {product.productCode}
-                </h1>
+                <h1 className="text-3xl font-bold">{product.productCode}</h1>
                 <p className="mt-1 text-lg text-muted-foreground">
                   {product.productTitle}
                 </p>
@@ -184,7 +182,7 @@ export default function ProductPreviewModal({
                               className={`grid grid-cols-2 items-center ${index >= 2 ? "border-t" : ""}`}
                             >
                               <div
-                                className={`font-medium capitalize p-3 bg-gray-200 dark:bg-gray-700 ${index % 2 === 0 ? "border-r" : ""}`}
+                                className={`font-medium capitalize p-3 bg-gray-300 ${index % 2 === 0 ? "border-r" : ""}`}
                               >
                                 {key}
                               </div>
