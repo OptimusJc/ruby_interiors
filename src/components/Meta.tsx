@@ -13,20 +13,22 @@ const Meta: React.FC<MetaProps> = ({
   description = "Transform your space with high-quality window blinds, window films, wall murals, wallpapers and Carpets | Ruby Interiors",
 }) => {
   return (
-    <Head>
-      <meta
-        httpEquiv="Content-Security-Policy"
-        content="upgrade-insecure-requests"
-      />
-      <meta name="viewport=" content="width=device-width, initial-scale=1" />
-      <meta name="keywords" content={keywords} />
-      <meta name="description" content={description} />
-      <meta
-        name="google-site-verification"
-        content="paGZTv1-0qOlg-HhEBxDDpxkTGeHBpfJj9AMLX2MnJw"
-      />
-      <meta charSet="utf-8" />
-      <title>{title}</title>
+    <>
+      <Head>
+        <meta
+          httpEquiv="Content-Security-Policy"
+          content="upgrade-insecure-requests"
+        />
+        <meta name="viewport=" content="width=device-width, initial-scale=1" />
+        <meta name="keywords" content={keywords} />
+        <meta name="description" content={description} />
+        <meta
+          name="google-site-verification"
+          content="paGZTv1-0qOlg-HhEBxDDpxkTGeHBpfJj9AMLX2MnJw"
+        />
+        <meta charSet="utf-8" />
+        <title>{title}</title>
+      </Head>
       {/* Google Tag Manager Script */}
       <Script id="gtm-script" strategy="afterInteractive">
         {`
@@ -37,7 +39,7 @@ const Meta: React.FC<MetaProps> = ({
           })(window,document,'script','dataLayer','GTM-KSJCC7C8');
         `}
       </Script>
-    </Head>
+    </>
   );
 };
 
