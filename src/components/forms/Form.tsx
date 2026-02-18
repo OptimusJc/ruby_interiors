@@ -35,9 +35,9 @@ const Form = ({ title }: { title: string }) => {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isValid },
     reset,
-  } = useForm<FormData>({ resolver: yupResolver(schema) });
+  } = useForm<FormData>({ resolver: yupResolver(schema), mode: "onChange" });
 
   const onSubmit: SubmitHandler<FormData> = async (data) => {
     try {
@@ -48,6 +48,7 @@ const Form = ({ title }: { title: string }) => {
 
       // Get token
       const token = await executeRecaptcha("contact_form");
+      console.log(token);
 
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -82,164 +83,311 @@ const Form = ({ title }: { title: string }) => {
           closeOnClick: true,
           pauseOnHover: true,
           draggable: true,
-        }
+        },
       );
     }
   };
 
   return (
-    <form
-      className="mt-9 md:flex md:flex-col md:justify-center px-2 shadow-md shadow-white-200 py-4"
-      method="POST"
-      onSubmit={handleSubmit(onSubmit)}
-    >
-      <div className="flex flex-col md:flex-row md:justify-evenly lg:justify-around">
-        <div className="md:w-6/12 md:mr-4">
-          <div>
-            <label htmlFor="firstName" className="block text-sm font-medium">
-              First Name
-            </label>
-            <div className="my-3 md:my-2">
-              <input
-                type="text"
-                id="firstName"
-                placeholder="First Name"
-                autoComplete="name"
-                className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-4 bg-maroon-200 md:p-3"
-                {...register("firstName")}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="lastName"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Last Name
-            </label>
-            <div className="my-3 md:my-2">
-              <input
-                type="text"
-                id="lastName"
-                placeholder="Last Name"
-                autoComplete="name"
-                className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-4 bg-maroon-200 md:p-3"
-                {...register("lastName")}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Email
-            </label>
-            <div className="my-3 md:my-2">
-              <input
-                id="email"
-                type="email"
-                placeholder="Email Address"
-                autoComplete="email"
-                className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-4 bg-maroon-200 md:p-3"
-                {...register("email")}
-              />
-            </div>
-          </div>
-
-          <div className="sm:col-span-2">
-            <label
-              htmlFor="contact"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Phone
-            </label>
-            <div className="my-3 md:my-2">
-              <input
-                type="tel"
-                id="contact"
-                placeholder="Phone Number"
-                className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-4 bg-maroon-200 md:p-3"
-                {...register("contact")}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="sm:col-span-2 md:w-6/12">
-          <label
-            htmlFor="message"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Message
-          </label>
-          <div className="my-3 ">
-            <textarea
-              id="message"
-              rows={4}
-              placeholder="Enter message"
-              className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-4 mb-8 bg-maroon-200 md:h-72"
-              {...register("message")}
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="md:text-center">
-        <button
-          type="submit"
-          className={`inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-800 w-full md:w-72 ${
-            isSubmitting ? "opacity-50 cursor-not-allowed" : "hover:bg-red-900"
-          }`}
-          aria-disabled={isSubmitting}
-          aria-label={isSubmitting ? "Submitting form" : "Submit form"}
+    <section className="bg-gray-50/70 pt-16 px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-full">
+        {/* Card with subtle glassmorphism + soft shadow */}
+        <div
+          className="
+        bg-white/70 
+        backdrop-blur-xl 
+        rounded-3xl 
+        shadow-xl 
+        shadow-teal-900/10 
+        overflow-hidden 
+        border border-white/30
+        grid 
+        lg:grid-cols-2 
+        gap-6
+        lg:gap-10 
+        p-8 
+        sm:p-10 
+        lg:p-12
+      "
         >
-          {isSubmitting ? (
-            <>
-              <svg
-                className="animate-spin h-5 w-5 mr-2 text-white"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+          {/* LEFT SIDE - Information */}
+          <div className="flex flex-col justify-center space-y-7 lg:space-y-8">
+            <h2 className="text-3xl sm:text-4xl lg:text-4xl font-semibold text-gray-900 tracking-tight">
+              Request a Consultation
+            </h2>
+
+            <p className="text-base text-gray-700 leading-relaxed">
+              Let’s transform your space into something exceptional. Our
+              interior design team will help you select the perfect:
+            </p>
+
+            <ul className="space-y-4 text-gray-700 text-[14px]">
+              <li className="flex items-start">
+                <span className="text-teal-600 font-bold mr-3 mt-1">✔</span>
+                Premium window blinds & films
+              </li>
+              <li className="flex items-start">
+                <span className="text-teal-600 font-bold mr-3 mt-1">✔</span>
+                Custom wall murals & wallpapers
+              </li>
+              <li className="flex items-start">
+                <span className="text-teal-600 font-bold mr-3 mt-1">✔</span>
+                Luxury carpets & flooring solutions
+              </li>
+              <li className="flex items-start">
+                <span className="text-teal-600 font-bold mr-3 mt-1">✔</span>
+                Tailored interior styling advice
+              </li>
+            </ul>
+
+            <p className="text-gray-700 leading-relaxed">
+              Tell us about your project and we’ll provide a tailored quote
+              based on your space, style, and budget.
+            </p>
+          </div>
+
+          {/* RIGHT SIDE - Form */}
+          <form
+            method="POST"
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-6"
+          >
+            {/* Name fields */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label
+                  htmlFor="firstName"
+                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                >
+                  First Name *
+                </label>
+                <Input
+                  id="firstName"
+                  placeholder="Your first name"
+                  error={errors.firstName?.message}
+                  className={`
+                w-full rounded-xl border-gray-300 
+                bg-white/70 backdrop-blur-sm
+                focus:border-teal-500 focus:ring-teal-500/30
+                shadow-sm transition-all
+              `}
+                  {...register("firstName", {
+                    required: "First name is required",
+                  })}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="lastName"
+                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                >
+                  Last Name *
+                </label>
+                <Input
+                  id="lastName"
+                  placeholder="Your last name"
+                  error={errors.lastName?.message}
+                  className={`
+                w-full rounded-xl border-gray-300 
+                bg-white/70 backdrop-blur-sm
+                focus:border-teal-500 focus:ring-teal-500/30
+                shadow-sm transition-all
+              `}
+                  {...register("lastName", {
+                    required: "Last name is required",
+                  })}
+                />
+              </div>
+            </div>
+
+            {/* Email + Phone */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                >
+                  Email *
+                </label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="name@company.com"
+                  error={errors.email?.message}
+                  className={`
+                w-full rounded-xl border-gray-300 
+                bg-white/70 backdrop-blur-sm
+                focus:border-teal-500 focus:ring-teal-500/30
+                shadow-sm transition-all
+              `}
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Please enter a valid email",
+                    },
+                  })}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact"
+                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                >
+                  Phone Number *
+                </label>
+                <Input
+                  id="contact"
+                  type="tel"
+                  placeholder="+254 xxx xxx-xxxx"
+                  error={errors.contact?.message}
+                  className={`
+                w-full rounded-xl border-gray-300 
+                bg-white/70 backdrop-blur-sm
+                focus:border-teal-500 focus:ring-teal-500/30
+                shadow-sm transition-all
+              `}
+                  {...register("contact", {
+                    required: "Phone number is required",
+                  })}
+                />
+              </div>
+            </div>
+
+            {/* Message */}
+            <div>
+              <label
+                htmlFor="message"
+                className="block text-sm font-medium text-gray-700 mb-1.5"
               >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                ></circle>
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8v8h8a8 8 0 01-16 0z"
-                ></path>
-              </svg>
-              Submitting...
-            </>
-          ) : (
-            title || "Submit"
-          )}
-        </button>
+                Tell us about your space and requirements *
+              </label>
+              <textarea
+                id="message"
+                rows={5}
+                placeholder="Describe your project, dimensions, preferred style, budget range, etc."
+                {...register("message", {
+                  required: "Project details are required",
+                })}
+                className={`
+              w-full rounded-xl px-5 py-4 
+              border border-gray-300 
+              bg-white/70 backdrop-blur-sm
+              focus:border-teal-500 focus:ring-teal-500/30 
+              shadow-sm transition-all resize-y min-h-[120px]
+              ${errors.message ? "border-red-400 focus:border-red-400 ring-red-400/30" : ""}
+            `}
+              />
+              {errors.message && (
+                <p className="mt-1.5 text-sm text-red-600">
+                  {errors.message.message}
+                </p>
+              )}
+            </div>
+
+            {/* Submit */}
+            <div className="pt-3">
+              <button
+                type="submit"
+                disabled={!isValid || isSubmitting}
+                aria-disabled={!isValid || isSubmitting}
+                aria-label={
+                  isSubmitting
+                    ? "Submitting form"
+                    : !isValid
+                      ? "Please complete required fields"
+                      : "Submit form"
+                }
+                className={`
+                  w-full sm:w-auto px-10 py-4 flex items-center justify-center
+                  rounded-full font-medium text-base 
+                  transition-all duration-300 ease-in-out
+                  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500
+                  ${
+                    !isValid || isSubmitting
+                      ? "bg-gray-400 text-white cursor-not-allowed"
+                      : isSubmitting
+                        ? "bg-teal-700 text-white opacity-70 cursor-wait"
+                        : "bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white shadow-md hover:shadow-lg"
+                  }
+                `}
+              >
+                {isSubmitting ? (
+                  <>
+                    <svg
+                      className="animate-spin h-5 w-5 mr-2 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v8h8a8 8 0 01-16 0z"
+                      ></path>
+                    </svg>
+                    Submitting...
+                  </>
+                ) : (
+                  title || "Submit"
+                )}
+              </button>
+            </div>
+          </form>
+          <ToastContainer
+            position="bottom-center"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+            theme="light"
+          />
+        </div>
       </div>
-      <ToastContainer
-        position="bottom-center"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-      />
-    </form>
+    </section>
   );
 };
 
 export default Form;
+
+/* Reusable Input Component */
+
+import { forwardRef } from "react";
+
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  error?: string;
+}
+
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ error, ...props }, ref) => {
+    return (
+      <div className="w-full">
+        <input
+          ref={ref}
+          {...props}
+          className={`w-full text-[14px] rounded-full px-5 py-3 bg-white/60 focus:outline-none focus:ring-2 ${
+            error ? "ring-red-500 border border-red-500" : "focus:ring-teal-600"
+          }`}
+        />
+        {error && <p className="text-sm text-red-600 mt-1">{error}</p>}
+      </div>
+    );
+  },
+);
+
+Input.displayName = "Input";
