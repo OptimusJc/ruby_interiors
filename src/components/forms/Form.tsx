@@ -90,7 +90,7 @@ const Form = ({ title }: { title: string }) => {
 
   return (
     <section className="bg-gray-50/70 pt-16 lg:px-8">
-      <div className="w-full mx-auto max-w-full">
+      <div className="mx-auto max-w-full">
         {/* Card with subtle glassmorphism + soft shadow */}
         <div
           className="
@@ -104,14 +104,12 @@ const Form = ({ title }: { title: string }) => {
         grid 
         lg:grid-cols-2 
         gap-6
-        lg:gap-10 
         p-4 
         sm:p-10 
-        lg:p-12
       "
         >
           {/* LEFT SIDE - Information */}
-          <div className="flex flex-col justify-center space-y-7 lg:space-y-8">
+          <div className="flex flex-col justify-center space-y-7 lg:space-y-4">
             <h2 className="text-3xl sm:text-4xl lg:text-4xl font-semibold text-gray-900 tracking-tight">
               Request a Consultation
             </h2>
