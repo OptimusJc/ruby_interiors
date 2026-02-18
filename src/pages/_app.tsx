@@ -13,15 +13,16 @@ export default function App({ Component, pageProps }: AppProps) {
         <FirebaseClientProvider>
           {/* Google tag (gtag.js)  */}
           <Script
-            async
+            strategy="afterInteractive"
             src="https://www.googletagmanager.com/gtag/js?id=AW-10846874269"
           ></Script>
-          <Script>
+          <Script strategy="afterInteractive" id="google-ads-global">
             {" "}
             {`
                     window.dataLayer = window.dataLayer || []; 
                     function gtag(){dataLayer.push(arguments);} 
-                    gtag('js', new Date()); gtag('config', 'AW-10846874269'); 
+                    gtag('js', new Date()); 
+                    gtag('config', 'AW-10846874269'); 
                   `}
           </Script>
 
