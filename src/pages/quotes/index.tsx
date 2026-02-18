@@ -7,7 +7,7 @@ const Quotes = () => {
   return (
     <div className="container">
       <div className="mx-auto lg:px-4">
-        <div className="max-w-2xl mx-auto py-12 lg:max-w-5xl">
+        <div className="max-w-2xl mx-auto py-12 lg:max-w-7xl">
           <div className="text-center">
             <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
               Request Quote

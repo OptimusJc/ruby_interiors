@@ -89,13 +89,13 @@ const Form = ({ title }: { title: string }) => {
   };
 
   return (
-    <section className="bg-gray-50/70 pt-16 px-5 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-full">
+    <section className="bg-gray-50/70 pt-16 lg:px-8">
+      <div className="w-full mx-auto max-w-full">
         {/* Card with subtle glassmorphism + soft shadow */}
         <div
           className="
         bg-white/70 
-        backdrop-blur-xl 
+        backdrop-blur-lg 
         rounded-3xl 
         shadow-xl 
         shadow-teal-900/10 
@@ -105,7 +105,7 @@ const Form = ({ title }: { title: string }) => {
         lg:grid-cols-2 
         gap-6
         lg:gap-10 
-        p-8 
+        p-4 
         sm:p-10 
         lg:p-12
       "
