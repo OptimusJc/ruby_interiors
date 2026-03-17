@@ -45,21 +45,11 @@ const Carpets: React.FC = () => {
 
   const state = useWindowFilmsState();
 
-  // Memoize the SWR key to prevent unnecessary refetches
-  const swrKey = useMemo(
-    () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchCarpets}`,
-    [],
-  );
-
   const {
     data: products,
     isLoading,
     error,
-  } = useSWR(swrKey, useFetcher, {
-    revalidateOnFocus: false,
-    revalidateOnReconnect: true,
-    dedupingInterval: 60000, // 1 minute
-  });
+  } = useSWR(Requests.fetchCarpets, useFetcher);
 
   // Get current subcategory from URL (fixed the parameter name)
   const currentSlug = useMemo(

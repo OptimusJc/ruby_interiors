@@ -30,21 +30,11 @@ const WallMurals: React.FC = () => {
 
   const state = useContactPaperState();
 
-  // Memoize the SWR key to prevent unnecessary refetches
-  const swrKey = useMemo(
-    () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchMurals}`,
-    [],
-  );
-
   const {
     data: products,
     isLoading,
     error,
-  } = useSWR(swrKey, useFetcher, {
-    revalidateOnFocus: false,
-    revalidateOnReconnect: true,
-    dedupingInterval: 60000, // 1 minute
-  });
+  } = useSWR(Requests.fetchMurals, useFetcher);
 
   // Get current subcategory from URL
   const currentSlug = useMemo(
