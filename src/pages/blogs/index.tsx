@@ -1,4 +1,3 @@
-export const runtime = "edge";
 import { Blogs } from "@/utils/PropTypes";
 import { GetStaticProps } from "next";
 import Image from "next/image";

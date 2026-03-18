@@ -1,4 +1,3 @@
-export const runtime = "edge";
 import { useRouter } from "next/router";
 import Footer from "./footer/Footer";
 import Header from "./header/Header";

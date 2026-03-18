@@ -1,4 +1,3 @@
-export const runtime = "edge";
 import { NextApiRequest, NextApiResponse } from "next";
 import { FormData } from "@/utils/PropTypes";
 import { generateMailOptions, transporter } from "../../../config/nodemailer";

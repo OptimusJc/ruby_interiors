@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "main": "",
+  "name": "ruby-interiors",
+  "compatibility_date": "2026-03-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "",
+    "binding": "ASSETS"
+  }
+}

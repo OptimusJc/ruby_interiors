@@ -5,14 +5,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:cf": "yarn dlx @cloudflare/next-on-pages@latest",
-    "preview": "yarn dlx wrangler pages dev .vercel/output/static",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "start": "next start",
     "lint": "next lint",
     "postbuild": "next-sitemap"
   },
   "dependencies": {
-    "@cloudflare/next-on-pages": "^1.13.16",
     "@fortawesome/fontawesome-svg-core": "^7.0.1",
     "@fortawesome/free-brands-svg-icons": "^7.0.1",
     "@fortawesome/free-regular-svg-icons": "^7.0.1",
@@ -71,5 +71,9 @@
   },
   "resolutions": {
     "axios": "^1.3.5"
+  },
+  "devDependencies": {
+    "opennextjs-cloudflare": "^1.0.0",
+    "wrangler": "^4.75.0"
   }
 }
