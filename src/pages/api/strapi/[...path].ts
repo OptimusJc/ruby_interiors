@@ -1,3 +1,4 @@
+export const runtime = "edge";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 const STRAPI_BASE = process.env.NEXT_PUBLIC_BASE_URL!;
