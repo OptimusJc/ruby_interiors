@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:cf": "npx @cloudflare/next-on-pages@latest",
+    "build:cf": "yarn dlx @cloudflare/next-on-pages@latest",
+    "preview": "yarn dlx wrangler pages dev .vercel/output/static",
     "start": "next start",
     "lint": "next lint",
     "postbuild": "next-sitemap"
