@@ -2,15 +2,14 @@ import { useRouter } from "next/router";
 import Footer from "./footer/Footer";
 import Header from "./header/Header";
 import Meta from "./Meta";
-import { Poppins } from "next/font/google";
 import { useEffect } from "react";
+// import { Poppins } from "next/font/google";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
+// const poppins = Poppins({
+//   subsets: ["latin"],
+//   weight: ["400", "500", "600", "700"],
+//   variable: "--font-poppins",
+// });
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
@@ -32,11 +31,6 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div>
-      <style jsx-global>
-        {`          html {
-            font-family: ${poppins.style.fontFamily};
-          }`}
-      </style>
       <Meta />
       <Header />
       {children}

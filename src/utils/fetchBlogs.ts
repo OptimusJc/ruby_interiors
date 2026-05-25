@@ -1,9 +1,17 @@
 const fetchBlogs = async () => {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/strapi/product?populate=deep`,
-  );
-  const data = await res.json();
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/strapi/product?populate=deep`,
+    );
+    const data = await res.json();
 
-  return data.data.attributes.products;
+    if (!data?.data?.attributes?.products) {
+      return [];
+    }
+    return data.data.attributes.products;
+  } catch (error) {
+    console.error("Failed to fetch blogs:", error);
+    return [];
+  }
 };
 export default fetchBlogs;
