@@ -28,7 +28,6 @@ const BlogPost = () => {
     .filter((item) => item.id !== Number(router.query.id))
     .slice(0, 4);
   const { title, description, url } = router.query;
-  console.log(url);
 
   return (
     <div>
@@ -44,15 +43,15 @@ const BlogPost = () => {
                 alt="seconday image"
                 width={600}
                 height={600}
-                className="h-60 object-cover lg:w-full lg:max-w-2xl lg:h-96 xl:max-w-3xl"
+                className="object-cover h-60 lg:w-full lg:max-w-2xl lg:h-96 xl:max-w-3xl"
               />
             </div>
             {/* card body */}
             <div className="p-2 lg:max-w-2xl lg:p-4 xl:max-w-3xl xl:p-8 xl:pl-4">
-              <h1 className="text-lg font-bold pb-4 text-maroon-500 lg:text-2xl">
+              <h1 className="pb-4 text-lg font-bold text-maroon-500 lg:text-2xl">
                 {title}
               </h1>
-              <article className="prose text-base">
+              <article className="text-base prose">
                 <ReactMarkdown>{`${description}`}</ReactMarkdown>
               </article>
             </div>
@@ -96,7 +95,7 @@ const BlogPost = () => {
                     key={recomendedBlog.id}
                   >
                     {/* w-40 h-auto md:w-32 lg:w-44 xl:w-48 */}
-                    <div className="hover:shadow-xl hover:shadow-black-200  my-5 md:w-64 lg:w-full lg:max-w-md lg:flex lg:justify-center lg:items-center">
+                    <div className="my-5 hover:shadow-xl hover:shadow-black-200 md:w-64 lg:w-full lg:max-w-md lg:flex lg:justify-center lg:items-center">
                       {/* blog header */}
                       <div>
                         <Image
@@ -105,16 +104,16 @@ const BlogPost = () => {
                           alt="blog post image"
                           width={300}
                           height={300}
-                          className="w-full h-40 object-cover md:h-32 lg:w-60"
+                          className="object-cover w-full h-40 md:h-32 lg:w-60"
                         />
                       </div>
                       {/* blog body */}
                       <div className="px-3 py-4 md:py-2 lg:w-52 xl:w-60 lg:py-1">
-                        <h3 className="text-md text-maroon-500 font-semibold md:text-xs lg:text-sm">
+                        <h3 className="font-semibold text-md text-maroon-500 md:text-xs lg:text-sm">
                           {recomendedBlog.title}
                         </h3>
 
-                        <p className="pt-2 text-xs flex items-center">
+                        <p className="flex items-center pt-2 text-xs">
                           <span className="pr-2">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -131,11 +130,11 @@ const BlogPost = () => {
                               />
                             </svg>
                           </span>
-                          <span className="text-maroon-500 xl:text-sm lowercase">
+                          <span className="lowercase text-maroon-500 xl:text-sm">
                             {formattedDate}
                           </span>
                         </p>
-                        <p className="text-sm py-1 md:text-xs md:h-10 md:overflow-y-hidden lg:text-sm lg:h-12">
+                        <p className="py-1 text-sm md:text-xs md:h-10 md:overflow-y-hidden lg:text-sm lg:h-12">
                           {`${recomendedBlog.description.substring(0, 100)}...`}
                         </p>
                       </div>

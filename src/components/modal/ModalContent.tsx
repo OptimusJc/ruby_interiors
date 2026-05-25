@@ -117,7 +117,6 @@ ${values.message}`;
 
   const onSubmit = async (values: FormValues): Promise<void> => {
     try {
-      console.log(values);
       setIsSubmitting(true);
 
       // Send to WhatsApp instead of email
@@ -139,26 +138,26 @@ ${values.message}`;
 
   const modalContent = show ? (
     <div>
-      <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none ">
-        <div className="relative my-6 mx-auto bg-red-800 text-white-100 w-80 max-w-2xl md:w-full md:max-w-xl lg:max-w-2xl rounded-md border-2 border-black-100">
+      <div className="fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto outline-none focus:outline-none ">
+        <div className="relative max-w-2xl mx-auto my-6 bg-red-800 border-2 rounded-md text-white-100 w-80 md:w-full md:max-w-xl lg:max-w-2xl border-black-100">
           {/*content*/}
-          <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none ">
+          <div className="relative flex flex-col w-full bg-white border-0 rounded-lg shadow-lg outline-none focus:outline-none ">
             {/*header*/}
-            <div className="flex items-start justify-between p-3 border-b border-solid border-slate-200 rounded-t">
+            <div className="flex items-start justify-between p-3 border-b border-solid rounded-t border-slate-200">
               <h4 className="text-base font-semibold">Place Order:</h4>
               <button
-                className="ml-auto bg-transparent border-0 text-black opacity-5 float-right text-3xl leading-none font-semibold outline-none focus:outline-none"
+                className="float-right ml-auto text-3xl font-semibold leading-none text-black bg-transparent border-0 outline-none opacity-5 focus:outline-none"
                 onClick={handleCloseClick}
               >
-                <span className="bg-transparent text-black opacity-5 h-6 w-6 text-2xl block outline-none focus:outline-none">
+                <span className="block w-6 h-6 text-2xl text-black bg-transparent outline-none opacity-5 focus:outline-none">
                   ×
                 </span>
               </button>
             </div>
             {/*body*/}
-            <div className="relative p-4 flex-auto text-sm">
+            <div className="relative flex-auto p-4 text-sm">
               <form
-                className="py-2 md:flex md:flex-col md:justify-center px-2 shadow-md shadow-maroon-200"
+                className="px-2 py-2 shadow-md md:flex md:flex-col md:justify-center shadow-maroon-200"
                 onSubmit={handleSubmit(onSubmit)}
               >
                 <div className="flex flex-col md:flex-row md:justify-evenly lg:justify-around">
@@ -166,7 +165,7 @@ ${values.message}`;
                     <div>
                       <label
                         htmlFor="firstName"
-                        className="block text-sm text-white-200 font-medium"
+                        className="block text-sm font-medium text-white-200"
                       >
                         Full Name
                       </label>
@@ -176,7 +175,7 @@ ${values.message}`;
                           id="fullName"
                           placeholder="Full Name"
                           autoComplete="name"
-                          className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
+                          className="block w-full p-3 text-sm border-red-800 rounded-md shadow-sm focus:ring-red-800 focus:border-red-800 bg-maroon-200 md:p-3 text-black-100"
                           {...register("fullName")}
                         />
 
@@ -191,7 +190,7 @@ ${values.message}`;
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-sm text-white-200 font-medium text-gray-700"
+                        className="block text-sm font-medium text-gray-700 text-white-200"
                       >
                         Email
                       </label>
@@ -201,7 +200,7 @@ ${values.message}`;
                           type="email"
                           placeholder="Email Address"
                           autoComplete="email"
-                          className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
+                          className="block w-full p-3 text-sm border-red-800 rounded-md shadow-sm focus:ring-red-800 focus:border-red-800 bg-maroon-200 md:p-3 text-black-100"
                           {...register("email")}
                         />
 
@@ -216,7 +215,7 @@ ${values.message}`;
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="contact"
-                        className="block text-sm text-white-200 font-medium text-gray-700"
+                        className="block text-sm font-medium text-gray-700 text-white-200"
                       >
                         Phone
                       </label>
@@ -225,7 +224,7 @@ ${values.message}`;
                           type="tel"
                           id="contact"
                           placeholder="Phone Number"
-                          className="shadow-sm focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-3 bg-maroon-200 md:p-3 text-black-100"
+                          className="block w-full p-3 text-sm border-red-800 rounded-md shadow-sm focus:ring-red-800 focus:border-red-800 bg-maroon-200 md:p-3 text-black-100"
                           {...register("contact")}
                         />
 
@@ -241,7 +240,7 @@ ${values.message}`;
                   <div className="sm:col-span-2 md:w-6/12">
                     <label
                       htmlFor="message"
-                      className="block text-sm text-white-200 font-medium text-gray-700"
+                      className="block text-sm font-medium text-gray-700 text-white-200"
                     >
                       Message
                     </label>
@@ -250,7 +249,7 @@ ${values.message}`;
                         id="message"
                         rows={4}
                         placeholder="Enter message"
-                        className="shadow-sm text-black-100 focus:ring-red-800 focus:border-red-800 block w-full text-sm border-red-800 rounded-md p-4 md:mb-8 bg-maroon-200 md:h-72"
+                        className="block w-full p-4 text-sm border-red-800 rounded-md shadow-sm text-black-100 focus:ring-red-800 focus:border-red-800 md:mb-8 bg-maroon-200 md:h-72"
                         {...register("message")}
                       />
 
@@ -265,7 +264,7 @@ ${values.message}`;
                 <div className="md:text-center">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center px-6 py-3 border-2 border-white-200 border-transparent text-sm  font-medium rounded-md shadow-sm text-white-100 bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-800 w-full md:w-72"
+                    className="inline-flex items-center justify-center w-full px-6 py-3 text-sm font-medium bg-red-800 border-2 border-transparent rounded-md shadow-sm border-white-200 text-white-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-800 md:w-72"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? "Opening WhatsApp..." : "Send to WhatsApp"}
@@ -276,7 +275,7 @@ ${values.message}`;
             </div>
 
             {/*footer*/}
-            <div className="flex items-center justify-center md:justify-end p-1 border-t border-solid border-slate-200 rounded-b">
+            <div className="flex items-center justify-center p-1 border-t border-solid rounded-b md:justify-end border-slate-200">
               <button
                 className={` background-transparent font-semibold uppercase px-6 py-3 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150`}
                 type="button"
@@ -288,7 +287,7 @@ ${values.message}`;
           </div>
         </div>
       </div>
-      <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+      <div className="fixed inset-0 z-40 bg-black opacity-25"></div>
     </div>
   ) : null;
 

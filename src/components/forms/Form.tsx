@@ -48,7 +48,6 @@ const Form = ({ title }: { title: string }) => {
 
       // Get token
       const token = await executeRecaptcha("contact_form");
-      console.log(token);
 
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -89,56 +88,41 @@ const Form = ({ title }: { title: string }) => {
   };
 
   return (
-    <section className="bg-gray-50/70 pt-16 lg:px-8">
-      <div className="mx-auto max-w-full">
+    <section className="pt-16 bg-gray-50/70 lg:px-8">
+      <div className="max-w-full mx-auto">
         {/* Card with subtle glassmorphism + soft shadow */}
-        <div
-          className="
-        bg-white/70 
-        backdrop-blur-lg 
-        rounded-3xl 
-        shadow-xl 
-        shadow-teal-900/10 
-        overflow-hidden 
-        border border-white/30
-        grid 
-        lg:grid-cols-2 
-        gap-6
-        p-4 
-        sm:p-10 
-      "
-        >
+        <div className="grid gap-6 p-4 overflow-hidden border shadow-xl  bg-white/70 backdrop-blur-lg rounded-3xl shadow-teal-900/10 border-white/30 lg:grid-cols-2 sm:p-10">
           {/* LEFT SIDE - Information */}
           <div className="flex flex-col justify-center space-y-7 lg:space-y-4">
-            <h2 className="text-3xl sm:text-4xl lg:text-4xl font-semibold text-gray-900 tracking-tight">
+            <h2 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl lg:text-4xl">
               Request a Consultation
             </h2>
 
-            <p className="text-base text-gray-700 leading-relaxed">
+            <p className="text-base leading-relaxed text-gray-700">
               Let’s transform your space into something exceptional. Our
               interior design team will help you select the perfect:
             </p>
 
             <ul className="space-y-4 text-gray-700 text-[14px]">
               <li className="flex items-start">
-                <span className="text-teal-600 font-bold mr-3 mt-1">✔</span>
+                <span className="mt-1 mr-3 font-bold text-teal-600">✔</span>
                 Premium window blinds & films
               </li>
               <li className="flex items-start">
-                <span className="text-teal-600 font-bold mr-3 mt-1">✔</span>
+                <span className="mt-1 mr-3 font-bold text-teal-600">✔</span>
                 Custom wall murals & wallpapers
               </li>
               <li className="flex items-start">
-                <span className="text-teal-600 font-bold mr-3 mt-1">✔</span>
+                <span className="mt-1 mr-3 font-bold text-teal-600">✔</span>
                 Luxury carpets & flooring solutions
               </li>
               <li className="flex items-start">
-                <span className="text-teal-600 font-bold mr-3 mt-1">✔</span>
+                <span className="mt-1 mr-3 font-bold text-teal-600">✔</span>
                 Tailored interior styling advice
               </li>
             </ul>
 
-            <p className="text-gray-700 leading-relaxed">
+            <p className="leading-relaxed text-gray-700">
               Tell us about your project and we’ll provide a tailored quote
               based on your space, style, and budget.
             </p>
@@ -151,7 +135,7 @@ const Form = ({ title }: { title: string }) => {
             className="space-y-6"
           >
             {/* Name fields */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="firstName"
@@ -200,7 +184,7 @@ const Form = ({ title }: { title: string }) => {
             </div>
 
             {/* Email + Phone */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="email"
@@ -315,7 +299,7 @@ const Form = ({ title }: { title: string }) => {
                 {isSubmitting ? (
                   <>
                     <svg
-                      className="animate-spin h-5 w-5 mr-2 text-white"
+                      className="w-5 h-5 mr-2 text-white animate-spin"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -382,7 +366,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             error ? "ring-red-500 border border-red-500" : "focus:ring-teal-600"
           }`}
         />
-        {error && <p className="text-sm text-red-600 mt-1">{error}</p>}
+        {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
       </div>
     );
   },
