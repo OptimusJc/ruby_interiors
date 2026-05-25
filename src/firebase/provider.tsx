@@ -124,6 +124,8 @@ export function useMemoFirebase<T>(
   factory: () => T,
   deps: DependencyList,
 ): T | MemoFirebase<T> {
+  // The caller owns the dependency list for this wrapper.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const memoized = useMemo(factory, deps);
 
   if (typeof memoized !== "object" || memoized === null) return memoized;

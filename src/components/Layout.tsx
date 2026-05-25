@@ -31,7 +31,12 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   }, [router.events]);
 
   return (
-    <div className={poppins.className}>
+    <div>
+      <style jsx-global>
+        {`          html {
+            font-family: ${poppins.style.fontFamily};
+          }`}
+      </style>
       <Meta />
       <Header />
       {children}
