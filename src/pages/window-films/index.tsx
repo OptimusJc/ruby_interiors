@@ -30,17 +30,11 @@ const WindowFilms: React.FC = () => {
 
   const state = useWindowFilmsState();
 
-  // Memoize the SWR key to prevent unnecessary refetches
-  const swrKey = useMemo(
-    () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchWindowFilms}`,
-    [],
-  );
-
   const {
     data: products,
     isLoading,
     error,
-  } = useSWR(swrKey, useFetcher, {
+  } = useSWR(Requests.fetchWindowFilms, useFetcher, {
     revalidateOnFocus: false,
     revalidateOnReconnect: true,
     dedupingInterval: 60000, // 1 minute
@@ -189,7 +183,7 @@ const WindowFilms: React.FC = () => {
       <Breadcrumb route={router.route} subcategory={currentSlug} />
       <div className="container text-sm">
         <nav className="mb-6">
-          <ul className="flex flex-wrap justify-evenly h-24 mt-2 lg:justify-start">
+          <ul className="flex flex-wrap h-24 mt-2 justify-evenly lg:justify-start">
             {products.map((product: any) => {
               const slug = createSlug(product.attributes.subCategory);
               return (
@@ -216,7 +210,7 @@ const WindowFilms: React.FC = () => {
                   displayedProduct.image?.data?.attributes?.name ||
                   "Window film"
                 }
-                className="md:w-full md:object-cover md:object-center rounded-lg shadow-lg"
+                className="rounded-lg shadow-lg md:w-full md:object-cover md:object-center"
               />
               <p className="py-4 text-gray-600">
                 <span className="font-bold text-gray-900">Item Code: </span>
@@ -225,11 +219,11 @@ const WindowFilms: React.FC = () => {
             </div>
 
             <div className="p-4 lg:pl-6 md:max-w-xl lg:w-1/2">
-              <h1 className="text-2xl font-bold mb-4 capitalize text-gray-900">
+              <h1 className="mb-4 text-2xl font-bold text-gray-900 capitalize">
                 {displayedProduct.title}
               </h1>
 
-              <article className="prose prose-sm max-w-none mb-6">
+              <article className="mb-6 prose-sm prose max-w-none">
                 <ReactMarkdown>
                   {displayedProduct.productDescription || ""}
                 </ReactMarkdown>
@@ -237,10 +231,10 @@ const WindowFilms: React.FC = () => {
 
               {displayedProduct.functionTitle && (
                 <>
-                  <h2 className="font-bold text-lg pt-5 pb-3 capitalize text-gray-900">
+                  <h2 className="pt-5 pb-3 text-lg font-bold text-gray-900 capitalize">
                     {displayedProduct.functionTitle}
                   </h2>
-                  <article className="prose prose-sm max-w-none">
+                  <article className="prose-sm prose max-w-none">
                     <ReactMarkdown>
                       {displayedProduct.functionDescription || ""}
                     </ReactMarkdown>
@@ -250,9 +244,9 @@ const WindowFilms: React.FC = () => {
             </div>
           </section>
 
-          <section className="pb-12 pt-6">
-            <div className="p-6 rounded-lg bg-red-300">
-              <div className="flex justify-between items-center mb-4">
+          <section className="pt-6 pb-12">
+            <div className="p-6 bg-red-300 rounded-lg">
+              <div className="flex items-center justify-between mb-4">
                 <span className="font-semibold text-gray-700">
                   Price per Meter
                 </span>
@@ -261,17 +255,17 @@ const WindowFilms: React.FC = () => {
                 </span>
               </div>
 
-              <div className="flex justify-between items-center mb-6">
+              <div className="flex items-center justify-between mb-6">
                 <span className="font-semibold text-gray-700">Total</span>
                 <span className="text-2xl font-bold text-maroon-600">
                   KSh {totalPrice.toLocaleString()}
                 </span>
               </div>
 
-              <div className="flex justify-between items-center">
-                <div className="flex items-center bg-white rounded-lg border">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center bg-white border rounded-lg">
                   <button
-                    className="px-4 py-2 text-maroon-600 hover:bg-maroon-50 rounded-l-lg transition-colors"
+                    className="px-4 py-2 transition-colors rounded-l-lg text-maroon-600 hover:bg-maroon-50"
                     onClick={handleDecrement}
                     disabled={state.count <= 1}
                     aria-label="Decrease quantity"
@@ -282,7 +276,7 @@ const WindowFilms: React.FC = () => {
                     {state.count}
                   </span>
                   <button
-                    className="px-4 py-2 text-maroon-600 hover:bg-maroon-50 rounded-r-lg transition-colors"
+                    className="px-4 py-2 transition-colors rounded-r-lg text-maroon-600 hover:bg-maroon-50"
                     onClick={handleIncrement}
                     aria-label="Increase quantity"
                   >
@@ -291,7 +285,7 @@ const WindowFilms: React.FC = () => {
                 </div>
 
                 <button
-                  className="bg-red-800 hover:bg-red-900 text-white-100 rounded-lg px-6 py-3 font-semibold capitalize transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                  className="px-6 py-3 font-semibold capitalize transition-colors bg-red-800 rounded-lg hover:bg-red-900 text-white-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
                   onClick={handlePlaceOrder}
                 >
                   Place Order
@@ -302,7 +296,7 @@ const WindowFilms: React.FC = () => {
 
           {otherProducts.length > 0 && (
             <section className="mb-12" aria-label="Related products">
-              <h2 className="text-xl font-bold mb-4 text-gray-900">
+              <h2 className="mb-4 text-xl font-bold text-gray-900">
                 Related Products
               </h2>
               <Carousel
@@ -312,7 +306,7 @@ const WindowFilms: React.FC = () => {
                 itemClass="px-2"
                 responsive={RESPONSIVE_CONFIG}
                 keyBoardControl
-                className="bg-gray-200 py-4"
+                className="py-4 bg-gray-200"
               >
                 {chunkArray(otherProducts, 2).map((chunk, idx) => (
                   <div key={idx} className="grid grid-rows-2 gap-4">
