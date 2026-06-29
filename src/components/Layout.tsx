@@ -3,13 +3,13 @@ import Footer from "./footer/Footer";
 import Header from "./header/Header";
 import Meta from "./Meta";
 import { useEffect } from "react";
-// import { Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 
-// const poppins = Poppins({
-//   subsets: ["latin"],
-//   weight: ["400", "500", "600", "700"],
-//   variable: "--font-poppins",
-// });
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+});
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
@@ -30,7 +30,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   }, [router.events]);
 
   return (
-    <div>
+    <div className={poppins.className}>
       <Meta />
       <Header />
       {children}
