@@ -22,14 +22,7 @@ import useWindowFilmsState from "@/hooks/useWindowFilmsState";
 import ProductButton from "@/components/ProductButton";
 import CarouselItem from "@/components/CarouselItem";
 import { chunkArray } from "../../utils/utilFunctions";
-
-const LoadingSpinner = memo(() => (
-  <div className="flex justify-center items-center min-h-[200px]">
-    <ClapSpinner size={30} frontColor="#9b1c21" />
-  </div>
-));
-
-LoadingSpinner.displayName = "LoadingSpinner";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
 const ErrorMessage = memo(({ message }: { message: string }) => (
   <div className="text-maroon-500 text-lg font-semibold text-center p-8">
