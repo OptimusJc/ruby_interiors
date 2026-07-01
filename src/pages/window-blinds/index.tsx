@@ -196,7 +196,7 @@ const WindowBlinds: React.FC = () => {
   }
 
   if (!products || products.length === 0) {
-    return <ErrorMessage message="No window blinds available at the moment." />;
+    return <ErrorMessage message="window blinds" />;
   }
 
   if (!displayedProduct) {

@@ -205,9 +205,7 @@ const Wallpapers: React.FC = () => {
   }
 
   if (!products || products.length === 0) {
-    return (
-      <ErrorMessage message="No contact papers available at the moment." />
-    );
+    return <ErrorMessage message="wallpapers" />;
   }
 
   if (!displayedProduct || !currentImage) {

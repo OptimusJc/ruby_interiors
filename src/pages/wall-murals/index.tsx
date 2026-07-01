@@ -209,9 +209,7 @@ const WallMurals: React.FC = () => {
   }
 
   if (!products || products.length === 0) {
-    return (
-      <ErrorMessage message="No contact papers available at the moment." />
-    );
+    return <ErrorMessage message="wall murals" />;
   }
 
   if (!displayedProduct || !currentImage) {

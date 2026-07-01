@@ -41,6 +41,9 @@ const Requests = {
   fetchFlutedPanels: strapiProxy(
     "/api/categories?[filters][parents][subCategory][$eq]=fluted panels&populate=deep",
   ),
+  fetchFlatBoards: strapiProxy(
+    "/api/categories?[filters][parents][subCategory][$eq]=flatboards&populate=deep",
+  ),
 };
 
 export default Requests;

@@ -163,7 +163,7 @@ const WindowFilms: React.FC = () => {
   }
 
   if (!products || products.length === 0) {
-    return <ErrorMessage message="No window films available at the moment." />;
+    return <ErrorMessage message="window films" />;
   }
 
   if (!displayedProduct) {

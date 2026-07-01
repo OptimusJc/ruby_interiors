@@ -205,7 +205,7 @@ const FlutedPanels: React.FC = () => {
   }
 
   if (!products || products.length === 0) {
-    return <ErrorMessage message="No fluted panels available at the moment." />;
+    return <ErrorMessage message="fluted panels" />;
   }
 
   if (!displayedProduct) {

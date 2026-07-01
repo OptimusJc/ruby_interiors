@@ -15,6 +15,7 @@ const Header = () => {
       { path: "/wall-murals", label: "Wall Murals" },
       { path: "/fluted-panels", label: "Fluted-Panels" },
       { path: "/contact-paper", label: "Contact Paper" },
+      { path: "/flatboards", label: "Flatboards" },
     ],
     windowTreatment: [
       { path: "/window-blinds", label: "Window Blinds" },
