@@ -68,9 +68,12 @@ const FlutedPanels: React.FC = () => {
 
   // Memoize the SWR key to prevent unnecessary refetches
   const swrKey = useMemo(
-    () => `${process.env.NEXT_PUBLIC_BASE_URL}${Requests.fetchFlutedPanels}`,
+    () =>
+      `${Requests.fetchFlutedPanels}`,
     [],
   );
+
+  console.log(swrKey);
 
   const {
     data: products,
@@ -81,6 +84,8 @@ const FlutedPanels: React.FC = () => {
     revalidateOnReconnect: true,
     dedupingInterval: 60000, // 1 minute
   });
+
+  console.log(products);
 
   // Get current subcategory from URL (fixed the parameter name)
   const currentSlug = useMemo(
