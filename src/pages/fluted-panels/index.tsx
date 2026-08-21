@@ -73,8 +73,6 @@ const FlutedPanels: React.FC = () => {
     [],
   );
 
-  console.log(swrKey);
-
   const {
     data: products,
     isLoading,
@@ -84,8 +82,6 @@ const FlutedPanels: React.FC = () => {
     revalidateOnReconnect: true,
     dedupingInterval: 60000, // 1 minute
   });
-
-  console.log(products);
 
   // Get current subcategory from URL (fixed the parameter name)
   const currentSlug = useMemo(
