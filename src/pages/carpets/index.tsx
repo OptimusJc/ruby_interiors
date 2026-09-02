@@ -175,9 +175,9 @@ const Carpets: React.FC = () => {
   return (
     <div>
       <Meta
-        title="Turf & Grass Carpets Kenya | Durable, Low-Maintenance Green – Ruby Interiors"
-        description="Explore realistic turf & grass carpets in Kenya—UV-resistant, easy-to-clean, pet-friendly, 10–50 mm options. Fast delivery across Nairobi & beyond."
-        keywords="'Turf grass carpets Kenya', 'Artificial grass carpet Kenya', 'Turf carpet Nairobi', 'Grass carpet installation Kenya', 'Synthetic grass Kenya', 'Balcony grass carpet Kenya', '50mm turf carpet Kenya'"
+        title="Carpets & Flooring in Kenya | Wall-to-Wall, Carpet Tiles & Turf | Ruby Interiors"
+        description="Buy high-quality wall-to-wall carpets, carpet tiles, vinyl flooring, and artificial grass in Nairobi, Kenya. Visit our Paramount Plaza shop or request a site visit. Contact us today for site measurements!"
+        keywords="'Artificial grass price per square meter kenya', '25mm 35mm turf grass carpets kenya', 'grass carpet installation cost per sqm nairobi', 'artificial grass carpet shop nairobi cbd', 'gym floor grass carpet kenya', 'outdoor turf grass for restaurants & bars nairobi'"
       />
       <Breadcrumb route={router.route} subcategory={currentSlug} />
 
