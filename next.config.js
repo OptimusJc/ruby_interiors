@@ -1,18 +1,20 @@
 /** @type {import('next').NextConfig} */
+
+// Allow next/image to load uploads served by the Strapi backend (any host/port).
+const strapiImagePatterns = (() => {
+  try {
+    const { protocol, hostname, port } = new URL(
+      process.env.NEXT_PUBLIC_BASE_URL || "",
+    );
+    return [{ protocol: protocol.replace(":", ""), hostname, port }];
+  } catch {
+    return [];
+  }
+})();
+
 const nextConfig = {
   async headers() {
     return [
-      {
-        // Cache API proxy responses at the CDN edge for 10 min;
-        // serve stale for 1 extra minute while the CDN revalidates.
-        source: "/api/strapi/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, s-maxage=600, stale-while-revalidate=60",
-          },
-        ],
-      },
       {
         // Next.js static chunks are content-hashed → safe to cache forever.
         source: "/_next/static/:path*",
@@ -37,6 +39,7 @@ const nextConfig = {
   },
   images: {
     remotePatterns: [
+      ...strapiImagePatterns,
       {
         protocol: "https",
         hostname: "res.cloudinary.com",

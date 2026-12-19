@@ -4,24 +4,25 @@ import Link from "next/link";
 import logo from "../../../public/ruby_logo.webp";
 import Button from "../button/Button";
 import Socials from "../Socials";
+import HeaderSearch from "./HeaderSearch";
+import { DesktopProductsMenu, MobileProductsMenu } from "./ProductsMenu";
+
+const navLink =
+  "text-gray-700 hover:text-red-700 font-medium transition-colors";
+const mobileLink =
+  "block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Desktop (hover) and mobile (tap) menus have their own state so they can't
+  // open each other.
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
-  const productCategories = {
-    wallCoverings: [
-      { path: "/wallpapers", label: "Wallpapers" },
-      { path: "/wall-murals", label: "Wall Murals" },
-      { path: "/fluted-panels", label: "Fluted-Panels" },
-      { path: "/contact-paper", label: "Contact Paper" },
-      { path: "/flatboards", label: "Flatboards" },
-    ],
-    windowTreatment: [
-      { path: "/window-blinds", label: "Window Blinds" },
-      { path: "/window-films", label: "Window Films" },
-    ],
-    flooring: [{ path: "/carpets", label: "Carpets" }],
+  const closeAll = () => {
+    setProductsDropdownOpen(false);
+    setMobileProductsOpen(false);
+    setMobileMenuOpen(false);
   };
 
   return (
@@ -70,10 +71,7 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
-            <Link
-              href="/"
-              className="text-gray-700 hover:text-red-700 font-medium transition-colors"
-            >
+            <Link href="/" className={navLink}>
               Home
             </Link>
 
@@ -83,7 +81,13 @@ const Header = () => {
               onMouseEnter={() => setProductsDropdownOpen(true)}
               onMouseLeave={() => setProductsDropdownOpen(false)}
             >
-              <button className="flex items-center gap-1 text-gray-700 hover:text-red-700 font-medium transition-colors">
+              <button
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={productsDropdownOpen}
+                onClick={() => setProductsDropdownOpen((open) => !open)}
+                className="flex items-center gap-1 text-gray-700 hover:text-red-700 font-medium transition-colors"
+              >
                 Products
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -103,135 +107,31 @@ const Header = () => {
                 </svg>
               </button>
 
-              {/* Dropdown Menu */}
               {productsDropdownOpen && (
-                <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-4 w-[650px] bg-gradient-to-br from-gray-50 to-orange-50 rounded-xl shadow-2xl border border-gray-200 p-8 z-50 before:content-[''] before:absolute before:-top-4 before:left-0 before:right-0 before:h-4">
-                  <div className="grid grid-cols-2 gap-10">
-                    {/* Wall Coverings */}
-                    <div>
-                      <h3 className="text-red-700 font-bold text-base mb-5 pb-2 border-b-2 border-red-100">
-                        Wall Coverings
-                      </h3>
-                      <div className="space-y-1">
-                        {productCategories.wallCoverings.map(
-                          ({ path, label }) => (
-                            <Link
-                              key={path}
-                              href={path}
-                              className="flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-md transition-all duration-200 group/item"
-                            >
-                              <span className="text-gray-700 group-hover/item:text-red-700 text-sm font-medium">
-                                {label}
-                              </span>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                strokeWidth={2}
-                                stroke="currentColor"
-                                className="w-5 h-5 text-gray-400 group-hover/item:text-red-700 group-hover/item:translate-x-1 transition-all"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
-                                />
-                              </svg>
-                            </Link>
-                          ),
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Window Treatment */}
-                    <div>
-                      <h3 className="text-red-700 font-bold text-base mb-5 pb-2 border-b-2 border-red-100">
-                        Window Treatment
-                      </h3>
-                      <div className="space-y-1">
-                        {productCategories.windowTreatment.map(
-                          ({ path, label }) => (
-                            <Link
-                              key={path}
-                              href={path}
-                              className="flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-md transition-all duration-200 group/item"
-                            >
-                              <span className="text-gray-700 group-hover/item:text-red-700 text-sm font-medium">
-                                {label}
-                              </span>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                strokeWidth={2}
-                                stroke="currentColor"
-                                className="w-5 h-5 text-gray-400 group-hover/item:text-red-700 group-hover/item:translate-x-1 transition-all"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  d="M8.25 4.5l7.5 7.5-7.5 7.5"
-                                />
-                              </svg>
-                            </Link>
-                          ),
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Floor Coverings */}
-                    <div>
-                      <h3 className="text-red-700 font-bold text-base mb-5 pb-2 border-b-2 border-red-100">
-                        Flooring
-                      </h3>
-                      <div className="space-y-1">
-                        {productCategories.flooring.map(({ path, label }) => (
-                          <Link
-                            key={path}
-                            href={path}
-                            className="flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-md transition-all duration-200 group/item"
-                          >
-                            <span className="text-gray-700 group-hover/item:text-red-700 text-sm font-medium">
-                              {label}
-                            </span>
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              strokeWidth={2}
-                              stroke="currentColor"
-                              className="w-5 h-5 text-gray-400 group-hover/item:text-red-700 group-hover/item:translate-x-1 transition-all"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M8.25 4.5l7.5 7.5-7.5 7.5"
-                              />
-                            </svg>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <DesktopProductsMenu
+                  onNavigate={() => setProductsDropdownOpen(false)}
+                />
               )}
             </div>
-            <Link
-              href="/catalogue"
-              className="text-gray-700 hover:text-red-700 font-medium transition-colors"
-            >
+
+            <Link href="/catalogue" className={navLink}>
               Ruby Catalogue
             </Link>
-            <Link
-              href="/contact"
-              className="text-gray-700 hover:text-red-700 font-medium transition-colors"
-            >
+            <Link href="/portfolio" className={navLink}>
+              Portfolio
+            </Link>
+            <Link href="/blogs" className={navLink}>
+              Blog
+            </Link>
+            <Link href="/contact" className={navLink}>
               Contact
             </Link>
           </nav>
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-4">
+            <HeaderSearch className="hidden xl:block w-48" />
+
             {/* Request Quote Button */}
             <Button
               url="/quotes"
@@ -244,6 +144,7 @@ const Header = () => {
               className="lg:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -266,13 +167,10 @@ const Header = () => {
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <nav className="lg:hidden mt-4 pb-4 border-t pt-4">
+            <HeaderSearch className="mb-3 px-4" onSubmit={closeAll} />
             <ul className="space-y-2">
               <li>
-                <Link
-                  href="/"
-                  className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
+                <Link href="/" className={mobileLink} onClick={closeAll}>
                   Home
                 </Link>
               </li>
@@ -280,8 +178,10 @@ const Header = () => {
               {/* Mobile Products Section */}
               <li>
                 <button
+                  type="button"
+                  aria-expanded={mobileProductsOpen}
                   className="w-full text-left px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors flex justify-between items-center"
-                  onClick={() => setProductsDropdownOpen(!productsDropdownOpen)}
+                  onClick={() => setMobileProductsOpen((open) => !open)}
                 >
                   Products
                   <svg
@@ -291,7 +191,7 @@ const Header = () => {
                     strokeWidth={2}
                     stroke="currentColor"
                     className={`w-4 h-4 transition-transform ${
-                      productsDropdownOpen ? "rotate-180" : ""
+                      mobileProductsOpen ? "rotate-180" : ""
                     }`}
                   >
                     <path
@@ -302,69 +202,31 @@ const Header = () => {
                   </svg>
                 </button>
 
-                {productsDropdownOpen && (
-                  <div className="mt-2 ml-4 space-y-1">
-                    <p className="text-xs font-semibold text-red-700 px-4 py-2">
-                      Wall Coverings
-                    </p>
-                    {productCategories.wallCoverings.map(({ path, label }) => (
-                      <Link
-                        key={path}
-                        href={path}
-                        className="block px-4 py-2 text-sm text-gray-600 hover:bg-red-50 hover:text-red-700 rounded-md"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        {label}
-                      </Link>
-                    ))}
-
-                    <p className="text-xs font-semibold text-red-700 px-4 py-2 mt-3">
-                      Window Treatment
-                    </p>
-                    {productCategories.windowTreatment.map(
-                      ({ path, label }) => (
-                        <Link
-                          key={path}
-                          href={path}
-                          className="block px-4 py-2 text-sm text-gray-600 hover:bg-red-50 hover:text-red-700 rounded-md"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          {label}
-                        </Link>
-                      ),
-                    )}
-                    <p className="text-xs font-semibold text-red-700 px-4 py-2 mt-3">
-                      Flooring
-                    </p>
-                    {productCategories.flooring.map(({ path, label }) => (
-                      <Link
-                        key={path}
-                        href={path}
-                        className="block px-4 py-2 text-sm text-gray-600 hover:bg-red-50 hover:text-red-700 rounded-md"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        {label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                {mobileProductsOpen && <MobileProductsMenu onNavigate={closeAll} />}
               </li>
               <li>
-                <Link
-                  href="/catalogue"
-                  className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
+                <Link href="/catalogue" className={mobileLink} onClick={closeAll}>
                   Catalogue
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contact"
-                  className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
+                <Link href="/portfolio" className={mobileLink} onClick={closeAll}>
+                  Portfolio
+                </Link>
+              </li>
+              <li>
+                <Link href="/blogs" className={mobileLink} onClick={closeAll}>
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className={mobileLink} onClick={closeAll}>
                   Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/quotes" className={mobileLink} onClick={closeAll}>
+                  Request Quote
                 </Link>
               </li>
             </ul>

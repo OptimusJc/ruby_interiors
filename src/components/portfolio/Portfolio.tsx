@@ -1,58 +1,79 @@
-import { PortfolioType } from "../../utils/PropTypes";
 import Image from "next/image";
-import { Suspense } from "react";
-import Loading from "../loading/Loading";
+import Link from "next/link";
 import useSWR from "swr";
+import LoadingSpinner from "../LoadingSpinner";
+import Requests from "@/utils/Requests";
+import { mediaUrl, strapiFetcher } from "@/utils/strapi";
+import type { Portfolio as PortfolioItem, StrapiList } from "@/types/strapi";
 
-const fetcher = async () => {
-  const res = await fetch(
-    "https://ruby-app-5zy29.ondigitalocean.app/api/portfolio?populate=deep",
+export const PORTFOLIO_FALLBACK_IMAGE = "/desktop_hero.webp";
+
+export function PortfolioCard({
+  project,
+  priority = false,
+}: {
+  project: PortfolioItem;
+  priority?: boolean;
+}) {
+  const url = mediaUrl(project.image, "medium") ?? PORTFOLIO_FALLBACK_IMAGE;
+
+  return (
+    <Link
+      href={`/portfolio/${project.documentId}`}
+      className="group relative my-4 flex items-center justify-center overflow-hidden md:w-56 lg:w-80 xl:w-96"
+    >
+      <Image
+        src={url}
+        alt={project.image?.alternativeText || project.title}
+        width={400}
+        height={300}
+        priority={priority}
+        className="h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105 md:h-36 lg:h-64"
+      />
+      <span className="absolute inset-0 bg-black-100 opacity-40 transition-opacity group-hover:opacity-50" />
+      <h4 className="absolute px-4 text-center text-base font-bold text-white-100 xl:text-xl">
+        {project.title}
+      </h4>
+    </Link>
   );
-  const data = await res.json();
-  return data.data.attributes.portfolioItem;
-};
+}
 
+const HOME_LIMIT = 6;
+
+/** Home-page strip of the latest projects. */
 const Portfolio = () => {
-  const { data: portfolios, error } = useSWR("/portfolios", fetcher, {
-    fallbackData: [],
-  });
+  const { data, error, isLoading } = useSWR<StrapiList<PortfolioItem>>(
+    Requests.fetchPortfolios,
+    strapiFetcher,
+  );
+  const projects = (data?.data ?? []).slice(0, HOME_LIMIT);
+
+  if (error) {
+    return (
+      <div className="text-maroon-500 text-lg font-semibold text-center">
+        <p>Error loading portfolios.</p>
+      </div>
+    );
+  }
+
+  if (isLoading && !data) return <LoadingSpinner />;
+  if (projects.length === 0) return null;
 
   return (
     <div>
-      {error ? (
-        <div className="text-maroon-500 text-lg font-semibold text-center">
-          <p>Error loading portfolios.</p>
-        </div>
-      ) : (
-        <div className="pb-8 md:flex md:flex-wrap md:justify-around">
-          {portfolios.map((portfolio: any) => (
-            <div key={portfolio.id}>
-              <Suspense fallback={<Loading content="Loading portfolios..." />}>
-                <div className="relative flex justify-center items-center my-4 md:w-56 lg:w-80 xl:w-96 md:text-xs lg:text-sm">
-                  {/* card head  */}
-                  <span className="absolute top-0 right-0 left-0 bottom-0 bg-black-100 opacity-50"></span>
-                  <Image
-                    src={portfolio.image.data?.attributes?.url}
-                    className="h-56 md:h-36 lg:h-64"
-                    alt={portfolio.image.data?.attributes?.name}
-                    width={400}
-                    height={300}
-                    priority
-                  />
-
-                  {/* card body */}
-                  <div className="absolute text-center w-64 text-white-100 md:w-56 xl:w-64">
-                    <h4 className="font-bold text-base xl:text-xl">
-                      {portfolio.title}
-                    </h4>
-                    <p className="text-sm py-3">{portfolio.description}</p>
-                  </div>
-                </div>
-              </Suspense>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="pb-4 md:flex md:flex-wrap md:justify-around">
+        {projects.map((project, index) => (
+          <PortfolioCard key={project.documentId} project={project} priority={index < 3} />
+        ))}
+      </div>
+      <div className="pb-8 text-center">
+        <Link
+          href="/portfolio"
+          className="font-medium capitalize rounded-sm p-3 text-sm bg-maroon-500 text-white-100"
+        >
+          View all projects
+        </Link>
+      </div>
     </div>
   );
 };

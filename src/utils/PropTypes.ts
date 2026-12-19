@@ -82,5 +82,7 @@ export type FormData = {
   email: string;
   message: string;
   token?: string; // reCAPTCHA token
+  preferredContact?: "phone" | "whatsapp" | "email";
+  website?: string; // honeypot, left empty by real visitors
 };
 

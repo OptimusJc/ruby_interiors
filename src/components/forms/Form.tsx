@@ -5,6 +5,8 @@ import { ToastContainer, toast } from "react-toastify";
 
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { FormData } from "@/utils/PropTypes";
+import Requests from "@/utils/Requests";
+import type { InquiryItem } from "@/types/strapi";
 
 const schema = yup.object().shape({
   firstName: yup
@@ -29,7 +31,17 @@ const schema = yup.object().shape({
     .min(10, "Message must be at least 10 characters"),
 });
 
-const Form = ({ title }: { title: string }) => {
+type FormProps = {
+  title: string;
+  /**
+   * When provided, the form submits a quote request to the inquiries API with
+   * these line items (may be empty). Without it, it sends the contact email.
+   */
+  quoteItems?: InquiryItem[];
+};
+
+const Form = ({ title, quoteItems }: FormProps) => {
+  const isQuote = quoteItems !== undefined;
   const { executeRecaptcha } = useGoogleReCaptcha();
 
   const {
@@ -49,13 +61,32 @@ const Form = ({ title }: { title: string }) => {
       // Get token
       const token = await executeRecaptcha("contact_form");
 
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ ...data, token }),
-      });
+      const response = isQuote
+        ? await fetch(Requests.createInquiry, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              token,
+              data: {
+                type: "quote",
+                customerName: `${data.firstName} ${data.lastName}`.trim(),
+                phone: data.contact,
+                email: data.email,
+                preferredContact: data.preferredContact || "whatsapp",
+                message: data.message,
+                items: quoteItems,
+                // Honeypot: only bots fill this in.
+                ...(data.website ? { website: data.website } : {}),
+              },
+            }),
+          })
+        : await fetch("/api/contact", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ ...data, token }),
+          });
 
       const results = await response.json();
 
@@ -237,6 +268,40 @@ const Form = ({ title }: { title: string }) => {
                 />
               </div>
             </div>
+
+            {isQuote && (
+              <>
+                <div>
+                  <label
+                    htmlFor="preferredContact"
+                    className="block text-sm font-medium text-gray-700 mb-1.5"
+                  >
+                    How should we reach you?
+                  </label>
+                  <select
+                    id="preferredContact"
+                    defaultValue="whatsapp"
+                    {...register("preferredContact")}
+                    className="w-full rounded-full border-gray-300 bg-white/70 px-5 py-3 text-[14px] shadow-sm focus:border-teal-500 focus:ring-teal-500/30"
+                  >
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="phone">Phone call</option>
+                    <option value="email">Email</option>
+                  </select>
+                </div>
+                {/* Honeypot field: hidden from people, tempting to bots */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input
+                    id="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    {...register("website")}
+                  />
+                </div>
+              </>
+            )}
 
             {/* Message */}
             <div>

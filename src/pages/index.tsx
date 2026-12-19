@@ -5,7 +5,7 @@ import Link from "next/link";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 
-import { productServices, clients } from "../utils/imageUtils";
+import { clients } from "../utils/imageUtils";
 
 // component imports
 const Hero = dynamic(() => import("../components/hero/Hero"));
@@ -14,10 +14,15 @@ const Testimonial = dynamic(
 );
 const Blog = dynamic(() => import("../components/blog/Blog"));
 const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
-const Product = dynamic(() => import("../components/product/Product"));
+const ProductTypes = dynamic(
+  () => import("../components/product/ProductTypes"),
+);
+const FeaturedProducts = dynamic(
+  () => import("../components/product/FeaturedProducts"),
+);
 
 import { Suspense } from "react";
-import { Service, Testimony } from "../utils/PropTypes";
+import { Testimony } from "../utils/PropTypes";
 import testimonies from "../components/testimonial/reviews.json";
 import Loading from "@/components/loading/Loading";
 import fetchBlogs from "@/utils/fetchBlogs";
@@ -46,9 +51,7 @@ const Home = ({
   heroBackgroundImage,
   heroImage,
 }: InferGetStaticPropsType<typeof getStaticProps>) => {
-  const { data: blogs, error } = useSWR("/", fetchBlogs, {
-    fallbackData: [],
-  });
+  const { data: blogs = [], error } = useSWR("latest-blog-posts", fetchBlogs);
 
   return (
     <>
@@ -84,19 +87,13 @@ const Home = ({
             </h3>
 
             <div className="md:flex md:flex-wrap md:justify-around">
-              {/* card  */}
-              {productServices.map((service: Service) => (
-                <Product
-                  key={service.title}
-                  href={service.href}
-                  url={service.url}
-                  description={service.description}
-                  title={service.title}
-                />
-              ))}
+              {/* one card per product type (categories API) */}
+              <ProductTypes />
             </div>
           </div>
         </div>
+        {/* featured products */}
+        <FeaturedProducts />
         {/* portfolio section */}
         <div className="relative w-full flex items-center justify-center py-12">
           <Image
@@ -265,14 +262,14 @@ const Home = ({
             <div>
               <h3 className="font-bold text-4xl pb-6 lg:text-5xl">Our Blogs</h3>
               <Link
-                href="blogs"
+                href="/blogs"
                 className="capitalize text-maroon-500 border-b-2 border-maroon-500"
               >
                 View all blogs
               </Link>
 
               <div className="mt-6">
-                {error ? (
+                {blogs.length === 0 && !error ? null : error ? (
                   <div className="text-maroon-500 text-lg font-semibold text-center">
                     Error loading blogs.
                   </div>
@@ -295,14 +292,14 @@ const Home = ({
                     dotListClass="custom-dot-list-style"
                     itemClass="carousel-item-padding-40-px"
                   >
-                    {blogs.map((blog: any) => (
+                    {blogs.map((blog) => (
                       <div key={blog.id}>
                         <Suspense fallback={<Loading content="blogs" />}>
                           <Blog
                             title={blog.title}
-                            id={blog.id}
+                            slug={blog.slug}
                             description={blog.description}
-                            url={blog.image.data.attributes.url}
+                            url={blog.url}
                           />
                         </Suspense>
                       </div>

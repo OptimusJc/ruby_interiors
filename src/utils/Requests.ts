@@ -1,80 +1,113 @@
 /**
- * Converts a Strapi API path such as
- *   "/api/categories?populate=deep"
- * into a Next.js proxy path such as
- *   "/api/strapi/categories?populate=deep"
+ * Strapi 5 endpoints, reached through the /api/strapi proxy (CDN cached).
+ * Responses are flat: entries are addressed by `documentId`, not numeric id.
  */
+
+/** "/api/categories?x=1" -> "/api/strapi/categories?x=1" */
 export function strapiProxy(strapiPath: string): string {
   const withoutApiPrefix = strapiPath.replace(/^\/api\//, "");
   return `/api/strapi/${withoutApiPrefix}`;
 }
 
-function strapiQuery(
-  endpoint: string,
-  filters: Record<string, string>,
-): string {
-  const query = new URLSearchParams(filters).toString();
-  return strapiProxy(`/api/${endpoint}?${query}`);
+type Params = Record<string, string | number | undefined>;
+
+function strapiQuery(endpoint: string, params: Params = {}): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== "") query.set(key, String(value));
+  }
+  const qs = query.toString();
+  return strapiProxy(`/api/${endpoint}${qs ? `?${qs}` : ""}`);
 }
 
-function productsByMainCategory(slug: string, pageSize?: string): string {
-  const filters: Record<string, string> = {
-    "filters[mainCategory][slug][$eq]": slug,
+export const PRODUCTS_PAGE_SIZE = 12;
+export const ARTICLES_PAGE_SIZE = 9;
+
+type Page = { page?: number; pageSize?: number };
+
+function pageParams({ page, pageSize }: Page): Params {
+  return {
+    "pagination[page]": page && page > 1 ? page : undefined,
+    "pagination[pageSize]": pageSize,
   };
-  if (pageSize) filters["pagination[pageSize]"] = pageSize;
-  return strapiQuery("store-products", filters);
 }
 
 const Requests = {
+  // ---- categories --------------------------------------------------------
+  /** Top-level categories ("product types"), children included by default. */
   fetchCategories: strapiQuery("categories", {
     "filters[parent][id][$null]": "true",
     sort: "sortOrder",
   }),
-  fetchWallpapers: productsByMainCategory("wallpapers"),
-  fetchWallMurals: productsByMainCategory("wall-murals"),
-  fetchFlutedPanels: productsByMainCategory("fluted-panels"),
-  fetchContactPaper: productsByMainCategory("contact-papers"),
-  fetchFlatboards: productsByMainCategory("flatboards"),
-  fetchBlinds: productsByMainCategory("window-blinds"),
-  fetchWindowFilms: productsByMainCategory("window-films"),
-  fetchCarpets: productsByMainCategory("carpets", "12"),
-  fetchZebraBlinds: strapiQuery("store-products", {
-    "filters[category][slug][$eq]": "window-blinds-zebra-blinds",
-  }),
+
+  // ---- store products ----------------------------------------------------
+  /** All products of a product type (e.g. carpets). */
+  productsByMainCategory: (slug: string, page: Page = {}) =>
+    strapiQuery("store-products", {
+      "filters[mainCategory][slug][$eq]": slug,
+      sort: "sortOrder",
+      ...pageParams(page),
+    }),
+  /** Products of one sub-category (e.g. window-blinds-zebra-blinds). */
+  productsBySubCategory: (slug: string, page: Page = {}) =>
+    strapiQuery("store-products", {
+      "filters[category][slug][$eq]": slug,
+      sort: "sortOrder",
+      ...pageParams(page),
+    }),
   fetchFeaturedProducts: strapiQuery("store-products", {
     "filters[isFeatured][$eq]": "true",
     sort: "sortOrder",
   }),
-  fetchProductBySlug: (slug: string) =>
+  productBySlug: (slug: string) =>
     strapiQuery("store-products", { "filters[slug][$eq]": slug }),
-  fetchProductByDocumentId: (documentId: string) =>
+  /** Strapi 5 addresses a single entry by documentId. */
+  productByDocumentId: (documentId: string) =>
     strapiProxy(`/api/store-products/${encodeURIComponent(documentId)}`),
-  searchProducts: (searchTerm: string) =>
+  searchProducts: (term: string, page: Page = {}) =>
     strapiQuery("store-products", {
-      "filters[name][$containsi]": searchTerm,
+      "filters[name][$containsi]": term,
+      sort: "sortOrder",
+      ...pageParams(page),
     }),
-  createInquiry: strapiProxy("/api/inquiries"),
 
+  // ---- inquiries (quote requests) ----------------------------------------
+  /** Next route that checks reCAPTCHA and forwards to POST /api/inquiries. */
+  createInquiry: "/api/inquiries",
+
+  // ---- portfolio ---------------------------------------------------------
+  fetchPortfolios: strapiQuery("portfolios"),
+  portfolioByDocumentId: (documentId: string) =>
+    strapiProxy(`/api/portfolios/${encodeURIComponent(documentId)}`),
+
+  // ---- blog --------------------------------------------------------------
   fetchBlogCategories: strapiQuery("blog-categories", { sort: "name" }),
-  fetchArticles: strapiQuery("articles", {
-    "pagination[pageSize]": "9",
-  }),
-  fetchArticlesByCategory: (slug: string) =>
-    strapiQuery("articles", { "filters[blogCategory][slug][$eq]": slug }),
+  fetchArticles: (page: Page = { pageSize: ARTICLES_PAGE_SIZE }) =>
+    strapiQuery("articles", pageParams(page)),
+  articlesByCategory: (
+    slug: string,
+    page: Page = { pageSize: ARTICLES_PAGE_SIZE },
+  ) =>
+    strapiQuery("articles", {
+      "filters[blogCategory][slug][$eq]": slug,
+      ...pageParams(page),
+    }),
   fetchFeaturedArticles: strapiQuery("articles", {
     "filters[isFeatured][$eq]": "true",
   }),
-  fetchArticleBySlug: (slug: string) =>
+  /** One full post: content, cover, topic and related products. */
+  articleBySlug: (slug: string) =>
+    strapiQuery("articles", { "filters[slug][$eq]": slug }),
+  searchArticles: (
+    term: string,
+    page: Page = { pageSize: ARTICLES_PAGE_SIZE },
+  ) =>
     strapiQuery("articles", {
-      "filters[slug][$eq]": slug,
-      "populate[cover]": "true",
-      "populate[blogCategory]": "true",
-      "populate[relatedProducts]": "true",
+      "filters[title][$containsi]": term,
+      ...pageParams(page),
     }),
-  searchArticles: (searchTerm: string) =>
-    strapiQuery("articles", { "filters[title][$containsi]": searchTerm }),
 
-  fetchPortfolio: strapiProxy("/api/portfolio?populate=deep"),
+  // ---- legacy ------------------------------------------------------------
   fetchContacts: "/api/contact",
 };
 

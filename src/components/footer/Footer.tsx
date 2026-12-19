@@ -96,6 +96,9 @@ const Footer = () => {
                 <Link href="/window-films">Window Films</Link>
               </li>
               <li className="py-2 lg:py-1">
+                <Link href="/portfolio">Portfolio</Link>
+              </li>
+              <li className="py-2 lg:py-1">
                 <Link href="/contact">Contact Us</Link>
               </li>
               <li className="py-2">
