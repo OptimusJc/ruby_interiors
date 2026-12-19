@@ -11,6 +11,7 @@ import {
   serverStrapi,
 } from "@/utils/strapi";
 import type { Portfolio, StrapiOne } from "@/types/strapi";
+import { buttonVariants } from "@/components/ui/button";
 
 type Props = { project: Portfolio };
 
@@ -51,11 +52,11 @@ export default function PortfolioProject({ project }: Props) {
         <meta property="og:title" content={project.title} />
       </Head>
       <main className="container mx-auto px-4 py-10">
-        <Link href="/portfolio" className="text-sm text-gray-600 hover:text-red-700">
+        <Link href="/portfolio" className="text-sm text-gray-600 hover:text-brand-700">
           &larr; All projects
         </Link>
-        <h1 className="mt-4 text-3xl font-bold text-gray-900">{project.title}</h1>
-        <div className="mt-6 overflow-hidden rounded-xl bg-gray-100">
+        <h1 className="page-title mt-4">{project.title}</h1>
+        <div className="mt-6 overflow-hidden rounded-lg bg-gray-100">
           <Image
             priority
             src={image}
@@ -68,7 +69,7 @@ export default function PortfolioProject({ project }: Props) {
         <div className="mt-8">
           <Link
             href="/quotes"
-            className="rounded-lg bg-red-700 px-6 py-3 font-medium text-white transition-colors hover:bg-red-800"
+            className={buttonVariants({ size: "lg" })}
           >
             Start your own project
           </Link>

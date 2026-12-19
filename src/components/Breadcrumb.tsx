@@ -23,7 +23,7 @@ const Breadcrumb = memo(
             <li>
               <Link
                 href="/"
-                className="text-gray-600 hover:text-red-700 transition-colors flex items-center"
+                className="text-gray-600 hover:text-brand-700 transition-colors flex items-center"
               >
                 Products
               </Link>
@@ -49,7 +49,7 @@ const Breadcrumb = memo(
             <li>
               <Link
                 href={`/${routeName}`}
-                className="text-gray-600 hover:text-red-700 transition-colors capitalize"
+                className="text-gray-600 hover:text-brand-700 transition-colors capitalize"
               >
                 {formatBreadcrumbText(routeName)}
               </Link>
@@ -74,7 +74,7 @@ const Breadcrumb = memo(
                   </svg>
                 </li>
                 <li>
-                  <span className="text-red-700 font-semibold capitalize">
+                  <span className="text-brand-700 font-semibold capitalize">
                     {formatBreadcrumbText(subcategory)}
                   </span>
                 </li>

@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import useSWR from "swr";
@@ -129,7 +130,7 @@ function Stepper({
   return (
     <div role="group" aria-label={label} className="flex flex-col gap-2">
       <span className="text-xs font-semibold text-gray-600">{label}</span>
-      <div className="inline-flex items-center rounded-sm border border-gray-200 bg-white">
+      <div className="inline-flex items-center rounded-md border border-gray-200 bg-white">
         <button
           type="button"
           aria-label={`Decrease ${label.toLowerCase()}`}
@@ -201,7 +202,7 @@ export function CategoryNav({
               <li aria-hidden><Icon name="chevron" className="h-3.5 w-3.5" /></li>
               <li>
                 {last ? (
-                  <Link href={categoryHref(main.slug)} className="hover:text-[#9b1c21]">
+                  <Link href={categoryHref(main.slug)} className="hover:text-brand-700">
                     {main.name}
                   </Link>
                 ) : (
@@ -232,7 +233,7 @@ export function CategoryNav({
                     scroll={false}
                     className={`-mb-px block whitespace-nowrap border-b-2 pb-3 text-sm font-semibold transition-colors ${
                       active
-                        ? "border-[#9b1c21] text-[#9b1c21]"
+                        ? "border-brand-700 text-brand-700"
                         : "border-transparent text-gray-600 hover:text-gray-900"
                     }`}
                   >
@@ -257,7 +258,7 @@ export function CategoryNav({
  */
 export function CategoryBanner({ title, text }: { title: string; text?: string | null }) {
   return (
-    <header className="flex flex-col gap-2 rounded border border-gray-200 bg-gray-50 px-5 py-4">
+    <header className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-gray-50 px-5 py-4">
       <h1 className="text-xl font-semibold tracking-tight text-gray-900">{title}</h1>
       {text && <p className="max-w-4xl text-pretty text-sm text-gray-600">{text}</p>}
     </header>
@@ -294,7 +295,7 @@ function Gallery({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded border border-gray-200 bg-gray-50">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
         <StoreImage
           src={active?.url}
           alt={active?.label ?? product.name}
@@ -315,11 +316,11 @@ function Gallery({
                   type="button"
                   onClick={() => setSelectedUrl(item.url)}
                   aria-pressed={selected}
-                  className={`flex w-full items-center gap-3 rounded-sm border bg-white p-3 text-left transition-colors ${
-                    selected ? "border-[#9b1c21]" : "border-gray-200 hover:border-gray-400"
+                  className={`flex w-full items-center gap-3 rounded-md border bg-white p-3 text-left transition-colors ${
+                    selected ? "border-brand-700" : "border-gray-200 hover:border-gray-400"
                   }`}
                 >
-                  <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-sm bg-gray-50">
+                  <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-md bg-gray-50">
                     <StoreImage src={item.url} alt="" fill sizes="64px" className="object-cover" />
                   </span>
                   <span className="min-w-0">
@@ -423,14 +424,14 @@ function Options({
                 onClick={() => onSelect(index)}
                 aria-pressed={isSelected}
                 disabled={unavailable}
-                className={`flex h-full w-full items-center gap-3 rounded-sm border bg-white p-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-                  isSelected ? "border-[#9b1c21] ring-1 ring-[#9b1c21]" : "border-gray-200 hover:border-gray-400"
+                className={`flex h-full w-full items-center gap-3 rounded-md border bg-white p-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                  isSelected ? "border-brand-700 ring-1 ring-brand-700" : "border-gray-200 hover:border-gray-400"
                 }`}
               >
                 {isColourVariant(variant) && (
                   <span
                     aria-hidden
-                    className="relative h-8 w-8 shrink-0 overflow-hidden rounded-sm border border-gray-200"
+                    className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md border border-gray-200"
                     style={{ backgroundColor: variant.colorHex ?? "#f3f4f6" }}
                   >
                     {thumb && !variant.colorHex && (
@@ -458,7 +459,7 @@ function Options({
 // ---- cost estimator -----------------------------------------------------------------
 
 const fieldClass =
-  "mt-2 w-full rounded-sm border-gray-200 bg-white px-3 py-2.5 font-mono text-base tabular-nums text-gray-900 placeholder:text-gray-400 focus:border-[#9b1c21] focus:ring-[#9b1c21] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+  "field mt-2 font-mono text-base tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
 
 function CostEstimator({
   product,
@@ -529,10 +530,10 @@ function CostEstimator({
     .join(" ");
 
   return (
-    <article className="flex flex-col gap-5 rounded border border-gray-200 bg-white p-6">
+    <article className="card flex flex-col gap-5 p-6">
       <header className="flex items-baseline justify-between gap-4 border-b border-gray-200 pb-4">
         <h2 className="text-lg font-semibold text-gray-900">Cost Estimator</h2>
-        <p className="font-mono text-base font-medium tabular-nums text-[#9b1c21]">
+        <p className="font-mono text-base font-medium tabular-nums text-brand-700">
           {price == null
             ? "Price on request"
             : `${formatMoney(price, product.currency)}${unitShort ? ` / ${unitShort}` : ""}`}
@@ -597,7 +598,7 @@ function CostEstimator({
           type="button"
           onClick={clear}
           disabled={isPristine}
-          className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-gray-600 transition-colors hover:text-[#9b1c21] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-gray-600"
+          className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-gray-600 transition-colors hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-gray-600"
         >
           <Icon name="reset" className="h-3.5 w-3.5" />
           Clear
@@ -607,7 +608,7 @@ function CostEstimator({
       <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
         <Link
           href={`/quotes?${quoteQuery.toString()}`}
-          className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#9b1c21] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7f161a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c21]"
+          className={buttonVariants()}
         >
           <Icon name="quote" />
           Request Quote
@@ -616,7 +617,7 @@ function CostEstimator({
           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(sampleText)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-sm border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c21]"
+          className={buttonVariants({ variant: "secondary" })}
         >
           <Icon name="chat" />
           Request a Sample
@@ -676,7 +677,7 @@ function specRows(
 
 function SpecList({ rows }: { rows: [string, string, boolean][] }) {
   return (
-    <dl className="flex flex-col gap-3 rounded border border-gray-200 bg-gray-50 p-5">
+    <dl className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-gray-50 p-5">
       {rows.map(([label, value, mono], i) => (
         <div
           key={label}
@@ -713,7 +714,7 @@ function DetailTabs({
       label: "Overview",
       icon: "doc",
       panel: (
-        <article className="prose max-w-3xl prose-headings:text-gray-900 prose-a:text-[#9b1c21]">
+        <article className="prose max-w-3xl prose-headings:text-gray-900 prose-a:text-brand-700">
           <ReactMarkdown>{product.description}</ReactMarkdown>
         </article>
       ),
@@ -739,7 +740,7 @@ function DetailTabs({
     panel: (
       <div className="grid gap-6 md:grid-cols-3">
         {SERVICES.map((service) => (
-          <div key={service.title} className="flex flex-col gap-2 rounded border border-gray-200 bg-gray-50 p-5">
+          <div key={service.title} className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-gray-50 p-5">
             <h3 className="text-base font-semibold text-gray-900">{service.title}</h3>
             <p className="text-sm text-gray-600">{service.text}</p>
           </div>
@@ -777,9 +778,9 @@ function DetailTabs({
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveKey(tab.key)}
                 onKeyDown={(e) => onKeyDown(e, index)}
-                className={`-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-2 pb-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c21] ${
+                className={`-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-2 pb-3 text-sm font-semibold transition-colors ${
                   selected
-                    ? "border-[#9b1c21] text-[#9b1c21]"
+                    ? "border-brand-700 text-brand-700"
                     : "border-transparent text-gray-600 hover:text-gray-900"
                 }`}
               >
@@ -834,7 +835,7 @@ function RelatedProducts({
         </div>
         <Link
           href={categoryHref(main.slug)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#9b1c21] hover:text-[#7f161a]"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
         >
           View all {main.name}
           <Icon name="arrow" />
@@ -851,7 +852,7 @@ function RelatedProducts({
             <li key={item.documentId}>
               <Link
                 href={productHref(item.slug)}
-                className="group flex h-full flex-col overflow-hidden rounded border border-gray-200 bg-white transition-colors hover:border-[#9b1c21]"
+                className="group card-interactive flex h-full flex-col"
               >
                 <span className="relative block aspect-[4/3] w-full overflow-hidden border-b border-gray-200 bg-gray-50">
                   <StoreImage
@@ -859,11 +860,11 @@ function RelatedProducts({
                     alt=""
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </span>
                 <span className="flex flex-1 flex-col justify-between gap-1 p-4">
-                  <span className="text-base font-semibold text-gray-900 transition-colors group-hover:text-[#9b1c21]">
+                  <span className="text-base font-semibold text-gray-900 transition-colors group-hover:text-brand-700">
                     {item.name}
                   </span>
                   <span className="font-mono text-sm tabular-nums text-gray-600">
@@ -931,7 +932,7 @@ export default function ProductDetail({
               {product.brand && sku && <span aria-hidden>·</span>}
               {sku && <span className="font-mono">{sku}</span>}
               <span aria-hidden>·</span>
-              <span className={product.madeToMeasure ? "text-[#9b1c21]" : undefined}>
+              <span className={product.madeToMeasure ? "text-brand-700" : undefined}>
                 {product.madeToMeasure ? "Made to measure" : variantAvailability(product, variant)}
               </span>
             </p>

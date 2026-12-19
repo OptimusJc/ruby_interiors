@@ -14,7 +14,7 @@ const Ratings: React.FC<RatingsPropsType> = ({ rating, totalStars = 5 }) => {
         <span
           className={`text-xl transition-all duration-200 ${
             i < rating
-              ? "text-yellow-400 drop-shadow-sm scale-110"
+              ? "text-yellow-400 drop-shadow-sm scale-105"
               : "text-gray-300"
           }`}
           key={i}
@@ -31,24 +31,20 @@ const Testimonial: React.FC<Testimony> = ({ text, author_name, rating }) => {
   return (
     <div className="px-3 h-full">
       <div
-        className="relative h-full bg-white rounded-2xl shadow-lg hover:shadow-xl 
-                      transform transition-all duration-300 ease-out
-                      hover:-translate-y-1 border border-gray-100
-                      group overflow-hidden"
+        className="card group relative h-full overflow-visible shadow-sm"
       >
         {/* Background Gradient */}
         <div
-          className="absolute inset-0 bg-gradient-to-br from-white via-gray-50/50 to-red-50/30 
-                        opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="absolute inset-0 bg-gradient-to-br from-white via-gray-50/50 to-brand-50/30 
+                        opacity-0 group-hover:opacity-100 transition-opacity duration-200"
         />
 
         {/* Quote Icon */}
         <div className="absolute -top-4 left-6 z-40">
           <div
-            className="bg-gradient-to-br from-maroon-500 to-red-700 
+            className="bg-gradient-to-br from-brand-600 to-brand-800 
                           p-3 rounded-full shadow-lg
-                          transform group-hover:scale-110 group-hover:rotate-6
-                          transition-all duration-300"
+"
           >
             <Image
               src={quotes}
@@ -65,7 +61,7 @@ const Testimonial: React.FC<Testimony> = ({ text, author_name, rating }) => {
             <blockquote
               className="text-gray-700 text-base leading-relaxed 
                                  italic font-light text-center
-                                 group-hover:text-gray-800 transition-colors duration-300"
+                                 group-hover:text-gray-800 transition-colors duration-200"
             >
               "{text}"
             </blockquote>
@@ -76,19 +72,19 @@ const Testimonial: React.FC<Testimony> = ({ text, author_name, rating }) => {
             {/* Author Info */}
             <div className="text-center">
               <div
-                className="w-12 h-12 bg-gradient-to-br from-red-100 to-red-200 
+                className="w-12 h-12 bg-gradient-to-br from-brand-100 to-brand-200 
                               rounded-full mx-auto mb-3 flex items-center justify-center
-                              group-hover:from-red-200 group-hover:to-red-300
-                              transition-all duration-300"
+                              group-hover:from-brand-200 group-hover:to-brand-300
+                              transition-all duration-200"
               >
-                <span className="text-red-800 font-bold text-lg">
+                <span className="text-brand-800 font-bold text-lg">
                   {author_name.charAt(0).toUpperCase()}
                 </span>
               </div>
 
               <h4
                 className="font-semibold text-gray-900 text-base capitalize mb-1
-                           group-hover:text-maroon-700 transition-colors duration-300"
+                           group-hover:text-brand-900 transition-colors duration-200"
               >
                 {author_name}
               </h4>
@@ -103,25 +99,25 @@ const Testimonial: React.FC<Testimony> = ({ text, author_name, rating }) => {
           {/* Decorative Elements */}
           <div
             className="absolute top-4 right-4 opacity-10 group-hover:opacity-20 
-                          transition-opacity duration-300"
+                          transition-opacity duration-200"
           >
-            <div className="w-20 h-20 border-2 border-red-300 rounded-full" />
+            <div className="w-20 h-20 border-2 border-brand-300 rounded-full" />
           </div>
 
           <div
             className="absolute bottom-6 right-6 opacity-5 group-hover:opacity-10 
-                          transition-opacity duration-300"
+                          transition-opacity duration-200"
           >
-            <div className="w-16 h-16 bg-red-200 rounded-full" />
+            <div className="w-16 h-16 bg-brand-200 rounded-full" />
           </div>
         </div>
 
         {/* Bottom Accent */}
         <div
           className="absolute bottom-0 left-0 right-0 h-1 
-                        bg-gradient-to-r from-red-700 via-maroon-500 to-red-800
+                        bg-gradient-to-r from-brand-700 via-brand-700 to-brand-800
                         transform scale-x-0 group-hover:scale-x-100 
-                        transition-transform duration-500 origin-center"
+                        transition-transform duration-200 origin-center"
         />
       </div>
     </div>

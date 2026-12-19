@@ -17,7 +17,7 @@ function renderInline(nodes: BlockInlineNode[] | undefined): ReactNode {
         <a
           key={index}
           href={node.url}
-          className="text-red-700 underline"
+          className="text-brand-700 underline"
           {...(/^https?:/i.test(node.url)
             ? { target: "_blank", rel: "noopener noreferrer" }
             : {})}

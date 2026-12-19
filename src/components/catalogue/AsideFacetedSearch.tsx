@@ -85,7 +85,7 @@ function FilterContent({
   return (
     <>
       {/* Header */}
-      <div className="flex items-center justify-between p-4 lg:p-6 border-b bg-gradient-to-r from-red-50 to-white sticky top-0 bg-background z-10">
+      <div className="flex items-center justify-between p-4 lg:p-6 border-b bg-gradient-to-r from-brand-50 to-white sticky top-0 bg-background z-10">
         <div className="flex items-center gap-2">
           {onClose && (
             <Button
@@ -99,14 +99,14 @@ function FilterContent({
           )}
           <h3 className="text-lg font-bold text-gray-900">Filters</h3>
           {totalFiltersApplied > 0 && (
-            <span className="bg-red-700 text-white text-xs font-semibold px-2 py-1 rounded-full">
+            <span className="bg-brand-700 text-white text-xs font-semibold px-2 py-1 rounded-full">
               {totalFiltersApplied}
             </span>
           )}
         </div>
         <Button
           variant="link"
-          className="p-0 h-auto text-sm text-red-700 hover:text-red-800 font-semibold"
+          className="p-0 h-auto text-sm text-brand-700 hover:text-brand-800 font-semibold"
           onClick={handleResetFilters}
         >
           Reset All
@@ -129,7 +129,7 @@ function FilterContent({
                   className={cn(
                     "w-full text-left px-4 py-3 rounded-lg transition-all duration-200 text-sm font-medium flex items-center justify-between group",
                     activeCategory === category.name
-                      ? "bg-red-700 text-white shadow-md"
+                      ? "bg-brand-700 text-white shadow-md"
                       : "bg-gray-50 text-gray-700 hover:bg-gray-100 hover:shadow-sm active:bg-gray-200",
                   )}
                 >
@@ -172,7 +172,7 @@ function FilterContent({
                       <span>{attribute.name}</span>
                       {appliedFilters[attribute.name.toLowerCase()]?.length >
                         0 && (
-                        <span className="bg-red-700 text-white text-xs font-semibold px-2 py-0.5 rounded-full">
+                        <span className="bg-brand-700 text-white text-xs font-semibold px-2 py-0.5 rounded-full">
                           {appliedFilters[attribute.name.toLowerCase()].length}
                         </span>
                       )}
@@ -183,7 +183,7 @@ function FilterContent({
                       {attribute.values.map((value) => (
                         <div
                           key={value}
-                          className="flex items-center space-x-2 hover:bg-white/50 p-1.5 rounded transition-colors"
+                          className="flex items-center space-x-2 hover:bg-white/50 p-1.5 rounded-lg transition-colors"
                         >
                           <Checkbox
                             id={`attr-${attribute.id}-${value}`}
@@ -199,7 +199,7 @@ function FilterContent({
                                 !!checked,
                               )
                             }
-                            className="data-[state=checked]:bg-red-700 data-[state=checked]:border-red-700"
+                            className="data-[state=checked]:bg-brand-700 data-[state=checked]:border-brand-700"
                           />
                           <Label
                             htmlFor={`attr-${attribute.id}-${value}`}
@@ -222,7 +222,7 @@ function FilterContent({
       {onClose && (
         <div className="p-4 border-t sticky bottom-0 bg-background z-10 lg:hidden">
           <Button
-            className="w-full bg-red-700 hover:bg-red-800"
+            className="w-full bg-brand-700 hover:bg-brand-800"
             size="lg"
             onClick={onClose}
           >
@@ -256,12 +256,12 @@ export default function AsideFacetedSearch({
           <Button
             variant="outline"
             size="lg"
-            className="lg:hidden fixed bottom-6 right-6 z-50 shadow-lg bg-red-700 text-white hover:bg-red-800 hover:text-white rounded-full h-14 w-14 p-0"
+            className="lg:hidden fixed bottom-6 right-6 z-50 shadow-lg bg-brand-700 text-white hover:bg-brand-800 hover:text-white rounded-full h-14 w-14 p-0"
           >
             <div className="relative">
               <Filter className="h-6 w-6" />
               {totalFiltersApplied > 0 && (
-                <span className="absolute -top-2 -right-2 bg-white text-red-700 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                <span className="absolute -top-2 -right-2 bg-white text-brand-700 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
                   {totalFiltersApplied}
                 </span>
               )}

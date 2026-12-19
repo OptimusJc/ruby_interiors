@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { UrlObject } from "url";
+import { buttonVariants } from "@/components/ui/button";
 
 type PaginationProps = {
   page: number;
@@ -25,8 +26,8 @@ function pagesToShow(page: number, pageCount: number): (number | "…")[] {
 export default function Pagination({ page, pageCount, hrefFor }: PaginationProps) {
   if (pageCount <= 1) return null;
 
-  const base =
-    "rounded-md border px-3 py-2 text-sm transition-colors border-gray-300 text-gray-700 hover:border-red-700 hover:text-red-700";
+  const base = buttonVariants({ variant: "secondary", size: "sm", className: "min-w-9" });
+  const current = buttonVariants({ size: "sm", className: "min-w-9" });
 
   return (
     <nav aria-label="Pagination" className="mt-10 flex flex-wrap items-center justify-center gap-2">
@@ -47,7 +48,7 @@ export default function Pagination({ page, pageCount, hrefFor }: PaginationProps
             aria-current={n === page ? "page" : undefined}
             className={
               n === page
-                ? "rounded-md border border-red-700 bg-red-700 px-3 py-2 text-sm text-white"
+                ? current
                 : base
             }
           >

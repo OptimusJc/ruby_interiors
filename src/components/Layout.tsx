@@ -30,7 +30,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   }, [router.events]);
 
   return (
-    <div className={poppins.className}>
+    <div className={`${poppins.variable} ${poppins.className} font-sans`}>
       <Meta />
       <Header />
       {children}

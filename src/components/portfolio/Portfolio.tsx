@@ -5,6 +5,7 @@ import LoadingSpinner from "../LoadingSpinner";
 import Requests from "@/utils/Requests";
 import { PLACEHOLDER_IMAGE, mediaUrl, strapiFetcher } from "@/utils/strapi";
 import type { Portfolio as PortfolioItem, StrapiList } from "@/types/strapi";
+import { buttonVariants } from "@/components/ui/button";
 
 export function PortfolioCard({
   project,
@@ -26,10 +27,10 @@ export function PortfolioCard({
         width={400}
         height={300}
         priority={priority}
-        className="h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105 md:h-36 lg:h-64"
+        className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-36 lg:h-64"
       />
-      <span className="absolute inset-0 bg-black-100 opacity-40 transition-opacity group-hover:opacity-50" />
-      <h4 className="absolute px-4 text-center text-base font-bold text-white-100 xl:text-xl">
+      <span className="absolute inset-0 bg-black opacity-40 transition-opacity group-hover:opacity-50" />
+      <h4 className="absolute px-4 text-center text-base font-bold text-white xl:text-xl">
         {project.title}
       </h4>
     </Link>
@@ -48,7 +49,7 @@ const Portfolio = () => {
 
   if (error) {
     return (
-      <div className="text-maroon-500 text-lg font-semibold text-center">
+      <div className="text-brand-700 text-lg font-semibold text-center">
         <p>Error loading portfolios.</p>
       </div>
     );
@@ -67,7 +68,7 @@ const Portfolio = () => {
       <div className="pb-8 text-center">
         <Link
           href="/portfolio"
-          className="font-medium capitalize rounded-sm p-3 text-sm bg-maroon-500 text-white-100"
+          className={buttonVariants({ variant: "outline" })}
         >
           View all projects
         </Link>

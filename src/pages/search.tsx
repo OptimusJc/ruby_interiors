@@ -39,10 +39,10 @@ export default function SearchPage() {
     <>
       <Meta title={`${term ? `Search: ${term}` : "Search"} | Ruby Interiors`} />
       <main className="container mx-auto min-h-screen px-4 py-10">
-        <h1 className="text-3xl font-bold text-gray-900">
+        <h1 className="page-title">
           {term ? (
             <>
-              Results for <span className="text-red-700">&ldquo;{term}&rdquo;</span>
+              Results for <span className="text-brand-700">&ldquo;{term}&rdquo;</span>
             </>
           ) : (
             "Search"
@@ -58,7 +58,7 @@ export default function SearchPage() {
         {loading && <LoadingSpinner />}
 
         {products.error && articles.error && (
-          <p role="alert" className="mt-6 rounded-lg bg-red-50 p-4 text-red-800">
+          <p role="alert" className="mt-6 rounded-lg bg-brand-50 p-4 text-brand-800">
             Search is unavailable right now. Please try again shortly.
           </p>
         )}
@@ -66,7 +66,7 @@ export default function SearchPage() {
         {nothing && (
           <p className="mt-6 text-gray-600">
             Nothing matched your search. Try a different word, or{" "}
-            <Link href="/quotes" className="text-red-700 underline">
+            <Link href="/quotes" className="text-brand-700 underline">
               ask us for a quote
             </Link>
             .

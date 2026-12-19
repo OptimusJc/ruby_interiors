@@ -13,7 +13,7 @@ const LoadingSpinner = memo(() => (
       {DOT_DELAYS_MS.map((delay) => (
         <span
           key={delay}
-          className="h-2.5 w-2.5 rounded-full bg-[#9b1c21] animate-pulse"
+          className="h-2.5 w-2.5 rounded-full bg-brand-700 animate-pulse"
           style={{ animationDelay: `${delay}ms` }}
         />
       ))}

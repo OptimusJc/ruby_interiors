@@ -61,7 +61,7 @@ export default function ProductCard({
       )}
       onClick={handleCardClick}
     >
-      <Card className="flex flex-col overflow-hidden h-full bg-gray-100 shadow-sm group-hover:shadow-lg transition-shadow duration-300 rounded-3xl border border-gray-200 relative">
+      <Card className="card relative flex h-full flex-col transition-[box-shadow,border-color] group-hover:border-gray-300 group-hover:shadow-md">
         <div className="aspect-[5/4] relative rounded-t-lg overflow-hidden">
           <Image
             src={product?.imageUrl || PLACEHOLDER_IMAGE}
@@ -69,7 +69,7 @@ export default function ProductCard({
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className={cn(
-              "object-cover transition-transform duration-300 group-hover:scale-105",
+              "object-cover transition-transform duration-500 group-hover:scale-105",
               isOutOfStock && "grayscale",
             )}
             data-ai-hint={product?.imageHint}
@@ -78,7 +78,7 @@ export default function ProductCard({
           {!isOutOfStock && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="absolute inset-0 bg-black/30 flex flex-col justify-center items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              className="absolute inset-0 bg-black/30 flex flex-col justify-center items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
             >
               <ProductPreviewModal
                 product={product}
@@ -88,7 +88,8 @@ export default function ProductCard({
               >
                 <Button
                   variant="secondary"
-                  className="w-32 rounded-3xl bg-gray-50 hover:bg-red-600 hover:text-gray-50"
+                  size="sm"
+                  className="w-32"
                   onClick={handlePreviewClick}
                 >
                   See Preview
@@ -96,7 +97,8 @@ export default function ProductCard({
               </ProductPreviewModal>
               <Button
                 variant="secondary"
-                className="w-32 rounded-3xl bg-gray-50 hover:bg-red-600 hover:text-gray-50"
+                size="sm"
+                className="w-32"
                 onClick={handleSimilarClick}
               >
                 Similar Items

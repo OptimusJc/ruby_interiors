@@ -118,7 +118,7 @@ export default function ProductPreviewModal({
         <ScrollArea className="flex-grow">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
             <div className="p-6 flex flex-col gap-4">
-              <div className="aspect-[5/4] w-full rounded-xl overflow-hidden bg-muted relative">
+              <div className="aspect-[5/4] w-full rounded-lg overflow-hidden bg-muted relative">
                 <Image
                   src={activeImage || PLACEHOLDER_IMAGE}
                   alt={product.name}

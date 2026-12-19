@@ -27,8 +27,8 @@ function useIsActive() {
 
 const linkClass =
   "-mb-px inline-flex h-12 items-center whitespace-nowrap border-b-2 text-sm font-semibold transition-colors";
-const activeClass = "border-red-700 text-red-700";
-const idleClass = "border-transparent text-gray-700 hover:text-red-700";
+const activeClass = "border-brand-700 text-brand-700";
+const idleClass = "border-transparent text-gray-700 hover:text-brand-700";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -158,8 +158,8 @@ export function DesktopProductTypesNav() {
                       href={categoryHref(type.slug)}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMoreOpen(false)}
-                      className={`block px-4 py-2.5 text-sm transition-colors hover:bg-red-50 hover:text-red-700 ${
-                        active ? "font-semibold text-red-700" : "text-gray-700"
+                      className={`block px-4 py-2.5 text-sm transition-colors hover:bg-brand-50 hover:text-brand-700 ${
+                        active ? "font-semibold text-brand-700" : "text-gray-700"
                       }`}
                     >
                       {type.name}
@@ -201,7 +201,7 @@ export function MobileProductTypesNav({ onNavigate }: { onNavigate: () => void }
     <section aria-labelledby="mobile-products-heading" className="px-4">
       <p
         id="mobile-products-heading"
-        className="pb-2 text-xs font-bold uppercase tracking-wide text-red-700"
+        className="pb-2 text-xs font-bold uppercase tracking-wide text-brand-700"
       >
         Products
       </p>
@@ -216,8 +216,8 @@ export function MobileProductTypesNav({ onNavigate }: { onNavigate: () => void }
                 aria-current={active ? "page" : undefined}
                 className={`block rounded-md border px-3 py-2.5 text-sm transition-colors ${
                   active
-                    ? "border-red-700 bg-red-50 font-semibold text-red-700"
-                    : "border-gray-200 text-gray-700 hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                    ? "border-brand-700 bg-brand-50 font-semibold text-brand-700"
+                    : "border-gray-200 text-gray-700 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
                 }`}
               >
                 {type.name}

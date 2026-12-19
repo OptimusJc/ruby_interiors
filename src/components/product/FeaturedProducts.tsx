@@ -19,9 +19,9 @@ export default function FeaturedProducts() {
     <section className="py-12" aria-labelledby="featured-products">
       <div className="container">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <h3 id="featured-products" className="font-bold text-4xl lg:text-5xl">
+          <h2 id="featured-products" className="section-title">
             Featured Products
-          </h3>
+          </h2>
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (

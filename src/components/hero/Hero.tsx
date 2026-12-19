@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 type HeroPropType = {
   heroBackgroundImage: string;
@@ -22,7 +23,7 @@ const Hero: React.FC<HeroPropType> = ({ heroBackgroundImage, heroImage }) => {
       <div className="relative z-10 container">
         <div className="md:flex md:flex-row md:items-center md:justify-around md:px-10 md:py-14 xl:py-20">
           <div className="py-8 px-2">
-            <h1 className="text-4xl font-bold lg:text-6xl">
+            <h1 className="text-balance text-4xl font-semibold tracking-tight text-gray-900 lg:text-6xl">
               Transform your space
             </h1>
             <p className="text-base py-2 pb-8 md:w-4/6">
@@ -30,8 +31,8 @@ const Hero: React.FC<HeroPropType> = ({ heroBackgroundImage, heroImage }) => {
               those who lay eyes on it
             </p>
             <Link
-              href="quotes"
-              className="font-medium capitalize rounded-sm p-4 text-sm md:p-3 lg:p-4 bg-maroon-500 text-white-100"
+              href="/quotes"
+              className={buttonVariants({ size: "lg" })}
             >
               Request Quote
             </Link>

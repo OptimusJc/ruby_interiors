@@ -53,7 +53,7 @@ export default function Socials({ classname, size }: FooterProps) {
         href="https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw"
         target="_blank"
       >
-        <FontAwesomeIcon icon={faYoutube} className={`text-red-600 ${size}`} />
+        <FontAwesomeIcon icon={faYoutube} className={`text-brand-600 ${size}`} />
       </Link>
     </div>
   );

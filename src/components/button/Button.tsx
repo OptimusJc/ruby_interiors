@@ -1,24 +1,29 @@
 import Link from "next/link";
-import { FunctionComponent as FC } from "react";
+import type { ComponentProps } from "react";
+import type { VariantProps } from "class-variance-authority";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/utils/classname";
 
-const Button: FC<{
-  title: string;
-  url: string;
-  className: string;
-  onClick?: any;
-}> = ({ title, url, className, onClick = () => {} }) => {
+type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "href"> &
+  VariantProps<typeof buttonVariants> & {
+    url: string;
+    /** Label; children work too. */
+    title?: string;
+  };
+
+/** A link styled as a button; same variants as components/ui/button. */
+export default function Button({
+  url,
+  title,
+  variant,
+  size,
+  className,
+  children,
+  ...props
+}: ButtonLinkProps) {
   return (
-    <Link
-      href={url}
-      onClick={onClick}
-      className={[
-        "font-medium capitalize rounded-sm p-3 text-sm md:p-2 lg:p-4  hover:bg-maroon-200 active:bg-maroon-500 focus:bg-maroon-500 focus:text-white-100",
-        className,
-      ].join(" ")}
-    >
-      {title}
+    <Link href={url} className={cn(buttonVariants({ variant, size }), className)} {...props}>
+      {children ?? title}
     </Link>
   );
-};
-
-export default Button;
+}

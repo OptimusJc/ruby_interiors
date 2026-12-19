@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 
 import logo from "../../../public/ruby_logo.webp";
 import Socials from "../Socials";
+import { useProductTypes } from "../header/ProductTypesNav";
+import { categoryHref } from "@/utils/categories";
 
 const FloatingWhatsApp = dynamic(
   () =>
@@ -16,6 +18,7 @@ const FloatingWhatsApp = dynamic(
 
 const Footer = () => {
   const [isHydrated, setIsHydrated] = useState(false);
+  const productTypes = useProductTypes();
   const LAT = -1.27707;
   const LONG = 36.82164;
   const currentDate = new Date();
@@ -59,7 +62,7 @@ const Footer = () => {
 
           <div className="basis-1/4 pb-4">
             <h6 className="font-bold uppercase">location</h6>
-            <p className="text-base p-2 my-3 text-white-100 bg-maroon-500 text-center md:text-start md:font-medium">
+            <p className="text-base p-2 my-3 text-white bg-brand-700 text-center md:text-start md:font-medium">
               Click on view larger map to visit us
             </p>
 
@@ -76,41 +79,27 @@ const Footer = () => {
 
           <div className="basis-1/4 pb-4">
             <h6 className="font-bold uppercase mb-3">site links</h6>
-            <ul className="text-sm mb-4">
-              <li className="py-2 lg:py-1">
-                <Link href="/">Home</Link>
-              </li>
-              <li className="py-2 lg:py-1">
-                <Link href="/wallpapers">Wallpapers</Link>
-              </li>
-              <li className="py-2 lg:py-1">
-                <Link href="/wall-murals">Wall Murals</Link>
-              </li>
-              <li className="py-2 lg:py-1">
-                <Link href="/contact-paper">Contact Papers</Link>
-              </li>
-              <li className="py-2 lg:py-1">
-                <Link href="/window-blinds">Window Blinds</Link>
-              </li>
-              <li className="py-2 lg:py-1">
-                <Link href="/window-films">Window Films</Link>
-              </li>
-              <li className="py-2 lg:py-1">
-                <Link href="/portfolio">Portfolio</Link>
-              </li>
-              <li className="py-2 lg:py-1">
-                <Link href="/contact">Contact Us</Link>
-              </li>
-              <li className="py-2">
-                <Link href="/blogs">Our Blog</Link>
-              </li>
+            <ul className="mb-4 text-sm">
+              {[
+                { name: "Home", href: "/" },
+                ...productTypes.map((t) => ({ name: t.name, href: categoryHref(t.slug) })),
+                { name: "Portfolio", href: "/portfolio" },
+                { name: "Our Blog", href: "/blogs" },
+                { name: "Contact Us", href: "/contact" },
+              ].map((link) => (
+                <li key={link.href} className="py-2 lg:py-1">
+                  <Link href={link.href} className="transition-colors hover:text-brand-700">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
       </div>
 
       {/* footer section 2  */}
-      <footer className="bg-maroon-500 h-full w-full text-white-100 text-sm lg:text-sm">
+      <footer className="bg-brand-700 h-full w-full text-white text-sm lg:text-sm">
         <div className="container py-10">
           <div className="flex flex-col justify-center items-center md:mb-4">
             <h6 className="font-bold uppercase text-base">Contact Us</h6>
@@ -127,7 +116,7 @@ const Footer = () => {
               className="inline-flex justify-between items-center"
               onClick={showInMapClicked}
             >
-              <div className="location bg-white-100 p-3 md:p-2 lg:p-4">
+              <div className="location bg-white p-3 md:p-2 lg:p-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -157,7 +146,7 @@ const Footer = () => {
               href="mailto:info@rubyinteriors.co.ke"
               className="inline-flex justify-between items-center md:justify-around"
             >
-              <div className="location bg-white-100 p-3 md:p-2 lg:p-4">
+              <div className="location bg-white p-3 md:p-2 lg:p-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -179,7 +168,7 @@ const Footer = () => {
             </a>
 
             <div className="inline-flex justify-between items-center">
-              <div className="location bg-white-100 p-3 md:p-2 lg:p-4">
+              <div className="location bg-white p-3 md:p-2 lg:p-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="#872f30"
@@ -216,7 +205,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="p-8 mt-4 text-maroon-500 bg-white-100 flex flex-col items-center">
+          <div className="p-8 mt-4 text-brand-700 bg-white flex flex-col items-center">
             <p className="font-medium text-center">
               <span className="pr-1" suppressHydrationWarning>&copy;{currentDate.getFullYear()}</span>
               rubyinteriors.co.ke. All rights reserved
@@ -224,7 +213,7 @@ const Footer = () => {
 
             <Socials
               classname="flex gap-x-2 mt-4"
-              size="w-7 h-7 hover:scale-110 transition-transform"
+              size="w-7 h-7 hover:scale-105 transition-transform"
             />
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { GetStaticProps, InferGetStaticPropsType } from "next";
 import Image from "next/image";
@@ -86,9 +87,9 @@ const Home = ({
         {/* products and services section */}
         <div className="text-center py-12">
           <div className="container">
-            <h3 className="font-bold text-4xl pb-6 lg:text-5xl">
+            <h2 className="section-title pb-6">
               Products & Services
-            </h3>
+            </h2>
 
             <div className="md:flex md:flex-wrap md:justify-around">
               {/* one card per product type (categories API) */}
@@ -112,9 +113,9 @@ const Home = ({
           <div className="absolute inset-0 bg-black bg-opacity-20 z-10"></div>
           <div className="relative z-10 container">
             <div className="">
-              <h3 className="font-bold text-4xl pb-6 lg:text-5xl text-center">
+              <h2 className="section-title pb-6 text-center">
                 Portfolio
-              </h3>
+              </h2>
               <Portfolio />
             </div>
           </div>
@@ -127,7 +128,7 @@ const Home = ({
             <div className="text-center mb-12">
               <div
                 className="inline-flex items-center justify-center w-16 h-16 
-                      bg-gradient-to-br from-maroon-500 to-red-700 
+                      bg-gradient-to-br from-brand-600 to-brand-800 
                       rounded-full mb-6 shadow-lg"
               >
                 <svg
@@ -139,8 +140,8 @@ const Home = ({
                 </svg>
               </div>
 
-              <h2 className="text-4xl font-bold text-gray-900 mb-4 lg:text-5xl">
-                Happy <span className="text-red-700">Clients</span>
+              <h2 className="section-title mb-4">
+                Happy <span className="text-brand-700">Clients</span>
               </h2>
 
               <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
@@ -150,7 +151,7 @@ const Home = ({
 
               {/* Decorative Line */}
               <div className="mt-8 flex justify-center">
-                <div className="w-24 h-1 bg-gradient-to-r from-maroon-400 to-maroon-600 rounded-full" />
+                <div className="w-24 h-1 bg-gradient-to-r from-brand-400 to-brand-800 rounded-full" />
               </div>
             </div>
 
@@ -196,12 +197,12 @@ const Home = ({
         </section>
 
         {/* client brands section */}
-        <div className="bg-maroon-200 py-12">
+        <div className="bg-brand-50 py-12">
           <div className="container">
             <div className="text-center">
-              <h3 className="font-bold text-4xl pb-6 lg:text-5xl">
+              <h2 className="section-title pb-6">
                 Our Clients
-              </h3>
+              </h2>
 
               <div className="flex flex-col justify-evenly items-center h-96 md:flex-row md:h-32">
                 {clients.map((client, idx) => (
@@ -220,17 +221,17 @@ const Home = ({
         <div className="py-12">
           <div className="container">
             <div>
-              <h3 className="font-bold text-4xl pb-6 lg:text-5xl">Our Blogs</h3>
+              <h2 className="section-title pb-6">Our Blogs</h2>
               <Link
                 href="/blogs"
-                className="capitalize text-maroon-500 border-b-2 border-maroon-500"
+                className={buttonVariants({ variant: "link", className: "h-auto px-0" })}
               >
                 View all blogs
               </Link>
 
               <div className="mt-6">
                 {blogs.length === 0 && !error ? null : error ? (
-                  <div className="text-maroon-500 text-lg font-semibold text-center">
+                  <div className="text-brand-700 text-lg font-semibold text-center">
                     Error loading blogs.
                   </div>
                 ) : (

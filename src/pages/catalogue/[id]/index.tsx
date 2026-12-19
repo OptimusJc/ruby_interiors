@@ -33,7 +33,7 @@ function ProductDetailSkeleton() {
     <div className="container mx-auto px-4 py-8">
       <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
         <div className="space-y-4">
-          <Skeleton className="aspect-square w-full rounded-xl" />
+          <Skeleton className="aspect-square w-full rounded-lg" />
           <div className="grid grid-cols-5 gap-3">
             <Skeleton className="aspect-square w-full rounded-lg" />
             <Skeleton className="aspect-square w-full rounded-lg" />
@@ -282,8 +282,8 @@ function ProductDetailPageContent() {
 
             {/* Main Image */}
             <div className="flex-grow order-1 md:order-2">
-              <div className="bg-gray-200 rounded-2xl py-4 md:p-4 h-full flex items-center justify-center">
-                <div className="aspect-[5/4] w-full max-w-2xl rounded-xl overflow-hidden bg-muted relative">
+              <div className="bg-gray-200 rounded-lg py-4 md:p-4 h-full flex items-center justify-center">
+                <div className="aspect-[5/4] w-full max-w-2xl rounded-lg overflow-hidden bg-muted relative">
                   <Image
                     src={activeImage || PLACEHOLDER_IMAGE}
                     alt={product.name}

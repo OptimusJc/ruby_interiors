@@ -266,7 +266,7 @@ function CatalogContent() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="lg:hidden fixed bottom-6 left-6 z-[100] shadow-2xl bg-white hover:bg-gray-50 border-2 rounded-full h-16 w-16 p-0 transition-all hover:scale-110 active:scale-95"
+                  className="lg:hidden fixed bottom-6 left-6 z-[100] shadow-lg bg-white hover:bg-gray-50 border-2 rounded-full h-16 w-16 p-0 transition-all hover:scale-105 active:scale-95"
                   aria-label="Search products"
                 >
                   <Search className="h-7 w-7 text-gray-700" />

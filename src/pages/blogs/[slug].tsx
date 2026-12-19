@@ -18,6 +18,7 @@ import {
   strapiFetcher,
 } from "@/utils/strapi";
 import type { Article, StrapiList } from "@/types/strapi";
+import { buttonVariants } from "@/components/ui/button";
 
 type Props = {
   /** null for old numeric URLs (/blogs/8), which carry their content in the query string. */
@@ -61,7 +62,7 @@ function RecentArticles({ excludeDocumentId }: { excludeDocumentId?: string }) {
       </div>
       <Link
         href="/blogs"
-        className="mt-6 inline-block border-b-2 border-maroon-500 text-maroon-500 hover:bg-maroon-500 hover:text-white-100"
+        className={buttonVariants({ variant: "link", className: "mt-6 h-auto px-0" })}
       >
         View All
       </Link>
@@ -83,7 +84,7 @@ function LegacyPost() {
     return (
       <main className="container py-16 text-center">
         <h1 className="text-2xl font-bold">Article not found</h1>
-        <Link href="/blogs" className="mt-4 inline-block text-red-700 underline">
+        <Link href="/blogs" className="mt-4 inline-block text-brand-700 underline">
           Browse all articles
         </Link>
       </main>
@@ -105,7 +106,7 @@ function LegacyPost() {
             />
           )}
           <div className="p-2 lg:max-w-2xl lg:p-4 xl:max-w-3xl xl:p-8 xl:pl-4">
-            <h1 className="pb-4 text-lg font-bold text-maroon-500 lg:text-2xl">{title}</h1>
+            <h1 className="pb-4 text-lg font-bold text-brand-700 lg:text-2xl">{title}</h1>
             <article className="text-base prose">
               <ReactMarkdown>{description ?? ""}</ReactMarkdown>
             </article>
@@ -154,7 +155,7 @@ export default function ArticlePage({ article }: Props) {
                 {article.blogCategory && (
                   <Link
                     href={`/blogs?topic=${encodeURIComponent(article.blogCategory.slug)}`}
-                    className="rounded-full bg-red-50 px-3 py-1 font-medium text-red-700 hover:bg-red-100"
+                    className="rounded-full bg-brand-50 px-3 py-1 font-medium text-brand-700 hover:bg-brand-100"
                   >
                     {article.blogCategory.name}
                   </Link>
@@ -163,7 +164,7 @@ export default function ArticlePage({ article }: Props) {
                 {article.authorName && <span>By {article.authorName}</span>}
                 {article.readingMinutes ? <span>{article.readingMinutes} min read</span> : null}
               </p>
-              <h1 className="pb-4 text-lg font-bold text-maroon-500 lg:text-3xl">
+              <h1 className="page-title pb-4">
                 {article.title}
               </h1>
               <div className="prose max-w-none">

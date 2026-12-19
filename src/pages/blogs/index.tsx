@@ -90,12 +90,7 @@ const BlogPosts = ({ initialArticles, categories, featured }: Props) => {
     return `/blogs${qs ? `?${qs}` : ""}`;
   };
 
-  const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-sm transition-colors ${
-      active
-        ? "border-red-700 bg-red-700 text-white"
-        : "border-gray-300 bg-white text-gray-700 hover:border-red-700 hover:text-red-700"
-    }`;
+  const chip = (active: boolean) => (active ? "chip chip-active" : "chip");
 
   return (
     <div>
@@ -110,7 +105,7 @@ const BlogPosts = ({ initialArticles, categories, featured }: Props) => {
           <div className="flex flex-col lg:flex-row lg:justify-around">
             <div className="my-4 lg:max-w-xl">
               <div className="my-2">
-                <h1 className="py-1 text-2xl font-bold md:pb-4 lg:pb-5 lg:text-4xl xl:text-5xl">
+                <h1 className="page-title pb-4">
                   Blogs
                 </h1>
                 <p className="text-sm ">
@@ -162,7 +157,7 @@ const BlogPosts = ({ initialArticles, categories, featured }: Props) => {
       </div>
 
       {/* blog posts section */}
-      <div className="bg-maroon-200 lg:my-12">
+      <div className="bg-brand-50 lg:my-12">
         <div className="container">
           <div className="py-12">
             <h2 className="text-lg capitalize font-bold my-5 md:text-center md:text-xl md:max-w-xl md:mx-auto lg:text-2xl ">
@@ -213,7 +208,7 @@ const BlogPosts = ({ initialArticles, categories, featured }: Props) => {
                   type="search"
                   defaultValue={term}
                   placeholder="Search articles…"
-                  className="w-full rounded-full border border-gray-300 bg-white px-4 py-2 text-sm focus:border-red-700 focus:outline-none focus:ring-1 focus:ring-red-700"
+                  className="field"
                 />
               </form>
             </div>
@@ -227,7 +222,7 @@ const BlogPosts = ({ initialArticles, categories, featured }: Props) => {
             {isLoading && !data && <LoadingSpinner />}
 
             {error && !data && (
-              <p role="alert" className="rounded-lg bg-red-50 p-4 text-center text-red-800">
+              <p role="alert" className="rounded-lg bg-brand-50 p-4 text-center text-brand-800">
                 We couldn&apos;t load the articles right now. Please try again shortly.
               </p>
             )}

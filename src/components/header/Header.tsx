@@ -7,9 +7,9 @@ import Socials from "../Socials";
 import { DesktopProductTypesNav, MobileProductTypesNav } from "./ProductTypesNav";
 
 const navLink =
-  "text-gray-700 hover:text-red-700 font-medium transition-colors";
+  "text-gray-700 hover:text-brand-700 font-medium transition-colors";
 const mobileLink =
-  "block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors";
+  "block px-4 py-3 text-gray-700 hover:bg-brand-50 hover:text-brand-700 rounded-md transition-colors";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -18,7 +18,7 @@ const Header = () => {
   return (
     <header className="bg-white shadow-sm border-b border-gray-300">
       {/* Top Contact Bar - Hidden on mobile */}
-      <div className="hidden lg:block bg-red-700 border-b">
+      <div className="hidden lg:block bg-brand-700 border-b">
         <div className="container mx-auto px-4 py-2">
           <div className="flex justify-between items-center text-xs text-gray-50">
             <p>
@@ -78,7 +78,7 @@ const Header = () => {
             <Button
               url="/quotes"
               title="Request Quote"
-              className="hidden lg:block border-2 lg:rounded-lg border-red-700 text-red-700 hover:bg-red-700 hover:text-gray-50 transition-colors"
+              className="hidden lg:inline-flex"
             />
 
             {/* Mobile Menu Toggle */}
@@ -137,14 +137,14 @@ const Header = () => {
             <div className="mt-6 pt-6 border-t text-center">
               <p className="text-sm text-gray-600 mb-2">
                 <span>Call us: </span>
-                <Link href="tel:+254791333689" className="text-red-700">
+                <Link href="tel:+254791333689" className="text-brand-700">
                   +254791333689
                 </Link>
               </p>
               <p className="text-sm text-gray-600 mb-4">
                 <Link
                   href="mailto:info@rubyinteriors.co.ke"
-                  className="text-red-700"
+                  className="text-brand-700"
                 >
                   info@rubyinteriors.co.ke
                 </Link>

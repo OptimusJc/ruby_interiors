@@ -56,13 +56,13 @@ const Quotes = () => {
       <div className="mx-auto lg:px-4">
         <div className="max-w-2xl mx-auto py-12 lg:max-w-7xl">
           <div className="text-center">
-            <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            <h1 className="page-title">
               Request Quote
             </h1>
           </div>
 
           {documentId && product && (
-            <div className="mx-auto mt-8 flex max-w-xl items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+            <div className="mx-auto mt-8 flex max-w-xl items-center gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
               <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
                 <StoreImage
                   src={image}
@@ -78,7 +78,7 @@ const Quotes = () => {
                 </p>
                 <Link
                   href={productHref(product.slug)}
-                  className="block truncate font-semibold text-gray-900 hover:text-red-700"
+                  className="block truncate font-semibold text-gray-900 hover:text-brand-700"
                 >
                   {product.name}
                 </Link>
@@ -106,7 +106,7 @@ const Quotes = () => {
                 shallow
                 replace
                 aria-label="Remove product from quote"
-                className="text-sm text-gray-500 hover:text-red-700"
+                className="text-sm text-gray-500 hover:text-brand-700"
               >
                 Remove
               </Link>

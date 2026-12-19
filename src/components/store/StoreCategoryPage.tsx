@@ -125,13 +125,13 @@ function CategoryContent({
             {error && !data && (
               <div
                 role="alert"
-                className="rounded border border-gray-200 bg-white p-8 text-center text-gray-700"
+                className="rounded-lg border border-gray-200 bg-white p-8 text-center text-gray-700"
               >
                 <p>We couldn&apos;t load {scopeName.toLowerCase()} right now.</p>
                 <button
                   type="button"
                   onClick={() => mutate()}
-                  className="mt-3 text-sm font-semibold text-[#9b1c21] underline"
+                  className="mt-3 text-sm font-semibold text-brand-700 underline"
                 >
                   Try again
                 </button>
@@ -139,7 +139,7 @@ function CategoryContent({
             )}
 
             {data && products.length === 0 && (
-              <div className="rounded border border-gray-200 bg-white px-6 py-14 text-center">
+              <div className="rounded-lg border border-gray-200 bg-white px-6 py-14 text-center">
                 <h2 className="text-2xl font-semibold text-gray-900">
                   No {scopeName.toLowerCase()} available yet
                 </h2>

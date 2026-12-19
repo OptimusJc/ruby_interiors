@@ -7,6 +7,8 @@ import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { FormData } from "@/utils/PropTypes";
 import Requests from "@/utils/Requests";
 import type { InquiryItem } from "@/types/strapi";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/utils/classname";
 
 const schema = yup.object().shape({
   firstName: yup
@@ -119,13 +121,13 @@ const Form = ({ title, quoteItems }: FormProps) => {
   };
 
   return (
-    <section className="pt-16 bg-gray-50/70 lg:px-8">
+    <section className="pt-16 lg:px-8">
       <div className="max-w-full mx-auto">
         {/* Card with subtle glassmorphism + soft shadow */}
-        <div className="grid gap-6 p-4 overflow-hidden border shadow-xl  bg-white/70 backdrop-blur-lg rounded-3xl shadow-teal-900/10 border-white/30 lg:grid-cols-2 sm:p-10">
+        <div className="grid gap-8 overflow-hidden rounded-lg border border-gray-200 bg-white p-5 shadow-sm lg:grid-cols-2 sm:p-10">
           {/* LEFT SIDE - Information */}
           <div className="flex flex-col justify-center space-y-7 lg:space-y-4">
-            <h2 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl lg:text-4xl">
+            <h2 className="section-title">
               Request a Consultation
             </h2>
 
@@ -134,21 +136,21 @@ const Form = ({ title, quoteItems }: FormProps) => {
               interior design team will help you select the perfect:
             </p>
 
-            <ul className="space-y-4 text-gray-700 text-[14px]">
+            <ul className="space-y-4 text-gray-700 text-sm">
               <li className="flex items-start">
-                <span className="mt-1 mr-3 font-bold text-teal-600">✔</span>
+                <span className="mt-1 mr-3 font-bold text-brand-700">✔</span>
                 Premium window blinds & films
               </li>
               <li className="flex items-start">
-                <span className="mt-1 mr-3 font-bold text-teal-600">✔</span>
+                <span className="mt-1 mr-3 font-bold text-brand-700">✔</span>
                 Custom wall murals & wallpapers
               </li>
               <li className="flex items-start">
-                <span className="mt-1 mr-3 font-bold text-teal-600">✔</span>
+                <span className="mt-1 mr-3 font-bold text-brand-700">✔</span>
                 Luxury carpets & flooring solutions
               </li>
               <li className="flex items-start">
-                <span className="mt-1 mr-3 font-bold text-teal-600">✔</span>
+                <span className="mt-1 mr-3 font-bold text-brand-700">✔</span>
                 Tailored interior styling advice
               </li>
             </ul>
@@ -170,7 +172,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
               <div>
                 <label
                   htmlFor="firstName"
-                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                  className="field-label"
                 >
                   First Name *
                 </label>
@@ -178,12 +180,6 @@ const Form = ({ title, quoteItems }: FormProps) => {
                   id="firstName"
                   placeholder="Your first name"
                   error={errors.firstName?.message}
-                  className={`
-                w-full rounded-xl border-gray-300 
-                bg-white/70 backdrop-blur-sm
-                focus:border-teal-500 focus:ring-teal-500/30
-                shadow-sm transition-all
-              `}
                   {...register("firstName", {
                     required: "First name is required",
                   })}
@@ -193,7 +189,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
               <div>
                 <label
                   htmlFor="lastName"
-                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                  className="field-label"
                 >
                   Last Name *
                 </label>
@@ -201,12 +197,6 @@ const Form = ({ title, quoteItems }: FormProps) => {
                   id="lastName"
                   placeholder="Your last name"
                   error={errors.lastName?.message}
-                  className={`
-                w-full rounded-xl border-gray-300 
-                bg-white/70 backdrop-blur-sm
-                focus:border-teal-500 focus:ring-teal-500/30
-                shadow-sm transition-all
-              `}
                   {...register("lastName", {
                     required: "Last name is required",
                   })}
@@ -219,7 +209,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                  className="field-label"
                 >
                   Email *
                 </label>
@@ -228,12 +218,6 @@ const Form = ({ title, quoteItems }: FormProps) => {
                   type="email"
                   placeholder="name@company.com"
                   error={errors.email?.message}
-                  className={`
-                w-full rounded-xl border-gray-300 
-                bg-white/70 backdrop-blur-sm
-                focus:border-teal-500 focus:ring-teal-500/30
-                shadow-sm transition-all
-              `}
                   {...register("email", {
                     required: "Email is required",
                     pattern: {
@@ -247,7 +231,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
               <div>
                 <label
                   htmlFor="contact"
-                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                  className="field-label"
                 >
                   Phone Number *
                 </label>
@@ -256,12 +240,6 @@ const Form = ({ title, quoteItems }: FormProps) => {
                   type="tel"
                   placeholder="+254 xxx xxx-xxxx"
                   error={errors.contact?.message}
-                  className={`
-                w-full rounded-xl border-gray-300 
-                bg-white/70 backdrop-blur-sm
-                focus:border-teal-500 focus:ring-teal-500/30
-                shadow-sm transition-all
-              `}
                   {...register("contact", {
                     required: "Phone number is required",
                   })}
@@ -274,7 +252,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
                 <div>
                   <label
                     htmlFor="preferredContact"
-                    className="block text-sm font-medium text-gray-700 mb-1.5"
+                    className="field-label"
                   >
                     How should we reach you?
                   </label>
@@ -282,7 +260,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
                     id="preferredContact"
                     defaultValue="whatsapp"
                     {...register("preferredContact")}
-                    className="w-full rounded-full border-gray-300 bg-white/70 px-5 py-3 text-[14px] shadow-sm focus:border-teal-500 focus:ring-teal-500/30"
+                    className="field"
                   >
                     <option value="whatsapp">WhatsApp</option>
                     <option value="phone">Phone call</option>
@@ -307,7 +285,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
             <div>
               <label
                 htmlFor="message"
-                className="block text-sm font-medium text-gray-700 mb-1.5"
+                className="field-label"
               >
                 Tell us about your space and requirements *
               </label>
@@ -318,17 +296,10 @@ const Form = ({ title, quoteItems }: FormProps) => {
                 {...register("message", {
                   required: "Project details are required",
                 })}
-                className={`
-              w-full rounded-xl px-5 py-4 
-              border border-gray-300 
-              bg-white/70 backdrop-blur-sm
-              focus:border-teal-500 focus:ring-teal-500/30 
-              shadow-sm transition-all resize-y min-h-[120px]
-              ${errors.message ? "border-red-400 focus:border-red-400 ring-red-400/30" : ""}
-            `}
+                className={`field min-h-[120px] resize-y ${errors.message ? "field-error" : ""}`}
               />
               {errors.message && (
-                <p className="mt-1.5 text-sm text-red-600">
+                <p className="mt-1.5 text-sm text-brand-600">
                   {errors.message.message}
                 </p>
               )}
@@ -347,24 +318,16 @@ const Form = ({ title, quoteItems }: FormProps) => {
                       ? "Please complete required fields"
                       : "Submit form"
                 }
-                className={`
-                  w-full sm:w-auto px-10 py-4 flex items-center justify-center
-                  rounded-full font-medium text-base 
-                  transition-all duration-300 ease-in-out
-                  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500
-                  ${
-                    !isValid || isSubmitting
-                      ? "bg-gray-400 text-white cursor-not-allowed"
-                      : isSubmitting
-                        ? "bg-teal-700 text-white opacity-70 cursor-wait"
-                        : "bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white shadow-md hover:shadow-lg"
-                  }
-                `}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "w-full sm:w-auto sm:px-10",
+                  isSubmitting && "cursor-wait",
+                )}
               >
                 {isSubmitting ? (
                   <>
                     <svg
-                      className="w-5 h-5 mr-2 text-white animate-spin"
+                      className="h-5 w-5 animate-spin"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -427,11 +390,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           {...props}
-          className={`w-full text-[14px] rounded-full px-5 py-3 bg-white/60 focus:outline-none focus:ring-2 ${
-            error ? "ring-red-500 border border-red-500" : "focus:ring-teal-600"
-          }`}
+          aria-invalid={error ? true : undefined}
+          className={`field ${error ? "field-error" : ""}`}
         />
-        {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-1 text-sm text-brand-600">{error}</p>}
       </div>
     );
   },
