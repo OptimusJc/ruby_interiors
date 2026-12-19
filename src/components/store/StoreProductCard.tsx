@@ -1,6 +1,6 @@
 import Link from "next/link";
 import StoreImage from "./StoreImage";
-import { availability, formatPrice } from "./price";
+import { availability, formatMoney, formatPrice } from "./price";
 import { mediaUrl } from "@/utils/strapi";
 import { productHref } from "@/utils/categories";
 import type { StoreProduct } from "@/types/strapi";
@@ -63,11 +63,7 @@ export default function StoreProductCard({
             {formatPrice(product)}
             {hasSale && (
               <span className="ml-2 text-sm font-normal text-gray-400 line-through">
-                {new Intl.NumberFormat("en-KE", {
-                  style: "currency",
-                  currency: product.currency || "KES",
-                  maximumFractionDigits: 0,
-                }).format(product.price as number)}
+                {formatMoney(product.price as number, product.currency)}
               </span>
             )}
           </p>

@@ -218,7 +218,7 @@ const Footer = () => {
 
           <div className="p-8 mt-4 text-maroon-500 bg-white-100 flex flex-col items-center">
             <p className="font-medium text-center">
-              <span className="pr-1">&copy;{currentDate.getFullYear()}</span>
+              <span className="pr-1" suppressHydrationWarning>&copy;{currentDate.getFullYear()}</span>
               rubyinteriors.co.ke. All rights reserved
             </p>
 

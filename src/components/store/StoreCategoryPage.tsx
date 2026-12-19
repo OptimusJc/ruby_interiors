@@ -31,13 +31,76 @@ function titleCase(slug: string): string {
     .join(" ");
 }
 
+const SECTION_SIZE = 4;
+
+const productGrid =
+  "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+
+/** One heading plus a short preview row of products. */
+function ProductSection({
+  title,
+  requestKey,
+  viewAllHref,
+  hideWhenEmpty,
+}: {
+  title: string;
+  requestKey: string;
+  viewAllHref?: string;
+  hideWhenEmpty?: boolean;
+}) {
+  const { data, error, mutate } = useSWR<StrapiList<StoreProduct>>(
+    requestKey,
+    strapiFetcher,
+  );
+  const products = data?.data ?? [];
+  const total = data?.meta?.pagination?.total ?? products.length;
+
+  if (data && products.length === 0 && hideWhenEmpty) return null;
+
+  return (
+    <section aria-label={title} className="mb-12">
+      <div className="mb-4 flex items-end justify-between gap-4 border-b border-gray-200 pb-2">
+        <h2 className="text-xl font-bold text-gray-900">{title}</h2>
+        {viewAllHref && total > products.length && (
+          <Link
+            href={viewAllHref}
+            className="whitespace-nowrap text-sm font-semibold text-red-700 hover:underline"
+          >
+            View all {total}
+          </Link>
+        )}
+      </div>
+
+      {!data && !error && <LoadingSpinner />}
+      {error && !data && (
+        <p role="alert" className="text-sm text-red-800">
+          We couldn&apos;t load these products.{" "}
+          <button type="button" onClick={() => mutate()} className="font-semibold underline">
+            Try again
+          </button>
+        </p>
+      )}
+      {data && products.length === 0 && (
+        <p className="text-sm text-gray-500">No products in this category yet.</p>
+      )}
+      {products.length > 0 && (
+        <div className={productGrid}>
+          {products.map((product) => (
+            <StoreProductCard key={product.documentId} product={product} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function StoreCategoryPage({
   categorySlug,
   route,
   title: titleProp,
 }: StoreCategoryPageProps) {
   const router = useRouter();
-  const { categories } = useCategories();
+  const { categories, isLoading: categoriesLoading } = useCategories();
 
   // The URL is the single source of truth for the sub-category and page.
   const sub = firstValue(router.query.sub);
@@ -48,9 +111,15 @@ export default function StoreCategoryPage({
   const subcategories = category?.children ?? [];
   const activeSub = subcategories.find((s) => s.slug === sub);
 
+  // A type with sub-categories opens as sections, one per sub-category. Picking
+  // a chip (?sub=) switches to that sub-category's full, paginated list.
+  const showSections = !sub && subcategories.length > 0;
+  // Don't load the flat list while we can't yet tell whether sections apply.
+  const awaitingCategories = !sub && categoriesLoading && !category;
+
   const pagination = { page, pageSize: PRODUCTS_PAGE_SIZE };
   // Wait for the router so deep links don't fire a throwaway request first.
-  const key = !router.isReady
+  const key = !router.isReady || showSections || awaitingCategories
     ? null
     : sub
       ? Requests.productsBySubCategory(sub, pagination)
@@ -127,9 +196,33 @@ export default function StoreCategoryPage({
           </nav>
         )}
 
-        {isLoading && !data && <LoadingSpinner />}
+        {showSections && (
+          <>
+            {subcategories.map((subcategory) => (
+              <ProductSection
+                key={subcategory.slug}
+                title={subcategory.name}
+                requestKey={Requests.productsBySubCategory(subcategory.slug, {
+                  pageSize: SECTION_SIZE,
+                })}
+                viewAllHref={hrefFor(1, subcategory.slug)}
+              />
+            ))}
+            <ProductSection
+              title={`Other ${title}`}
+              requestKey={Requests.productsWithoutSubCategory(categorySlug, {
+                pageSize: SECTION_SIZE,
+              })}
+              hideWhenEmpty
+            />
+          </>
+        )}
 
-        {error && !data && (
+        {(isLoading || awaitingCategories) && !data && !showSections && (
+          <LoadingSpinner />
+        )}
+
+        {error && !data && !showSections && (
           <div
             role="alert"
             className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-800"
@@ -145,7 +238,7 @@ export default function StoreCategoryPage({
           </div>
         )}
 
-        {data && products.length > 0 && (
+        {!showSections && data && products.length > 0 && (
           <>
             <p className="mb-4 text-sm text-gray-500" aria-live="polite">
               {total} {total === 1 ? "product" : "products"}
@@ -153,7 +246,7 @@ export default function StoreCategoryPage({
 
             <section
               aria-label={`${title} products`}
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              className={productGrid}
             >
               {products.map((product, index) => (
                 <StoreProductCard
@@ -172,7 +265,7 @@ export default function StoreCategoryPage({
           </>
         )}
 
-        {data && products.length === 0 && (
+        {!showSections && data && products.length === 0 && (
           <div className="rounded-xl bg-gray-50 px-6 py-12 text-center">
             <h2 className="text-xl font-semibold text-gray-900">
               No {activeSub ? activeSub.name.toLowerCase() : title.toLowerCase()} are available yet

@@ -9,10 +9,13 @@ export function formatDate(value?: string | null): string | null {
   if (!value) return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString("en-KE", {
+  // Fixed locale and time zone: the server and the visitor's browser must
+  // produce identical text or React fails to hydrate.
+  return date.toLocaleDateString("en-GB", {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
 

@@ -55,6 +55,14 @@ const Requests = {
       sort: "sortOrder",
       ...pageParams(page),
     }),
+  /** Products of a type that are not filed under any sub-category. */
+  productsWithoutSubCategory: (slug: string, page: Page = {}) =>
+    strapiQuery("store-products", {
+      "filters[mainCategory][slug][$eq]": slug,
+      "filters[category][id][$null]": "true",
+      sort: "sortOrder",
+      ...pageParams(page),
+    }),
   fetchFeaturedProducts: strapiQuery("store-products", {
     "filters[isFeatured][$eq]": "true",
     sort: "sortOrder",
