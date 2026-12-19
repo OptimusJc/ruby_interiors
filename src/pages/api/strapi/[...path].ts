@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
-const STRAPI_BASE = (process.env.NEXT_PUBLIC_BASE_URL ?? "").replace(/\/+$/, "");
+const STRAPI_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
 
 /** Only public, read-only content types are reachable through this proxy. */
 const ALLOWED_RESOURCES = new Set([
@@ -32,7 +32,7 @@ export default async function handler(
   res.setHeader("Cache-Control", "no-store");
 
   if (!STRAPI_BASE) {
-    console.error("[strapi-proxy] NEXT_PUBLIC_BASE_URL is not set");
+    console.error("[strapi-proxy] NEXT_PUBLIC_API_URL is not set");
     return res.status(500).json({ error: "Backend is not configured" });
   }
 

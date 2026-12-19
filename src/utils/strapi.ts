@@ -1,10 +1,13 @@
 import type { StrapiMedia } from "@/types/strapi";
 
 /** Origin of the Strapi backend (no trailing slash). */
-export const STRAPI_ORIGIN = (process.env.NEXT_PUBLIC_BASE_URL ?? "").replace(
+export const STRAPI_ORIGIN = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(
   /\/+$/,
   "",
 );
+
+/** Shown wherever an image hasn't been uploaded yet (or fails to load). */
+export const PLACEHOLDER_IMAGE = "/placeholder.svg";
 
 /** Error thrown by fetchers; keeps the HTTP status so retries can be decided. */
 export class FetchError extends Error {
@@ -41,7 +44,7 @@ export async function strapiFetcher<T>(url: string): Promise<T> {
  */
 export async function serverStrapi<T>(proxyPath: string): Promise<T> {
   if (!STRAPI_ORIGIN) {
-    throw new Error("NEXT_PUBLIC_BASE_URL is required to reach Strapi.");
+    throw new Error("NEXT_PUBLIC_API_URL is required to reach Strapi.");
   }
 
   const upstream = proxyPath.replace(/^\/api\/strapi\//, "/api/");

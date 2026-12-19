@@ -1,28 +1,25 @@
 import { useRouter } from "next/router";
-import Link from "next/link";
-import useSWR from "swr";
-import Breadcrumb from "@/components/Breadcrumb";
+import useSWR, { SWRConfig } from "swr";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import Meta from "@/components/Meta";
-import Pagination from "@/components/store/Pagination";
-import StoreProductCard from "@/components/store/StoreProductCard";
+import ProductDetail, { CategoryBanner, CategoryNav } from "@/components/store/ProductDetail";
 import useCategories from "@/hooks/useCategories";
-import Requests, { PRODUCTS_PAGE_SIZE } from "@/utils/Requests";
+import {
+  categoryProductsKey,
+  firstValue,
+  type CategoryPageProps,
+} from "@/components/store/categoryPageProps";
 import { strapiFetcher } from "@/utils/strapi";
 import type { StoreProduct, StrapiList } from "@/types/strapi";
 
 type StoreCategoryPageProps = {
   /** Slug of the product type, e.g. "window-blinds". */
   categorySlug: string;
-  /** Path of this page, e.g. "/window-blinds". */
+  /** Path of this page, e.g. "/window-blinds" (kept for the route wrappers). */
   route: string;
   /** Heading; defaults to the category name from the API. */
   title?: string;
 };
-
-function firstValue(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
 
 function titleCase(slug: string): string {
   return slug
@@ -31,248 +28,127 @@ function titleCase(slug: string): string {
     .join(" ");
 }
 
-const SECTION_SIZE = 4;
-
-const productGrid =
-  "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
-
-/** One heading plus a short preview row of products. */
-function ProductSection({
-  title,
-  requestKey,
-  viewAllHref,
-  hideWhenEmpty,
-}: {
-  title: string;
-  requestKey: string;
-  viewAllHref?: string;
-  hideWhenEmpty?: boolean;
-}) {
-  const { data, error, mutate } = useSWR<StrapiList<StoreProduct>>(
-    requestKey,
-    strapiFetcher,
-  );
-  const products = data?.data ?? [];
-  const total = data?.meta?.pagination?.total ?? products.length;
-
-  if (data && products.length === 0 && hideWhenEmpty) return null;
-
+/**
+ * A product type (e.g. Window Blinds) opens on its first sub-category, shown
+ * in the full product layout; the sub-category tabs switch between them.
+ * `fallback` comes from getCategoryPageProps, so the first render (and the
+ * server HTML) already has the categories and products.
+ */
+export default function StoreCategoryPage({
+  fallback,
+  ...props
+}: StoreCategoryPageProps & Partial<CategoryPageProps>) {
   return (
-    <section aria-label={title} className="mb-12">
-      <div className="mb-4 flex items-end justify-between gap-4 border-b border-gray-200 pb-2">
-        <h2 className="text-xl font-bold text-gray-900">{title}</h2>
-        {viewAllHref && total > products.length && (
-          <Link
-            href={viewAllHref}
-            className="whitespace-nowrap text-sm font-semibold text-red-700 hover:underline"
-          >
-            View all {total}
-          </Link>
-        )}
-      </div>
-
-      {!data && !error && <LoadingSpinner />}
-      {error && !data && (
-        <p role="alert" className="text-sm text-red-800">
-          We couldn&apos;t load these products.{" "}
-          <button type="button" onClick={() => mutate()} className="font-semibold underline">
-            Try again
-          </button>
-        </p>
-      )}
-      {data && products.length === 0 && (
-        <p className="text-sm text-gray-500">No products in this category yet.</p>
-      )}
-      {products.length > 0 && (
-        <div className={productGrid}>
-          {products.map((product) => (
-            <StoreProductCard key={product.documentId} product={product} />
-          ))}
-        </div>
-      )}
-    </section>
+    <SWRConfig value={{ fallback: fallback ?? {} }}>
+      <CategoryContent {...props} />
+    </SWRConfig>
   );
 }
 
-export default function StoreCategoryPage({
+function CategoryContent({
   categorySlug,
-  route,
   title: titleProp,
 }: StoreCategoryPageProps) {
   const router = useRouter();
   const { categories, isLoading: categoriesLoading } = useCategories();
 
-  // The URL is the single source of truth for the sub-category and page.
-  const sub = firstValue(router.query.sub);
-  const page = Math.max(1, Number(firstValue(router.query.page)) || 1);
-
   const category = categories.find((c) => c.slug === categorySlug);
   const title = titleProp ?? category?.name ?? titleCase(categorySlug);
   const subcategories = category?.children ?? [];
-  const activeSub = subcategories.find((s) => s.slug === sub);
 
-  // A type with sub-categories opens as sections, one per sub-category. Picking
-  // a chip (?sub=) switches to that sub-category's full, paginated list.
-  const showSections = !sub && subcategories.length > 0;
-  // Don't load the flat list while we can't yet tell whether sections apply.
-  const awaitingCategories = !sub && categoriesLoading && !category;
+  // The URL picks the sub-category; otherwise open on the first one.
+  const querySub = firstValue(router.query.sub);
+  const subSlug = querySub ?? subcategories[0]?.slug;
+  const activeSub =
+    subcategories.find((s) => s.slug === subSlug) ??
+    (subSlug ? { name: titleCase(subSlug), slug: subSlug } : null);
 
-  const pagination = { page, pageSize: PRODUCTS_PAGE_SIZE };
-  // Wait for the router so deep links don't fire a throwaway request first.
-  const key = !router.isReady || showSections || awaitingCategories
+  // Until categories load we can't tell whether this type has sub-categories,
+  // so don't fire a request that would be thrown away.
+  const waitingForCategories = !querySub && !category && categoriesLoading;
+  const key = !router.isReady || waitingForCategories
     ? null
-    : sub
-      ? Requests.productsBySubCategory(sub, pagination)
-      : Requests.productsByMainCategory(categorySlug, pagination);
+    : categoryProductsKey(categorySlug, subSlug);
 
-  const { data, error, isLoading, mutate } = useSWR<StrapiList<StoreProduct>>(
+  const { data, error, mutate } = useSWR<StrapiList<StoreProduct>>(
     key,
     strapiFetcher,
-    { keepPreviousData: true },
   );
 
   const products = data?.data ?? [];
-  const pageCount = data?.meta?.pagination?.pageCount ?? 1;
-  const total = data?.meta?.pagination?.total ?? products.length;
+  const featured = products[0];
+  const scopeName = activeSub?.name ?? title;
 
-  const hrefFor = (nextPage: number, nextSub: string | undefined = sub) => {
-    const query = new URLSearchParams();
-    if (nextSub) query.set("sub", nextSub);
-    if (nextPage > 1) query.set("page", String(nextPage));
-    const qs = query.toString();
-    return `${route}${qs ? `?${qs}` : ""}`;
-  };
+  // The sub-category's own text and SEO when it has them, else the product type's.
+  const sub = subcategories.find((s) => s.slug === activeSub?.slug);
+  const scopeTitle = activeSub ? `${activeSub.name} – ${title}` : title;
+  const bannerText = sub?.description || category?.description;
+  const banner = <CategoryBanner title={scopeTitle} text={bannerText} />;
 
-  const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-sm transition-colors ${
-      active
-        ? "border-red-700 bg-red-700 text-white"
-        : "border-gray-300 text-gray-700 hover:border-red-700 hover:text-red-700"
-    }`;
+  // The API fills seo.metaTitle with the name when the editor left it blank, so
+  // only a title that differs from the name counts as a hand-written one.
+  const scope = sub ?? category;
+  const customTitle =
+    scope?.seo?.metaTitle && scope.seo.metaTitle !== scope.name ? scope.seo.metaTitle : null;
+  const metaTitle = customTitle ?? `${scopeTitle} | Ruby Interiors`;
+  const metaDescription =
+    sub?.seo?.metaDescription ||
+    sub?.description ||
+    category?.seo?.metaDescription ||
+    category?.description ||
+    `Explore our ${scopeName.toLowerCase()} at Ruby Interiors, Nairobi.`;
 
   return (
     <>
-      <Meta
-        title={`${activeSub ? `${activeSub.name} – ` : ""}${title} | Ruby Interiors`}
-        description={
-          category?.description ??
-          `Explore our ${title.toLowerCase()} collection at Ruby Interiors.`
-        }
-      />
-      <Breadcrumb route={route} subcategory={activeSub?.slug ? activeSub.name.toLowerCase().replace(/\s+/g, "-") : undefined} />
+      <Meta title={metaTitle} description={metaDescription} />
 
-      <main className="container mx-auto min-h-screen px-4 py-10">
-        <header className="mb-8">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-red-700">
-            Ruby Interiors collection
-          </p>
-          <h1 className="text-3xl font-bold text-gray-900">
-            {activeSub ? `${title}: ${activeSub.name}` : title}
-          </h1>
-          <p className="mt-3 max-w-2xl text-gray-600">
-            {category?.description ??
-              `Browse our available ${title.toLowerCase()}. Select a product to enquire about availability, measurements, or installation.`}
-          </p>
-        </header>
+      <main className="container py-8">
+        {featured ? (
+          <ProductDetail
+            key={featured.documentId}
+            product={featured}
+            activeSub={activeSub}
+            related={products.slice(1)}
+            relatedTitle={`More ${scopeName}`}
+            intro={banner}
+          />
+        ) : (
+          <div className="flex flex-col gap-12">
+            <CategoryNav
+              main={{ name: title, slug: categorySlug }}
+              activeSub={activeSub}
+              intro={banner}
+            />
 
-        {subcategories.length > 0 && (
-          <nav
-            aria-label={`${title} subcategories`}
-            className="mb-8 flex flex-wrap gap-2"
-          >
-            <Link href={hrefFor(1, "")} className={chip(!sub)} aria-current={!sub ? "page" : undefined}>
-              All {title}
-            </Link>
-            {subcategories.map((subcategory) => (
-              <Link
-                key={subcategory.slug}
-                href={hrefFor(1, subcategory.slug)}
-                className={chip(sub === subcategory.slug)}
-                aria-current={sub === subcategory.slug ? "page" : undefined}
+            {!data && !error && <LoadingSpinner />}
+
+            {error && !data && (
+              <div
+                role="alert"
+                className="rounded border border-gray-200 bg-white p-8 text-center text-gray-700"
               >
-                {subcategory.name}
-              </Link>
-            ))}
-          </nav>
-        )}
+                <p>We couldn&apos;t load {scopeName.toLowerCase()} right now.</p>
+                <button
+                  type="button"
+                  onClick={() => mutate()}
+                  className="mt-3 text-sm font-semibold text-[#9b1c21] underline"
+                >
+                  Try again
+                </button>
+              </div>
+            )}
 
-        {showSections && (
-          <>
-            {subcategories.map((subcategory) => (
-              <ProductSection
-                key={subcategory.slug}
-                title={subcategory.name}
-                requestKey={Requests.productsBySubCategory(subcategory.slug, {
-                  pageSize: SECTION_SIZE,
-                })}
-                viewAllHref={hrefFor(1, subcategory.slug)}
-              />
-            ))}
-            <ProductSection
-              title={`Other ${title}`}
-              requestKey={Requests.productsWithoutSubCategory(categorySlug, {
-                pageSize: SECTION_SIZE,
-              })}
-              hideWhenEmpty
-            />
-          </>
-        )}
-
-        {(isLoading || awaitingCategories) && !data && !showSections && (
-          <LoadingSpinner />
-        )}
-
-        {error && !data && !showSections && (
-          <div
-            role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-red-800"
-          >
-            <p>We couldn&apos;t load {title.toLowerCase()} right now.</p>
-            <button
-              type="button"
-              onClick={() => mutate()}
-              className="mt-3 font-semibold underline"
-            >
-              Try again
-            </button>
-          </div>
-        )}
-
-        {!showSections && data && products.length > 0 && (
-          <>
-            <p className="mb-4 text-sm text-gray-500" aria-live="polite">
-              {total} {total === 1 ? "product" : "products"}
-            </p>
-
-            <section
-              aria-label={`${title} products`}
-              className={productGrid}
-            >
-              {products.map((product, index) => (
-                <StoreProductCard
-                  key={product.documentId}
-                  product={product}
-                  priority={index < 4}
-                />
-              ))}
-            </section>
-
-            <Pagination
-              page={page}
-              pageCount={pageCount}
-              hrefFor={(n) => hrefFor(n)}
-            />
-          </>
-        )}
-
-        {!showSections && data && products.length === 0 && (
-          <div className="rounded-xl bg-gray-50 px-6 py-12 text-center">
-            <h2 className="text-xl font-semibold text-gray-900">
-              No {activeSub ? activeSub.name.toLowerCase() : title.toLowerCase()} are available yet
-            </h2>
-            <p className="mt-2 text-gray-600">
-              Please check back soon or contact us for help.
-            </p>
+            {data && products.length === 0 && (
+              <div className="rounded border border-gray-200 bg-white px-6 py-14 text-center">
+                <h2 className="text-2xl font-semibold text-gray-900">
+                  No {scopeName.toLowerCase()} available yet
+                </h2>
+                <p className="mt-2 text-gray-600">
+                  Please check back soon, or contact us and we&apos;ll help you
+                  find what you need.
+                </p>
+              </div>
+            )}
           </div>
         )}
       </main>

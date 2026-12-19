@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { PLACEHOLDER_IMAGE } from "@/utils/strapi";
 import type { Product } from "@/types";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
@@ -63,7 +64,7 @@ export default function ProductCard({
       <Card className="flex flex-col overflow-hidden h-full bg-gray-100 shadow-sm group-hover:shadow-lg transition-shadow duration-300 rounded-3xl border border-gray-200 relative">
         <div className="aspect-[5/4] relative rounded-t-lg overflow-hidden">
           <Image
-            src={product?.imageUrl}
+            src={product?.imageUrl || PLACEHOLDER_IMAGE}
             alt={product?.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

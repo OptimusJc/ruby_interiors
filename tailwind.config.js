@@ -11,6 +11,8 @@ module.exports = {
         },
         "black-100": "#000000",
         white: {
+          // Keeps plain `text-white` / `bg-white` working alongside the shades.
+          DEFAULT: "#ffffff",
           100: "#f8fafc",
           200: "#e2e8f0",
           300: "#94a3b8",

@@ -54,6 +54,12 @@ export type StoreCategory = StrapiBase & {
   image?: StrapiMedia | null;
   parent?: Pick<StoreCategory, "id" | "documentId" | "name" | "slug"> | null;
   children?: StoreCategory[] | null;
+  /** Always filled by the API: empty fields fall back to the name and description. */
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    shareImage?: StrapiMedia | null;
+  } | null;
 };
 
 export type ProductVariant = {

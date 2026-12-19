@@ -4,7 +4,7 @@
 const strapiImagePatterns = (() => {
   try {
     const { protocol, hostname, port } = new URL(
-      process.env.NEXT_PUBLIC_BASE_URL || "",
+      process.env.NEXT_PUBLIC_API_URL || "",
     );
     return [{ protocol: protocol.replace(":", ""), hostname, port }];
   } catch {
@@ -13,18 +13,15 @@ const strapiImagePatterns = (() => {
 })();
 
 const nextConfig = {
+  // Lets a second dev server run beside yours without sharing (and fighting
+  // over) .next, e.g. NEXT_DIST_DIR=.next-preview next dev -p 3123.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   async headers() {
+    // No rule for /_next/static: Next already serves those as immutable in
+    // production, where file names are content-hashed. In development the names
+    // are NOT hashed (e.g. webpack.js), so forcing "immutable" there made the
+    // browser keep stale chunks and Fast Refresh reload forever.
     return [
-      {
-        // Next.js static chunks are content-hashed → safe to cache forever.
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
       {
         // Optimised images from next/image are already fingerprinted.
         source: "/_next/image",

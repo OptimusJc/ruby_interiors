@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
-const STRAPI_BASE = (process.env.NEXT_PUBLIC_BASE_URL ?? "").replace(/\/+$/, "");
+const STRAPI_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
 const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY;
 const UPSTREAM_TIMEOUT_MS = 10_000;
 
@@ -44,7 +44,7 @@ export default async function handler(
   }
 
   if (!STRAPI_BASE) {
-    console.error("[inquiries] NEXT_PUBLIC_BASE_URL is not set");
+    console.error("[inquiries] NEXT_PUBLIC_API_URL is not set");
     return res.status(500).json({ error: "Backend is not configured" });
   }
 

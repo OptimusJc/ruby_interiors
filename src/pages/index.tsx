@@ -3,6 +3,7 @@ import { GetStaticProps, InferGetStaticPropsType } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Carousel from "react-multi-carousel";
+import CarouselArrow from "@/components/CarouselArrow";
 import "react-multi-carousel/lib/styles.css";
 
 import { clients } from "../utils/imageUtils";
@@ -33,6 +34,8 @@ import {
   RESPONSIVE_CONFIG_2,
 } from "@/utils/utilFunctions";
 
+const HIGH_PRIORITY = { fetchpriority: "high" } as Record<string, string>;
+
 type HeroPropType = {
   heroBackgroundImage: string;
   heroImage: string;
@@ -56,13 +59,14 @@ const Home = ({
   return (
     <>
       <Head>
+        {/* React 18 only passes the lowercase spelling through to the DOM. */}
         <link
-          fetchPriority="high"
+          {...HIGH_PRIORITY}
           rel="preload"
           href={heroBackgroundImage}
           as="image"
         />
-        <link fetchPriority="high" rel="preload" href={heroImage} as="image" />
+        <link {...HIGH_PRIORITY} rel="preload" href={heroImage} as="image" />
       </Head>
       <main>
         {/* hero section */}
@@ -172,52 +176,8 @@ const Home = ({
                 sliderClass="h-full"
                 arrows={true}
                 renderArrowsWhenDisabled={false}
-                customLeftArrow={
-                  <button
-                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4
-                           bg-gray-200/30 shadow-lg rounded-full p-4 z-10
-                           hover:bg-red-700/10 hover:shadow-xl
-                           transition-all duration-300 group border border-gray-300"
-                  >
-                    <svg
-                      className="w-5 h-5 text-gray-600 group-hover:text-red-700 
-                           transition-colors duration-300"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M15 19l-7-7 7-7"
-                      />
-                    </svg>
-                  </button>
-                }
-                customRightArrow={
-                  <button
-                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4
-                           bg-gray-200/30 shadow-lg rounded-full p-4 z-10
-                           hover:bg-red-700/10 hover:shadow-xl
-                           transition-all duration-300 group border border-gray-300"
-                  >
-                    <svg
-                      className="w-5 h-5 text-gray-600 group-hover:text-red-700 
-                           transition-colors duration-300"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
-                  </button>
-                }
+                customLeftArrow={<CarouselArrow direction="left" />}
+                customRightArrow={<CarouselArrow direction="right" />}
               >
                 {testimonies &&
                   testimonies?.result.reviews.map((testimony: Testimony) => {

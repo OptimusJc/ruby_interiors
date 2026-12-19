@@ -1,8 +1,11 @@
 import Requests from "@/utils/Requests";
-import { mediaUrl, serverStrapi, strapiFetcher } from "@/utils/strapi";
+import {
+  PLACEHOLDER_IMAGE,
+  mediaUrl,
+  serverStrapi,
+  strapiFetcher,
+} from "@/utils/strapi";
 import type { Article, StrapiList } from "@/types/strapi";
-
-const FALLBACK_IMAGE = "/blogs/09C9701.jpg";
 
 /** Slim card shape used by the home-page carousel. */
 export type BlogCard = {
@@ -19,7 +22,7 @@ export function toBlogCard(article: Article): BlogCard {
     slug: article.slug,
     title: article.title,
     description: article.excerpt ?? "",
-    url: mediaUrl(article.coverImage, "medium") ?? FALLBACK_IMAGE,
+    url: mediaUrl(article.coverImage, "medium") ?? PLACEHOLDER_IMAGE,
   };
 }
 

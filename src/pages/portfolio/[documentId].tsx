@@ -3,9 +3,13 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import Meta from "@/components/Meta";
-import { PORTFOLIO_FALLBACK_IMAGE } from "@/components/portfolio/Portfolio";
 import Requests from "@/utils/Requests";
-import { FetchError, mediaUrl, serverStrapi } from "@/utils/strapi";
+import {
+  FetchError,
+  PLACEHOLDER_IMAGE,
+  mediaUrl,
+  serverStrapi,
+} from "@/utils/strapi";
 import type { Portfolio, StrapiOne } from "@/types/strapi";
 
 type Props = { project: Portfolio };
@@ -34,7 +38,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
 };
 
 export default function PortfolioProject({ project }: Props) {
-  const image = mediaUrl(project.image, "large") ?? PORTFOLIO_FALLBACK_IMAGE;
+  const image = mediaUrl(project.image, "large") ?? PLACEHOLDER_IMAGE;
 
   return (
     <>

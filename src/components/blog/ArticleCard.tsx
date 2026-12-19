@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { mediaUrl } from "@/utils/strapi";
+import { PLACEHOLDER_IMAGE, mediaUrl } from "@/utils/strapi";
 import type { Article } from "@/types/strapi";
-
-export const FALLBACK_BLOG_IMAGE = "/blogs/Verticle-Blinds-blue.jpg";
 
 export function formatDate(value?: string | null): string | null {
   if (!value) return null;
@@ -20,7 +18,7 @@ export function formatDate(value?: string | null): string | null {
 }
 
 export default function ArticleCard({ article }: { article: Article }) {
-  const image = mediaUrl(article.coverImage, "medium") ?? FALLBACK_BLOG_IMAGE;
+  const image = mediaUrl(article.coverImage, "medium") ?? PLACEHOLDER_IMAGE;
   const date = formatDate(article.publishedOn ?? article.publishedAt);
 
   return (

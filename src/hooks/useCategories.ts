@@ -3,7 +3,7 @@ import Requests from "@/utils/Requests";
 import { strapiFetcher } from "@/utils/strapi";
 import type { StoreCategory, StrapiList } from "@/types/strapi";
 
-const bySortOrder = (a: StoreCategory, b: StoreCategory) =>
+export const bySortOrder = (a: StoreCategory, b: StoreCategory) =>
   (a.sortOrder ?? 0) - (b.sortOrder ?? 0) || a.name.localeCompare(b.name);
 
 /**

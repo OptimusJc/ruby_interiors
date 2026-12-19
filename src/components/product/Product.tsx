@@ -1,15 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-type ProductType<T> = {
-  key: T;
+type ProductProps = {
   href: string;
   url: any;
   title: string;
   description: string;
 };
 
-function Product<T>({ key, href, url, title, description }: ProductType<T>) {
+function Product({ href, url, title, description }: ProductProps) {
   return (
     <Link
       href={`/${href}`}
@@ -32,7 +31,7 @@ function Product<T>({ key, href, url, title, description }: ProductType<T>) {
           className="w-full h-56 md:h-36 lg:h-64 object-cover
                      transition-transform duration-500 ease-out
                      group-hover:scale-110"
-          alt="product item"
+          alt={title}
         />
 
         {/* Gradient Overlay on Hover */}

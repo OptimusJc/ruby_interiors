@@ -3,10 +3,8 @@ import Link from "next/link";
 import useSWR from "swr";
 import LoadingSpinner from "../LoadingSpinner";
 import Requests from "@/utils/Requests";
-import { mediaUrl, strapiFetcher } from "@/utils/strapi";
+import { PLACEHOLDER_IMAGE, mediaUrl, strapiFetcher } from "@/utils/strapi";
 import type { Portfolio as PortfolioItem, StrapiList } from "@/types/strapi";
-
-export const PORTFOLIO_FALLBACK_IMAGE = "/desktop_hero.webp";
 
 export function PortfolioCard({
   project,
@@ -15,7 +13,7 @@ export function PortfolioCard({
   project: PortfolioItem;
   priority?: boolean;
 }) {
-  const url = mediaUrl(project.image, "medium") ?? PORTFOLIO_FALLBACK_IMAGE;
+  const url = mediaUrl(project.image, "medium") ?? PLACEHOLDER_IMAGE;
 
   return (
     <Link

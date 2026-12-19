@@ -6,15 +6,17 @@ import { useRouter } from "next/router";
 import useSWR from "swr";
 import ReactMarkdown from "react-markdown";
 
-import ArticleCard, {
-  FALLBACK_BLOG_IMAGE,
-  formatDate,
-} from "@/components/blog/ArticleCard";
+import ArticleCard, { formatDate } from "@/components/blog/ArticleCard";
 import BlocksContent from "@/components/blog/BlocksContent";
 import Meta from "@/components/Meta";
 import StoreProductCard from "@/components/store/StoreProductCard";
 import Requests from "@/utils/Requests";
-import { mediaUrl, serverStrapi, strapiFetcher } from "@/utils/strapi";
+import {
+  PLACEHOLDER_IMAGE,
+  mediaUrl,
+  serverStrapi,
+  strapiFetcher,
+} from "@/utils/strapi";
 import type { Article, StrapiList } from "@/types/strapi";
 
 type Props = {
@@ -140,7 +142,7 @@ export default function ArticlePage({ article }: Props) {
           <article className="py-2 lg:w-full lg:max-w-2xl xl:max-w-3xl">
             <Image
               priority
-              src={cover ?? FALLBACK_BLOG_IMAGE}
+              src={cover ?? PLACEHOLDER_IMAGE}
               alt={article.coverImage?.alternativeText || article.title}
               width={900}
               height={600}

@@ -16,9 +16,17 @@ const SITEKEY = "6LcVGGsrAAAAAAowmNw3jtymjxP6_oKtlhIrAME_";
 
 const Quotes = () => {
   const router = useRouter();
-  const raw = router.query.product;
-  const documentId = Array.isArray(raw) ? raw[0] : raw;
-  const [quantity, setQuantity] = useState(1);
+  const param = (name: string) => {
+    const value = router.query[name];
+    return Array.isArray(value) ? value[0] : value;
+  };
+  const documentId = param("product");
+  // Selections carried over from the product page.
+  const variantLabel = param("variant");
+  const notes = param("notes");
+  const initialQty = Math.min(9999, Math.max(1, Number(param("qty")) || 1));
+  const [quantity, setQuantity] = useState<number | null>(null);
+  const qty = quantity ?? initialQty;
 
   // Strapi 5 addresses a single product by documentId.
   const { data, error } = useSWR<StrapiOne<StoreProduct>>(
@@ -33,7 +41,9 @@ const Quotes = () => {
           {
             product: product.documentId,
             productName: product.name,
-            quantity,
+            variantLabel,
+            quantity: qty,
+            notes,
           },
         ]
       : [];
@@ -56,7 +66,6 @@ const Quotes = () => {
               <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
                 <StoreImage
                   src={image}
-                  categorySlug={product.mainCategory?.slug}
                   alt={product.name}
                   fill
                   sizes="80px"
@@ -73,13 +82,18 @@ const Quotes = () => {
                 >
                   {product.name}
                 </Link>
+                {(variantLabel || notes) && (
+                  <p className="truncate text-xs text-gray-500">
+                    {[variantLabel, notes].filter(Boolean).join(" · ")}
+                  </p>
+                )}
                 <label className="mt-1 flex items-center gap-2 text-sm text-gray-600">
                   Quantity
                   <input
                     type="number"
                     min={1}
                     max={9999}
-                    value={quantity}
+                    value={qty}
                     onChange={(e) =>
                       setQuantity(Math.min(9999, Math.max(1, Number(e.target.value) || 1)))
                     }

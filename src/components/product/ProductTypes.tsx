@@ -2,8 +2,7 @@ import Product from "./Product";
 import useCategories from "@/hooks/useCategories";
 import { productServices } from "@/utils/imageUtils";
 import { categoryHref } from "@/utils/categories";
-import { mediaUrl } from "@/utils/strapi";
-import { fallbackImage } from "@/components/store/StoreImage";
+import { PLACEHOLDER_IMAGE, mediaUrl } from "@/utils/strapi";
 
 /** "Products & Services" cards: product types from the API, static list as fallback. */
 export default function ProductTypes() {
@@ -35,7 +34,7 @@ export default function ProductTypes() {
           <Product
             key={category.documentId}
             href={href.replace(/^\//, "")}
-            url={mediaUrl(category.image, "medium") ?? known?.url ?? fallbackImage(category.slug)}
+            url={mediaUrl(category.image, "medium") ?? known?.url ?? PLACEHOLDER_IMAGE}
             description={category.description ?? known?.description ?? ""}
             title={category.name}
           />

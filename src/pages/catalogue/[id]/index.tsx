@@ -20,6 +20,7 @@ import ProductCard from "@/components/catalogue/ProductCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { PLACEHOLDER_IMAGE } from "@/utils/strapi";
 import { WhatsAppIcon } from "@/components/icons/WhatsappIcon";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
@@ -283,16 +284,14 @@ function ProductDetailPageContent() {
             <div className="flex-grow order-1 md:order-2">
               <div className="bg-gray-200 rounded-2xl py-4 md:p-4 h-full flex items-center justify-center">
                 <div className="aspect-[5/4] w-full max-w-2xl rounded-xl overflow-hidden bg-muted relative">
-                  {activeImage && (
-                    <Image
-                      src={activeImage}
-                      alt={product.name}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                      priority
-                    />
-                  )}
+                  <Image
+                    src={activeImage || PLACEHOLDER_IMAGE}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                    priority
+                  />
                 </div>
               </div>
             </div>

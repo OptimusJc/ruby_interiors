@@ -4,6 +4,7 @@ import * as React from "react";
 import type { Product } from "@/types";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import Image from "next/image";
+import { PLACEHOLDER_IMAGE } from "@/utils/strapi";
 import { Separator } from "../ui/separator";
 import { ScrollArea } from "../ui/scroll-area";
 import { WhatsAppIcon } from "../icons/WhatsappIcon";
@@ -118,16 +119,14 @@ export default function ProductPreviewModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
             <div className="p-6 flex flex-col gap-4">
               <div className="aspect-[5/4] w-full rounded-xl overflow-hidden bg-muted relative">
-                {activeImage && (
-                  <Image
-                    src={activeImage}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                    priority
-                  />
-                )}
+                <Image
+                  src={activeImage || PLACEHOLDER_IMAGE}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                  priority
+                />
               </div>
               <div className="grid grid-cols-5 gap-3">
                 {allImages.map((img, index) => (

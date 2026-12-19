@@ -72,9 +72,13 @@ const Requests = {
   /** Strapi 5 addresses a single entry by documentId. */
   productByDocumentId: (documentId: string) =>
     strapiProxy(`/api/store-products/${encodeURIComponent(documentId)}`),
+  /** Matches name, SKU, pattern or colour. */
   searchProducts: (term: string, page: Page = {}) =>
     strapiQuery("store-products", {
-      "filters[name][$containsi]": term,
+      "filters[$or][0][name][$containsi]": term,
+      "filters[$or][1][sku][$containsi]": term,
+      "filters[$or][2][pattern][$containsi]": term,
+      "filters[$or][3][color][$containsi]": term,
       sort: "sortOrder",
       ...pageParams(page),
     }),

@@ -190,17 +190,32 @@ const Contact: React.FC = ({ contactInfo }: any) => {
 export const getStaticProps: GetStaticProps<{
   contactInfo: ContactType;
 }> = async () => {
-  const res = await fetch(
-    "https://ruby-app-5zy29.ondigitalocean.app/api/contact?populate=*",
-  );
-  const data = await res.json();
-  const contactInfo = data.data.attributes;
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
+  if (!apiUrl) {
+    throw new Error("NEXT_PUBLIC_API_URL is not set");
+  }
 
-  return {
-    props: {
-      contactInfo,
-    },
-  };
+  try {
+    const res = await fetch(`${apiUrl}/api/contact?populate=*`);
+    if (!res.ok) {
+      throw new Error(`Strapi responded with HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    // Strapi 5 returns flat entries; Strapi 4 nested them under `attributes`.
+    const contactInfo = data?.data?.attributes ?? data?.data;
+    if (!contactInfo) {
+      throw new Error("Contact info is missing from the response");
+    }
+
+    return {
+      props: { contactInfo },
+      revalidate: 600,
+    };
+  } catch (error) {
+    console.error("[contact] failed to load contact info", error);
+    return { notFound: true, revalidate: 60 };
+  }
 };
 
 export default Contact;

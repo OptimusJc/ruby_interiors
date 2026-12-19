@@ -26,6 +26,11 @@ Sentry.init({
   // Enable sending user PII (Personally Identifiable Information)
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#sendDefaultPii
   sendDefaultPii: true,
+
+  // Next.js rejects a page change with this error when a newer navigation
+  // replaces it (e.g. a second click while the first page is still loading).
+  // It is expected behaviour, not a bug, so keep it out of Sentry.
+  ignoreErrors: [/Loading initial props cancelled/, /Abort fetching component for route/],
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
