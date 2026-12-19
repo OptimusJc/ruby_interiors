@@ -47,6 +47,10 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "rubyinteriors-test-lzyol.ondigitalocean.app",
+      },
+      {
+        protocol: "https",
         hostname: "firebasestorage.googleapis.com",
       },
     ],

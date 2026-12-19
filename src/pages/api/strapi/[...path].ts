@@ -18,6 +18,11 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse,
 ) {
+  if (req.method !== "GET" && req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
   const { path, ...query } = req.query;
 
   if (!path) {
@@ -42,8 +47,18 @@ export default async function handler(
 
   try {
     const upstream = await fetch(strapiUrl, {
-      // Node.js 18+ extended fetch: revalidate every 10 minutes server-side
-      next: { revalidate: 600 },
+      method: req.method,
+      ...(req.method === "POST"
+        ? {
+            headers: {
+              "Content-Type": req.headers["content-type"] ?? "application/json",
+            },
+            body: JSON.stringify(req.body),
+          }
+        : {
+            // Node.js 18+ extended fetch: revalidate every 10 minutes server-side
+            next: { revalidate: 600 },
+          }),
     } as RequestInit);
 
     if (!upstream.ok) {
@@ -54,12 +69,14 @@ export default async function handler(
 
     const data = await upstream.json();
 
-    // Tell CDN/browsers: cache for 10 min, serve stale for 1 extra min while
-    // the CDN background-revalidates to eliminate cold-start latency.
-    res.setHeader(
-      "Cache-Control",
-      "public, s-maxage=600, stale-while-revalidate=60",
-    );
+    if (req.method === "GET") {
+      // Tell CDN/browsers: cache for 10 min, serve stale for 1 extra min while
+      // the CDN background-revalidates to eliminate cold-start latency.
+      res.setHeader(
+        "Cache-Control",
+        "public, s-maxage=600, stale-while-revalidate=60",
+      );
+    }
 
     return res.status(200).json(data);
   } catch (err) {

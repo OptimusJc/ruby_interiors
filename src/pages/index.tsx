@@ -46,15 +46,9 @@ const Home = ({
   heroBackgroundImage,
   heroImage,
 }: InferGetStaticPropsType<typeof getStaticProps>) => {
-  const { data: blogs, isLoading, error } = useSWR("/", fetchBlogs);
-
-  if (isLoading) return;
-  if (error)
-    return (
-      <div className="text-maroon-500 text-lg font-semibold text-center">
-        "Error Loading Blogs!"
-      </div>
-    );
+  const { data: blogs, error } = useSWR("/", fetchBlogs, {
+    fallbackData: [],
+  });
 
   return (
     <>
@@ -167,6 +161,7 @@ const Home = ({
                 showDots={true}
                 responsive={RESPONSIVE_CONFIG_TESTIMONIALS}
                 ssr={true}
+                deviceType="desktop"
                 infinite={true}
                 autoPlay={true}
                 autoPlaySpeed={5000}
@@ -277,39 +272,43 @@ const Home = ({
               </Link>
 
               <div className="mt-6">
-                <Carousel
-                  swipeable={true}
-                  draggable={false}
-                  showDots={true}
-                  responsive={RESPONSIVE_CONFIG_2}
-                  ssr
-                  infinite={true}
-                  autoPlay={false}
-                  autoPlaySpeed={1000}
-                  keyBoardControl={true}
-                  customTransition="all .5"
-                  transitionDuration={500}
-                  containerClass="carousel-container"
-                  removeArrowOnDeviceType={["tablet", "mobile"]}
-                  dotListClass="custom-dot-list-style"
-                  itemClass="carousel-item-padding-40-px"
-                >
-                  {blogs &&
-                    blogs?.map((blog: any) => {
-                      return (
-                        <div key={blog.id}>
-                          <Suspense fallback={<Loading content="blogs" />}>
-                            <Blog
-                              title={blog.title}
-                              id={blog.id}
-                              description={blog.description}
-                              url={blog.image.data.attributes.url}
-                            />
-                          </Suspense>
-                        </div>
-                      );
-                    })}
-                </Carousel>
+                {error ? (
+                  <div className="text-maroon-500 text-lg font-semibold text-center">
+                    Error loading blogs.
+                  </div>
+                ) : (
+                  <Carousel
+                    swipeable={true}
+                    draggable={false}
+                    showDots={true}
+                    responsive={RESPONSIVE_CONFIG_2}
+                    ssr
+                    deviceType="desktop"
+                    infinite={true}
+                    autoPlay={false}
+                    autoPlaySpeed={1000}
+                    keyBoardControl={true}
+                    customTransition="all .5"
+                    transitionDuration={500}
+                    containerClass="carousel-container"
+                    removeArrowOnDeviceType={["tablet", "mobile"]}
+                    dotListClass="custom-dot-list-style"
+                    itemClass="carousel-item-padding-40-px"
+                  >
+                    {blogs.map((blog: any) => (
+                      <div key={blog.id}>
+                        <Suspense fallback={<Loading content="blogs" />}>
+                          <Blog
+                            title={blog.title}
+                            id={blog.id}
+                            description={blog.description}
+                            url={blog.image.data.attributes.url}
+                          />
+                        </Suspense>
+                      </div>
+                    ))}
+                  </Carousel>
+                )}
               </div>
             </div>
           </div>

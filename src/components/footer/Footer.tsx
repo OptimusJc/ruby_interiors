@@ -1,14 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FloatingWhatsApp } from "react-floating-whatsapp";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
 import logo from "../../../public/ruby_logo.webp";
 import Socials from "../Socials";
 
+const FloatingWhatsApp = dynamic(
+  () =>
+    import("react-floating-whatsapp").then(
+      (module) => module.FloatingWhatsApp,
+    ),
+  { ssr: false },
+);
+
 const Footer = () => {
+  const [isHydrated, setIsHydrated] = useState(false);
   const LAT = -1.27707;
   const LONG = 36.82164;
   const currentDate = new Date();
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setIsHydrated(true), 100);
+    return () => window.clearTimeout(timeout);
+  }, []);
 
   const showInMapClicked = () => {
     window.open("https://maps.google.com?q=" + LAT + "," + LONG);
@@ -18,10 +33,12 @@ const Footer = () => {
     <div>
       <div className="container">
         <div>
-          <FloatingWhatsApp
-            phoneNumber="+254791333689"
-            accountName="Ruby Interiors"
-          />
+          {isHydrated && (
+            <FloatingWhatsApp
+              phoneNumber="+254791333689"
+              accountName="Ruby Interiors"
+            />
+          )}
         </div>
         <div className="md:flex md:justify-between">
           <div className="basis-1/4 mb-4">

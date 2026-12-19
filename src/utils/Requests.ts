@@ -3,47 +3,79 @@
  *   "/api/categories?populate=deep"
  * into a Next.js proxy path such as
  *   "/api/strapi/categories?populate=deep"
- *
- * All product data fetches go through the proxy so they benefit from
- * server-side caching and CDN Cache-Control headers, dramatically
- * reducing direct requests to the Strapi origin.
  */
 export function strapiProxy(strapiPath: string): string {
-  // Strip leading "/api/" prefix (present on all Strapi routes)
   const withoutApiPrefix = strapiPath.replace(/^\/api\//, "");
   return `/api/strapi/${withoutApiPrefix}`;
 }
 
-/** Raw Strapi API paths – use strapiProxy() when passing to SWR / fetch. */
+function strapiQuery(
+  endpoint: string,
+  filters: Record<string, string>,
+): string {
+  const query = new URLSearchParams(filters).toString();
+  return strapiProxy(`/api/${endpoint}?${query}`);
+}
+
+function productsByMainCategory(slug: string, pageSize?: string): string {
+  const filters: Record<string, string> = {
+    "filters[mainCategory][slug][$eq]": slug,
+  };
+  if (pageSize) filters["pagination[pageSize]"] = pageSize;
+  return strapiQuery("store-products", filters);
+}
+
 const Requests = {
-  fetchProducts: strapiProxy("/api/categories?populate=deep"),
+  fetchCategories: strapiQuery("categories", {
+    "filters[parent][id][$null]": "true",
+    sort: "sortOrder",
+  }),
+  fetchWallpapers: productsByMainCategory("wallpapers"),
+  fetchWallMurals: productsByMainCategory("wall-murals"),
+  fetchFlutedPanels: productsByMainCategory("fluted-panels"),
+  fetchContactPaper: productsByMainCategory("contact-papers"),
+  fetchFlatboards: productsByMainCategory("flatboards"),
+  fetchBlinds: productsByMainCategory("window-blinds"),
+  fetchWindowFilms: productsByMainCategory("window-films"),
+  fetchCarpets: productsByMainCategory("carpets", "12"),
+  fetchZebraBlinds: strapiQuery("store-products", {
+    "filters[category][slug][$eq]": "window-blinds-zebra-blinds",
+  }),
+  fetchFeaturedProducts: strapiQuery("store-products", {
+    "filters[isFeatured][$eq]": "true",
+    sort: "sortOrder",
+  }),
+  fetchProductBySlug: (slug: string) =>
+    strapiQuery("store-products", { "filters[slug][$eq]": slug }),
+  fetchProductByDocumentId: (documentId: string) =>
+    strapiProxy(`/api/store-products/${encodeURIComponent(documentId)}`),
+  searchProducts: (searchTerm: string) =>
+    strapiQuery("store-products", {
+      "filters[name][$containsi]": searchTerm,
+    }),
+  createInquiry: strapiProxy("/api/inquiries"),
+
+  fetchBlogCategories: strapiQuery("blog-categories", { sort: "name" }),
+  fetchArticles: strapiQuery("articles", {
+    "pagination[pageSize]": "9",
+  }),
+  fetchArticlesByCategory: (slug: string) =>
+    strapiQuery("articles", { "filters[blogCategory][slug][$eq]": slug }),
+  fetchFeaturedArticles: strapiQuery("articles", {
+    "filters[isFeatured][$eq]": "true",
+  }),
+  fetchArticleBySlug: (slug: string) =>
+    strapiQuery("articles", {
+      "filters[slug][$eq]": slug,
+      "populate[cover]": "true",
+      "populate[blogCategory]": "true",
+      "populate[relatedProducts]": "true",
+    }),
+  searchArticles: (searchTerm: string) =>
+    strapiQuery("articles", { "filters[title][$containsi]": searchTerm }),
+
   fetchPortfolio: strapiProxy("/api/portfolio?populate=deep"),
-  fetchBlogs: strapiProxy("/api/product?populate=deep"),
-  fetchContacts: "/api/contact", // internal Next.js route, no proxy needed
-  fetchWindowFilms: strapiProxy(
-    "/api/categories?[filters][parents][subCategory][$eq]=window films&populate=deep",
-  ),
-  fetchCarpets: strapiProxy(
-    "/api/categories?[filters][parents][subCategory][$eq]=Carpets&populate=deep",
-  ),
-  fetchBlinds: strapiProxy(
-    "/api/categories?[filters][parents][subCategory][$eq]=window blinds&populate=deep",
-  ),
-  fetchWallpaper: strapiProxy(
-    "/api/categories?[filters][parents][subCategory][$eq]=wallpapers&populate=deep",
-  ),
-  fetchMurals: strapiProxy(
-    "/api/categories?[filters][parents][subCategory][$eq]=wallMurals&populate=deep",
-  ),
-  fetchContactPaper: strapiProxy(
-    "/api/categories?[filters][parents][subCategory][$eq]=contactPaper&populate=deep",
-  ),
-  fetchFlutedPanels: strapiProxy(
-    "/api/categories?[filters][parents][subCategory][$eq]=fluted panels&populate=deep",
-  ),
-  fetchFlatBoards: strapiProxy(
-    "/api/categories?[filters][parents][subCategory][$eq]=flatboards&populate=deep",
-  ),
+  fetchContacts: "/api/contact",
 };
 
 export default Requests;
