@@ -4,8 +4,7 @@ import Link from "next/link";
 import logo from "../../../public/ruby_logo.webp";
 import Button from "../button/Button";
 import Socials from "../Socials";
-import HeaderSearch from "./HeaderSearch";
-import { DesktopProductsMenu, MobileProductsMenu } from "./ProductsMenu";
+import { DesktopProductTypesNav, MobileProductTypesNav } from "./ProductTypesNav";
 
 const navLink =
   "text-gray-700 hover:text-red-700 font-medium transition-colors";
@@ -14,16 +13,7 @@ const mobileLink =
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // Desktop (hover) and mobile (tap) menus have their own state so they can't
-  // open each other.
-  const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
-
-  const closeAll = () => {
-    setProductsDropdownOpen(false);
-    setMobileProductsOpen(false);
-    setMobileMenuOpen(false);
-  };
+  const closeAll = () => setMobileMenuOpen(false);
 
   return (
     <header className="bg-white shadow-sm border-b border-gray-300">
@@ -70,55 +60,9 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-8">
             <Link href="/" className={navLink}>
               Home
-            </Link>
-
-            {/* Products Dropdown */}
-            <div
-              className="relative group"
-              onMouseEnter={() => setProductsDropdownOpen(true)}
-              onMouseLeave={() => setProductsDropdownOpen(false)}
-            >
-              <button
-                type="button"
-                aria-haspopup="true"
-                aria-expanded={productsDropdownOpen}
-                onClick={() => setProductsDropdownOpen((open) => !open)}
-                className="flex items-center gap-1 text-gray-700 hover:text-red-700 font-medium transition-colors"
-              >
-                Products
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                  className={`w-4 h-4 transition-transform ${
-                    productsDropdownOpen ? "rotate-180" : ""
-                  }`}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                  />
-                </svg>
-              </button>
-
-              {productsDropdownOpen && (
-                <DesktopProductsMenu
-                  onNavigate={() => setProductsDropdownOpen(false)}
-                />
-              )}
-            </div>
-
-            <Link href="/catalogue" className={navLink}>
-              Ruby Catalogue
-            </Link>
-            <Link href="/portfolio" className={navLink}>
-              Portfolio
             </Link>
             <Link href="/blogs" className={navLink}>
               Blog
@@ -130,8 +74,6 @@ const Header = () => {
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-4">
-            <HeaderSearch className="hidden xl:block w-48" />
-
             {/* Request Quote Button */}
             <Button
               url="/quotes"
@@ -167,51 +109,11 @@ const Header = () => {
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <nav className="lg:hidden mt-4 pb-4 border-t pt-4">
-            <HeaderSearch className="mb-3 px-4" onSubmit={closeAll} />
-            <ul className="space-y-2">
+            <MobileProductTypesNav onNavigate={closeAll} />
+            <ul className="mt-4 space-y-2 border-t pt-4">
               <li>
                 <Link href="/" className={mobileLink} onClick={closeAll}>
                   Home
-                </Link>
-              </li>
-
-              {/* Mobile Products Section */}
-              <li>
-                <button
-                  type="button"
-                  aria-expanded={mobileProductsOpen}
-                  className="w-full text-left px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-md transition-colors flex justify-between items-center"
-                  onClick={() => setMobileProductsOpen((open) => !open)}
-                >
-                  Products
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={2}
-                    stroke="currentColor"
-                    className={`w-4 h-4 transition-transform ${
-                      mobileProductsOpen ? "rotate-180" : ""
-                    }`}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                    />
-                  </svg>
-                </button>
-
-                {mobileProductsOpen && <MobileProductsMenu onNavigate={closeAll} />}
-              </li>
-              <li>
-                <Link href="/catalogue" className={mobileLink} onClick={closeAll}>
-                  Catalogue
-                </Link>
-              </li>
-              <li>
-                <Link href="/portfolio" className={mobileLink} onClick={closeAll}>
-                  Portfolio
                 </Link>
               </li>
               <li>
@@ -251,6 +153,13 @@ const Header = () => {
             </div>
           </nav>
         )}
+      </div>
+
+      {/* Product types bar (desktop) */}
+      <div className="hidden lg:block border-t border-gray-200">
+        <div className="container mx-auto px-4">
+          <DesktopProductTypesNav />
+        </div>
       </div>
     </header>
   );
