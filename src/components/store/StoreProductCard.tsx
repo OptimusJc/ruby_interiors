@@ -83,7 +83,7 @@ export default function StoreProductCard({
         )}
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <p className="font-mono text-sm font-semibold text-gray-900">
+          <p className="text-sm font-semibold text-gray-900 tabular-nums">
             {price == null ? (
               "Price on request"
             ) : (

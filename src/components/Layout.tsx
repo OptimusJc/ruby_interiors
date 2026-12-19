@@ -30,7 +30,13 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   }, [router.events]);
 
   return (
-    <div className={`${poppins.variable} ${poppins.className} font-sans`}>
+    <div className="font-sans">
+      {/* On :root so popups rendered in portals (outside this div) get Poppins too. */}
+      <style jsx global>{`
+        :root {
+          --font-poppins: ${poppins.style.fontFamily};
+        }
+      `}</style>
       <Meta />
       <Header />
       {children}

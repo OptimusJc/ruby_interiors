@@ -4,6 +4,7 @@ import Link from "next/link";
 import useSWR from "swr";
 import ReactMarkdown from "react-markdown";
 import StoreImage from "@/components/store/StoreImage";
+import QuoteRequestDialog from "@/components/store/QuoteRequestDialog";
 import {
   formatMoney,
   isColourVariant,
@@ -151,7 +152,7 @@ function Stepper({
             const n = Math.floor(Number(e.target.value));
             if (Number.isFinite(n) && n > 0) onChange(clamp(n));
           }}
-          className="h-10 w-16 border-0 bg-transparent text-center font-mono text-base tabular-nums text-gray-900 focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="h-10 w-16 border-0 bg-transparent text-center text-base tabular-nums text-gray-900 focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <button
           type="button"
@@ -365,7 +366,7 @@ function KeyAttributes({
         <div key={label} className="flex min-w-0 flex-col gap-1">
           <dt className="text-xs font-semibold text-gray-500">{label}</dt>
           <dd
-            className={`truncate text-sm font-semibold text-gray-900 ${mono ? "font-mono tabular-nums" : ""}`}
+            className={`truncate text-sm font-semibold text-gray-900 ${mono ? "tabular-nums" : ""}`}
           >
             {value}
           </dd>
@@ -398,7 +399,7 @@ function Options({
           <span className="font-semibold">{heading}</span>
           {current && <span className="text-gray-600"> · {variantName(current)}</span>}
         </h2>
-        <p className="font-mono text-xs text-gray-500">
+        <p className="text-xs text-gray-500 tabular-nums">
           {variants.length} {variants.length === 1 ? "option" : "options"}
         </p>
       </div>
@@ -444,7 +445,7 @@ function Options({
                     {variantName(variant)}
                   </span>
                   {detail && (
-                    <span className="block truncate font-mono text-xs text-gray-500">{detail}</span>
+                    <span className="block truncate text-xs text-gray-500 tabular-nums">{detail}</span>
                   )}
                 </span>
               </button>
@@ -459,7 +460,7 @@ function Options({
 // ---- cost estimator -----------------------------------------------------------------
 
 const fieldClass =
-  "field mt-2 font-mono text-base tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+  "field mt-2 text-base tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
 
 function CostEstimator({
   product,
@@ -507,19 +508,23 @@ function CostEstimator({
   const variantLabel = variant
     ? `${variantName(variant)}${variant.sku ? ` (SKU ${variant.sku})` : ""}`
     : null;
-  const notes = [
-    sizeNote && `Size: ${sizeNote}`,
-    total != null && `Website estimate: ${formatMoney(total, product.currency)}`,
-  ]
-    .filter(Boolean)
-    .join(". ");
 
-  const quoteQuery = new URLSearchParams({
-    product: product.documentId,
-    qty: String(pieces),
-  });
-  if (variantLabel) quoteQuery.set("variant", variantLabel);
-  if (notes) quoteQuery.set("notes", notes);
+  // "6 m × KES 1,000 / m", "2.70 m² × 2 × KES 1,000 / m²", "3 × KES 1,000 / roll"
+  const unitAbbrev = bySqm ? "m²" : byMetre ? "m" : unitShort;
+  const unitPriceText =
+    price != null ? `${formatMoney(price, product.currency)}${unitAbbrev ? ` / ${unitAbbrev}` : ""}` : null;
+  const breakdown =
+    unitPriceText == null || measure == null
+      ? null
+      : [
+          bySqm ? `${measure.toFixed(2)} m²` : byMetre ? `${metres} m` : null,
+          !byMetre && (pieces > 1 || !bySqm) ? String(pieces) : null,
+          unitPriceText,
+        ]
+          .filter(Boolean)
+          .join(" × ");
+
+  const [quoteOpen, setQuoteOpen] = useState(false);
 
   const sampleText = [
     `Hello, I'd like to see a sample of ${product.name}${product.sku ? ` (SKU ${product.sku})` : ""}.`,
@@ -533,7 +538,7 @@ function CostEstimator({
     <article className="card flex flex-col gap-5 p-6">
       <header className="flex items-baseline justify-between gap-4 border-b border-gray-200 pb-4">
         <h2 className="text-lg font-semibold text-gray-900">Cost Estimator</h2>
-        <p className="font-mono text-base font-medium tabular-nums text-brand-700">
+        <p className="text-base font-medium tabular-nums text-brand-700">
           {price == null
             ? "Price on request"
             : `${formatMoney(price, product.currency)}${unitShort ? ` / ${unitShort}` : ""}`}
@@ -581,7 +586,7 @@ function CostEstimator({
             <span className="text-xs font-semibold text-gray-600">
               {bySqm && measure != null ? `Estimated total · ${measure.toFixed(2)} m²` : "Estimated total"}
             </span>
-            <span className="font-mono text-2xl font-semibold tabular-nums text-gray-900">
+            <span className="text-2xl font-semibold tabular-nums text-gray-900">
               {total != null ? formatMoney(total, product.currency) : "—"}
             </span>
           </div>
@@ -606,13 +611,14 @@ function CostEstimator({
       </div>
 
       <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-        <Link
-          href={`/quotes?${quoteQuery.toString()}`}
+        <button
+          type="button"
+          onClick={() => setQuoteOpen(true)}
           className={buttonVariants()}
         >
           <Icon name="quote" />
           Request Quote
-        </Link>
+        </button>
         <a
           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(sampleText)}`}
           target="_blank"
@@ -628,6 +634,24 @@ function CostEstimator({
         Need a site measurement or installation? Request a quote with your estimate
         and our Nairobi team will confirm the final price.
       </p>
+
+      <QuoteRequestDialog
+        open={quoteOpen}
+        onOpenChange={setQuoteOpen}
+        product={product}
+        variant={variant}
+        estimate={{
+          breakdown,
+          total,
+          quantity: pieces,
+          size: sizeNote,
+          ...(bySqm
+            ? { width: toNumber(width) ?? undefined, height: toNumber(drop) ?? undefined, measureUnit: "cm" as const }
+            : byMetre
+              ? { width: metres, measureUnit: "m" as const }
+              : {}),
+        }}
+      />
     </article>
   );
 }
@@ -685,7 +709,7 @@ function SpecList({ rows }: { rows: [string, string, boolean][] }) {
         >
           <dt className="text-sm text-gray-600">{label}</dt>
           <dd
-            className={`text-right text-sm font-semibold text-gray-900 ${mono ? "font-mono tabular-nums" : ""}`}
+            className={`text-right text-sm font-semibold text-gray-900 ${mono ? "tabular-nums" : ""}`}
           >
             {value}
           </dd>
@@ -867,7 +891,7 @@ function RelatedProducts({
                   <span className="text-base font-semibold text-gray-900 transition-colors group-hover:text-brand-700">
                     {item.name}
                   </span>
-                  <span className="font-mono text-sm tabular-nums text-gray-600">
+                  <span className="text-sm tabular-nums text-gray-600">
                     {price == null
                       ? "Price on request"
                       : `${formatMoney(price, item.currency)}${unit ? ` ${unit}` : ""}`}
@@ -930,7 +954,7 @@ export default function ProductDetail({
             <p className="flex flex-wrap items-center gap-x-2 text-xs font-semibold text-gray-500">
               {product.brand && <span>{product.brand}</span>}
               {product.brand && sku && <span aria-hidden>·</span>}
-              {sku && <span className="font-mono">{sku}</span>}
+              {sku && <span className="tabular-nums">{sku}</span>}
               <span aria-hidden>·</span>
               <span className={product.madeToMeasure ? "text-brand-700" : undefined}>
                 {product.madeToMeasure ? "Made to measure" : variantAvailability(product, variant)}

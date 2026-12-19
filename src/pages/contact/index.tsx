@@ -3,7 +3,7 @@ import { ContactType } from "@/utils/PropTypes";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 import Form from "../../components/forms/Form";
 
-const SITEKEY = "6LcVGGsrAAAAAAowmNw3jtymjxP6_oKtlhIrAME_";
+import { RECAPTCHA_SITE_KEY as SITEKEY } from "@/utils/recaptcha";
 
 const Contact: React.FC = ({ contactInfo }: any) => {
   const lat = -1.27707;

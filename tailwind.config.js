@@ -75,6 +75,10 @@ module.exports = {
       transitionDuration: { DEFAULT: "200ms" },
       transitionTimingFunction: { DEFAULT: "cubic-bezier(0.2, 0, 0, 1)" },
       keyframes: {
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
         "fade-up": {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
@@ -89,6 +93,7 @@ module.exports = {
         },
       },
       animation: {
+        "fade-in": "fade-in 200ms cubic-bezier(0.2, 0, 0, 1) both",
         "fade-up": "fade-up 300ms cubic-bezier(0.2, 0, 0, 1) both",
         "accordion-down": "accordion-down 200ms ease-out",
         "accordion-up": "accordion-up 200ms ease-out",

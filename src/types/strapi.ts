@@ -206,6 +206,9 @@ export type InquiryItem = {
   productName?: string;
   variantLabel?: string;
   quantity?: number;
+  width?: number;
+  height?: number;
+  measureUnit?: "cm" | "m" | "mm" | "ft" | "in";
   notes?: string;
 };
 

@@ -12,7 +12,7 @@ import { strapiFetcher } from "@/utils/strapi";
 import { productHref } from "@/utils/categories";
 import type { InquiryItem, StoreProduct, StrapiOne } from "@/types/strapi";
 
-const SITEKEY = "6LcVGGsrAAAAAAowmNw3jtymjxP6_oKtlhIrAME_";
+import { RECAPTCHA_SITE_KEY as SITEKEY } from "@/utils/recaptcha";
 
 const Quotes = () => {
   const router = useRouter();
