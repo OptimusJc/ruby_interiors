@@ -6,8 +6,10 @@ import { useRouter } from "next/router";
 import useSWR from "swr";
 import ReactMarkdown from "react-markdown";
 
-import ArticleCard, { formatDate } from "@/components/blog/ArticleCard";
-import BlocksContent from "@/components/blog/BlocksContent";
+import ArticleCard, { articleMeta, formatDate } from "@/components/blog/ArticleCard";
+import BlocksContent, { articleHeadings } from "@/components/blog/BlocksContent";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { categoryHref } from "@/utils/categories";
 import Meta from "@/components/Meta";
 import StoreProductCard from "@/components/store/StoreProductCard";
 import Requests from "@/utils/Requests";
@@ -45,28 +47,48 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   return { props: { article }, revalidate: 600 };
 };
 
-function RecentArticles({ excludeDocumentId }: { excludeDocumentId?: string }) {
+function Recommendations({ excludeDocumentId }: { excludeDocumentId?: string }) {
   const { data } = useSWR<StrapiList<Article>>(Requests.fetchArticles(), strapiFetcher);
   const recent = (data?.data ?? [])
     .filter((item) => item.documentId !== excludeDocumentId)
-    .slice(0, 4);
+    .slice(0, 3);
   if (recent.length === 0) return null;
 
   return (
-    <aside className="my-10 md:my-0 md:w-72 lg:w-80">
-      <h3 className="mb-4 text-lg font-semibold">Recommendations</h3>
-      <div className="space-y-5">
+    <section
+      aria-labelledby="recommendations-heading"
+      className="flex flex-col gap-6 border-t border-gray-200 pt-10"
+    >
+      <div className="flex items-center justify-between gap-4">
+        <h2 id="recommendations-heading" className="text-2xl font-semibold tracking-tight text-gray-900">
+          Recommendations
+        </h2>
+        <Link
+          href="/blogs"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
+        >
+          View all
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </div>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {recent.map((item) => (
           <ArticleCard key={item.documentId} article={item} />
         ))}
       </div>
-      <Link
-        href="/blogs"
-        className={buttonVariants({ variant: "link", className: "mt-6 h-auto px-0" })}
-      >
-        View All
-      </Link>
-    </aside>
+    </section>
+  );
+}
+
+function BackToBlog() {
+  return (
+    <Link
+      href="/blogs"
+      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
+    >
+      <ArrowLeft className="h-4 w-4" aria-hidden />
+      Back to our blog
+    </Link>
   );
 }
 
@@ -92,29 +114,21 @@ function LegacyPost() {
   }
 
   return (
-    <div className="container">
-      <div className="my-5 md:flex md:justify-between lg:justify-around xl:justify-evenly">
-        <div className="py-2 mr-5 lg:mr-0 lg:w-full lg:max-w-2xl xl:max-w-3xl">
-          {url && (
-            <Image
-              priority
-              src={url}
-              alt={title}
-              width={600}
-              height={600}
-              className="object-cover h-60 lg:w-full lg:max-w-2xl lg:h-96 xl:max-w-3xl"
-            />
-          )}
-          <div className="p-2 lg:max-w-2xl lg:p-4 xl:max-w-3xl xl:p-8 xl:pl-4">
-            <h1 className="pb-4 text-lg font-bold text-brand-700 lg:text-2xl">{title}</h1>
-            <article className="text-base prose">
-              <ReactMarkdown>{description ?? ""}</ReactMarkdown>
-            </article>
-          </div>
-        </div>
-        <RecentArticles />
+    <main className="container flex flex-col gap-12 py-10 lg:py-14">
+      <div className="flex max-w-3xl flex-col gap-4">
+        <BackToBlog />
+        <h1 className="page-title">{title}</h1>
       </div>
-    </div>
+      {url && (
+        <div className="relative aspect-[16/9] max-h-[480px] w-full overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+          <Image priority src={url} alt="" fill sizes="100vw" className="object-cover" />
+        </div>
+      )}
+      <article className="prose max-w-3xl prose-headings:text-gray-900 prose-a:text-brand-700">
+        <ReactMarkdown>{description ?? ""}</ReactMarkdown>
+      </article>
+      <Recommendations />
+    </main>
   );
 }
 
@@ -125,6 +139,10 @@ export default function ArticlePage({ article }: Props) {
   const date = formatDate(article.publishedOn ?? article.publishedAt);
   const description = article.seo?.metaDescription || article.excerpt || undefined;
   const related = (article.relatedProducts ?? []).slice(0, 4);
+
+  const headings = Array.from(articleHeadings(article.content).values());
+  const productType = related.find((p) => p.mainCategory)?.mainCategory;
+  const meta = articleMeta(article);
 
   return (
     <>
@@ -138,43 +156,70 @@ export default function ArticlePage({ article }: Props) {
         {description && <meta property="og:description" content={description} />}
       </Head>
 
-      <div className="container">
-        <div className="my-5 md:flex md:justify-between md:gap-10 lg:justify-around xl:justify-evenly">
-          <article className="py-2 lg:w-full lg:max-w-2xl xl:max-w-3xl">
-            <Image
-              priority
-              src={cover ?? PLACEHOLDER_IMAGE}
-              alt={article.coverImage?.alternativeText || article.title}
-              width={900}
-              height={600}
-              className="h-60 w-full rounded-lg object-cover lg:h-96"
-            />
-
-            <div className="p-2 lg:p-4 xl:p-8 xl:pl-4">
-              <p className="mb-3 flex flex-wrap items-center gap-x-3 text-xs text-gray-500">
-                {article.blogCategory && (
+      <main className="container flex flex-col gap-12 py-10 lg:py-14">
+        <header className="flex max-w-4xl flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <BackToBlog />
+            {meta && (
+              <>
+                <span aria-hidden className="text-gray-400">·</span>
+                {article.blogCategory ? (
                   <Link
                     href={`/blogs?topic=${encodeURIComponent(article.blogCategory.slug)}`}
-                    className="rounded-full bg-brand-50 px-3 py-1 font-medium text-brand-700 hover:bg-brand-100"
+                    className="font-medium text-brand-700 hover:text-brand-800"
                   >
-                    {article.blogCategory.name}
+                    {meta}
                   </Link>
+                ) : (
+                  <span className="font-medium text-brand-700">{meta}</span>
                 )}
-                {date && <span>{date}</span>}
-                {article.authorName && <span>By {article.authorName}</span>}
-                {article.readingMinutes ? <span>{article.readingMinutes} min read</span> : null}
-              </p>
-              <h1 className="page-title pb-4">
-                {article.title}
-              </h1>
-              <div className="prose max-w-none">
-                <BlocksContent blocks={article.content} />
-              </div>
+              </>
+            )}
+          </div>
+          <h1 className="page-title">{article.title}</h1>
+          {article.excerpt && <p className="section-lead max-w-3xl text-lg">{article.excerpt}</p>}
+          {(date || article.authorName) && (
+            <p className="text-sm text-gray-500">
+              {[article.authorName && `By ${article.authorName}`, date].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </header>
+
+        <div className="relative aspect-[16/9] max-h-[480px] w-full overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+          <Image
+            priority
+            src={cover ?? PLACEHOLDER_IMAGE}
+            alt={article.coverImage?.alternativeText || ""}
+            fill
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover"
+          />
+        </div>
+
+        <div className="grid items-start gap-10 lg:grid-cols-12">
+          <article className="flex flex-col gap-10 lg:col-span-8">
+            <div className="prose max-w-none prose-headings:text-gray-900 prose-h2:border-t prose-h2:border-gray-200 prose-h2:pt-8 [&>h2:first-child]:border-0 [&>h2:first-child]:pt-0 prose-a:text-brand-700 prose-strong:text-gray-900">
+              <BlocksContent blocks={article.content} />
             </div>
 
+            <aside className="flex flex-col gap-4 rounded-lg border border-gray-200 bg-gray-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <div className="flex flex-col gap-1">
+                <h2 className="text-lg font-semibold text-gray-900">
+                  See the options in person
+                </h2>
+                <p className="text-pretty text-sm text-gray-600">
+                  Compare samples at our showroom, or book a site measurement and we&apos;ll bring
+                  them to you.
+                </p>
+              </div>
+              <Link href="/quotes" className={buttonVariants({ className: "shrink-0 self-start sm:self-auto" })}>
+                Request Quote
+              </Link>
+            </aside>
+
             {related.length > 0 && (
-              <section className="mt-10" aria-labelledby="related-products">
-                <h2 id="related-products" className="mb-4 text-xl font-semibold">
+              <section aria-labelledby="related-products" className="flex flex-col gap-4">
+                <h2 id="related-products" className="text-xl font-semibold text-gray-900">
                   Products mentioned in this post
                 </h2>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -186,9 +231,50 @@ export default function ArticlePage({ article }: Props) {
             )}
           </article>
 
-          <RecentArticles excludeDocumentId={article.documentId} />
+          {(headings.length > 0 || productType) && (
+            <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:col-span-4">
+              {headings.length > 0 && (
+                <nav aria-labelledby="toc-heading" className="card flex flex-col gap-4 p-6">
+                  <h2 id="toc-heading" className="text-sm font-semibold text-gray-900">
+                    In this guide
+                  </h2>
+                  <ol className="flex flex-col gap-2.5 border-t border-gray-200 pt-4">
+                    {headings.map((heading) => (
+                      <li key={heading.id}>
+                        <a
+                          href={`#${heading.id}`}
+                          className="text-sm text-gray-600 transition-colors hover:text-brand-700"
+                        >
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+
+              {productType && (
+                <section className="card flex flex-col gap-4 p-6">
+                  <p className="eyebrow">Featured category</p>
+                  <h2 className="text-lg font-semibold text-gray-900">{productType.name}</h2>
+                  <p className="text-pretty text-sm text-gray-600">
+                    Made to order for your exact window and wall sizes, with professional
+                    installation.
+                  </p>
+                  <Link
+                    href={categoryHref(productType.slug)}
+                    className={buttonVariants({ variant: "secondary", className: "w-full" })}
+                  >
+                    Explore {productType.name}
+                  </Link>
+                </section>
+              )}
+            </aside>
+          )}
         </div>
-      </div>
+
+        <Recommendations excludeDocumentId={article.documentId} />
+      </main>
     </>
   );
 }

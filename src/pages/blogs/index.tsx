@@ -1,12 +1,8 @@
 import type { GetStaticProps } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import useSWR from "swr";
 
-import secondaryImage1 from "../../../public/blogs/Ruby-Interiors Ltd.jpg";
-import secondaryImage2 from "../../../public/blogs/Ruby-Interiors-Ltd-2.jpg";
-import mainBlogImage from "../../../public/blogs/Verticle-Blinds-blue.jpg";
 import ArticleCard from "@/components/blog/ArticleCard";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import Meta from "@/components/Meta";
@@ -35,7 +31,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
       props: {
         initialArticles: articles,
         categories: categories.data,
-        featured: featured.data.slice(0, 3),
+        featured: featured.data.slice(0, 1),
       },
       revalidate: 600,
     };
@@ -76,8 +72,11 @@ const BlogPosts = ({ initialArticles, categories, featured }: Props) => {
     },
   );
 
-  const articles = data?.data ?? [];
+  const lead = isDefaultView ? featured[0] : undefined;
+  // The featured article sits above the grid; don't list it twice.
+  const articles = (data?.data ?? []).filter((a) => a.documentId !== lead?.documentId);
   const pageCount = data?.meta?.pagination?.pageCount ?? 1;
+  const total = data?.meta?.pagination?.total;
 
   const hrefFor = (query: Record<string, string | number | undefined>) => {
     const params = new URLSearchParams();
@@ -91,165 +90,132 @@ const BlogPosts = ({ initialArticles, categories, featured }: Props) => {
   };
 
   const chip = (active: boolean) => (active ? "chip chip-active" : "chip");
+  const activeTopic = categories.find((c) => c.slug === topic);
+  const gridTitle = term
+    ? `Results for \u201c${term}\u201d`
+    : activeTopic
+      ? activeTopic.name
+      : "Latest guides";
 
   return (
-    <div>
+    <main className="container flex flex-col gap-12 py-10 lg:py-14">
       <Meta
         title="Blog | Ruby Interiors"
         description="Decorating tips and guides on wallpapers, window blinds, window films, wall murals and carpets from Ruby Interiors."
       />
 
-      {/* intro section */}
-      <div>
-        <div className="container lg:mt-4">
-          <div className="flex flex-col lg:flex-row lg:justify-around">
-            <div className="my-4 lg:max-w-xl">
-              <div className="my-2">
-                <h1 className="page-title pb-4">
-                  Blogs
-                </h1>
-                <p className="text-sm ">
-                  Ruby interiors Ltd has in operation for the past 10 years. We
-                  take pride in both supply of window films, Wallpapers. Wall
-                  murals, window blinds and office carpets. Within this time we
-                  have built capacity and experience to undertake and deliver
-                  large commercial projects. We have a team big enough to
-                  deliver quality services to small scale domestic projects as
-                  well.
-                </p>
-                <br />
-                <p className="text-sm ">
-                  Incorporating our products in your interiors design can help
-                  you transform space in your homes or office into a functional
-                  state of art. On top of offering top quality and reliable
-                  products and services, we strive to provide as much
-                  information you need to know.
-                </p>
-              </div>
-              <div className="flex flex-col md:flex-row md:justify-around md:my-6">
-                <Image
-                  src={secondaryImage1}
-                  alt="secondary image 1"
-                  width={400}
-                  height={400}
-                  className="mb-4 h-40 w-full object-cover object-center mr-4"
-                />
-                <Image
-                  src={secondaryImage2}
-                  alt="secondary image 2"
-                  width={400}
-                  height={400}
-                  className="h-40 w-full object-cover object-center"
-                />
-              </div>
-            </div>
-
-            <div className="hidden lg:block">
-              <Image
-                priority
-                src={mainBlogImage}
-                alt="main blogs image"
-                className="lg:max-w-lg"
-              />
-            </div>
-          </div>
+      <header className="flex flex-col gap-6 border-b border-gray-200 pb-8">
+        <div className="flex max-w-2xl flex-col gap-2">
+          <p className="eyebrow">Ruby Interiors journal · 10+ years experience</p>
+          <h1 className="page-title">Our Blog</h1>
+          <p className="section-lead">
+            Practical guides on window films, custom blinds, wallpapers, wall murals and carpets
+            to help transform your home or office into a functional space.
+          </p>
         </div>
-      </div>
 
-      {/* blog posts section */}
-      <div className="bg-brand-50 lg:my-12">
-        <div className="container">
-          <div className="py-12">
-            <h2 className="text-lg capitalize font-bold my-5 md:text-center md:text-xl md:max-w-xl md:mx-auto lg:text-2xl ">
-              transform space in your homes or office into a functional state of
-              art
-            </h2>
-
-            {/* featured posts */}
-            {isDefaultView && featured.length > 0 && (
-              <section aria-labelledby="featured-heading" className="mb-12">
-                <h3 id="featured-heading" className="mb-4 text-xl font-semibold">
-                  Featured
-                </h3>
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {featured.map((article) => (
-                    <ArticleCard key={article.documentId} article={article} />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* topics + search */}
-            <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              {categories.length > 0 && (
-                <nav aria-label="Blog topics" className="flex flex-wrap gap-2">
-                  <Link href="/blogs" className={chip(!topic && !term)}>
-                    All posts
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          {categories.length > 0 && (
+            <nav aria-label="Blog topics" className="flex flex-wrap gap-2">
+              <Link
+                href="/blogs"
+                aria-current={!topic && !term ? "page" : undefined}
+                className={chip(!topic && !term)}
+              >
+                All articles
+              </Link>
+              {categories.map((category) => {
+                const active = topic === category.slug && !term;
+                return (
+                  <Link
+                    key={category.documentId}
+                    href={hrefFor({ topic: category.slug })}
+                    aria-current={active ? "page" : undefined}
+                    className={chip(active)}
+                  >
+                    {category.name}
                   </Link>
-                  {categories.map((category) => (
-                    <Link
-                      key={category.documentId}
-                      href={hrefFor({ topic: category.slug })}
-                      className={chip(topic === category.slug && !term)}
-                    >
-                      {category.name}
-                    </Link>
-                  ))}
-                </nav>
-              )}
-              <form action="/blogs" method="get" role="search" className="w-full lg:w-72">
-                <label htmlFor="blog-search" className="sr-only">
-                  Search articles
-                </label>
-                <input
-                  id="blog-search"
-                  key={term}
-                  name="q"
-                  type="search"
-                  defaultValue={term}
-                  placeholder="Search articles…"
-                  className="field"
-                />
-              </form>
-            </div>
-
-            {term && (
-              <p className="mb-4 text-sm text-gray-600">
-                Results for &ldquo;{term}&rdquo;
-              </p>
-            )}
-
-            {isLoading && !data && <LoadingSpinner />}
-
-            {error && !data && (
-              <p role="alert" className="rounded-lg bg-brand-50 p-4 text-center text-brand-800">
-                We couldn&apos;t load the articles right now. Please try again shortly.
-              </p>
-            )}
-
-            {data && articles.length === 0 && (
-              <p className="py-10 text-center text-gray-600">
-                No articles found.
-              </p>
-            )}
-
-            {articles.length > 0 && (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {articles.map((article) => (
-                  <ArticleCard key={article.documentId} article={article} />
-                ))}
-              </div>
-            )}
-
-            <Pagination
-              page={page}
-              pageCount={pageCount}
-              hrefFor={(n) => hrefFor({ q: term, topic: term ? "" : topic, page: n })}
+                );
+              })}
+            </nav>
+          )}
+          <form action="/blogs" method="get" role="search" className="w-full lg:ml-auto lg:w-72">
+            <label htmlFor="blog-search" className="sr-only">
+              Search articles
+            </label>
+            <input
+              id="blog-search"
+              key={term}
+              name="q"
+              type="search"
+              defaultValue={term}
+              placeholder="Search articles…"
+              className="field"
             />
-          </div>
+          </form>
         </div>
-      </div>
-    </div>
+      </header>
+
+      {lead && (
+        <section aria-label="Featured article">
+          <ArticleCard article={lead} featured />
+        </section>
+      )}
+
+      <section aria-labelledby="articles-heading" className="flex flex-col gap-6">
+        <div className="flex items-center justify-between gap-4">
+          <h2 id="articles-heading" className="text-2xl font-semibold tracking-tight text-gray-900">
+            {gridTitle}
+          </h2>
+          {typeof total === "number" && total > 0 && (
+            <p className="text-sm tabular-nums text-gray-500">
+              {total} {total === 1 ? "article" : "articles"}
+            </p>
+          )}
+        </div>
+
+        {isLoading && !data && <LoadingSpinner />}
+
+        {error && !data && (
+          <p role="alert" className="rounded-lg border border-gray-200 bg-white p-6 text-center text-gray-700">
+            We couldn&apos;t load the articles right now. Please try again shortly.
+          </p>
+        )}
+
+        {data && articles.length === 0 && !lead && (
+          <div className="rounded-lg border border-gray-200 bg-white px-6 py-14 text-center">
+            <p className="text-lg font-semibold text-gray-900">No articles found</p>
+            <p className="mt-2 text-sm text-gray-600">
+              {term || topic ? (
+                <>
+                  Try another topic or search, or{" "}
+                  <Link href="/blogs" className="font-semibold text-brand-700 hover:text-brand-800">
+                    see all articles
+                  </Link>
+                  .
+                </>
+              ) : (
+                "New guides are on the way. Please check back soon."
+              )}
+            </p>
+          </div>
+        )}
+
+        {articles.length > 0 && (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <ArticleCard key={article.documentId} article={article} />
+            ))}
+          </div>
+        )}
+
+        <Pagination
+          page={page}
+          pageCount={pageCount}
+          hrefFor={(n) => hrefFor({ q: term, topic: term ? "" : topic, page: n })}
+        />
+      </section>
+    </main>
   );
 };
 

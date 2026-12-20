@@ -57,7 +57,39 @@ function renderListItem(item: BlockListItem | BlockNode, key: number): ReactNode
   );
 }
 
-function renderBlock(block: BlockNode, key: number): ReactNode {
+function plainText(nodes: BlockInlineNode[] | undefined): string {
+  return (nodes ?? [])
+    .map((node) => (node.type === "link" ? plainText(node.children) : node.text))
+    .join("");
+}
+
+export type ArticleHeading = { id: string; text: string };
+
+/**
+ * Anchor ids for the body's h2 headings, keyed by block index, for the
+ * "In this guide" list. Duplicated titles get -2, -3….
+ */
+export function articleHeadings(blocks?: BlockNode[] | null): Map<number, ArticleHeading> {
+  const result = new Map<number, ArticleHeading>();
+  const seen = new Map<string, number>();
+  (blocks ?? []).forEach((block, index) => {
+    if (block.type !== "heading" || block.level !== 2) return;
+    const text = plainText(block.children).trim();
+    if (!text) return;
+    const base =
+      "section-" +
+      (text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || String(index));
+    const count = (seen.get(base) ?? 0) + 1;
+    seen.set(base, count);
+    result.set(index, { id: count > 1 ? `${base}-${count}` : base, text });
+  });
+  return result;
+}
+
+function renderBlock(block: BlockNode, key: number, id?: string): ReactNode {
   switch (block.type) {
     case "paragraph":
       return <p key={key}>{renderInline(block.children)}</p>;
@@ -69,7 +101,11 @@ function renderBlock(block: BlockNode, key: number): ReactNode {
         | "h4"
         | "h5"
         | "h6";
-      return <Tag key={key}>{renderInline(block.children)}</Tag>;
+      return (
+        <Tag key={key} id={id} className={id ? "scroll-mt-24" : undefined}>
+          {renderInline(block.children)}
+        </Tag>
+      );
     }
     case "quote":
       return <blockquote key={key}>{renderInline(block.children)}</blockquote>;
@@ -106,5 +142,6 @@ function renderBlock(block: BlockNode, key: number): ReactNode {
 /** Renders Strapi "blocks" rich text (article body). */
 export default function BlocksContent({ blocks }: { blocks?: BlockNode[] | null }) {
   if (!Array.isArray(blocks) || blocks.length === 0) return null;
-  return <>{blocks.map((block, index) => renderBlock(block, index))}</>;
+  const headings = articleHeadings(blocks);
+  return <>{blocks.map((block, index) => renderBlock(block, index, headings.get(index)?.id))}</>;
 }
