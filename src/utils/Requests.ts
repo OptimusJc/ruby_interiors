@@ -87,6 +87,15 @@ const Requests = {
   /** Next route that checks reCAPTCHA and forwards to POST /api/inquiries. */
   createInquiry: "/api/inquiries",
 
+  // ---- banners -----------------------------------------------------------
+  /** Every live banner, all positions: one request (and SWR entry) for the whole site. */
+  fetchActiveBanners: strapiQuery("banners", {
+    "filters[isActive][$eq]": "true",
+    sort: "sortOrder",
+    populate: "*",
+    "pagination[pageSize]": 50,
+  }),
+
   // ---- portfolio ---------------------------------------------------------
   fetchPortfolios: strapiQuery("portfolios"),
   portfolioByDocumentId: (documentId: string) =>

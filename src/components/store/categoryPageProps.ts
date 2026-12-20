@@ -2,7 +2,7 @@ import type { GetServerSidePropsContext, GetServerSidePropsResult } from "next";
 import { bySortOrder } from "@/hooks/useCategories";
 import Requests from "@/utils/Requests";
 import { serverStrapi } from "@/utils/strapi";
-import type { StoreCategory, StoreProduct, StrapiList } from "@/types/strapi";
+import type { Banner, StoreCategory, StoreProduct, StrapiList } from "@/types/strapi";
 
 /** Products loaded per sub-category: the first is featured, the rest listed. */
 export const CATEGORY_PAGE_SIZE = 25;
@@ -71,6 +71,16 @@ export async function getCategoryPageProps(
       failed = true;
       console.error(`Category page ${categorySlug}: products failed`, error);
     }
+  }
+
+  // Offer strips. Optional: on failure the browser loads them, and the page
+  // still counts as complete.
+  try {
+    fallback[Requests.fetchActiveBanners] = await serverStrapi<StrapiList<Banner>>(
+      Requests.fetchActiveBanners,
+    );
+  } catch (error) {
+    console.error(`Category page ${categorySlug}: banners failed`, error);
   }
 
   // Only cache complete pages; a partial one would hide content for 10 minutes.

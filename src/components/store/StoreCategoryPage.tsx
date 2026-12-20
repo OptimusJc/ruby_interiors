@@ -3,6 +3,7 @@ import useSWR, { SWRConfig } from "swr";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import Meta from "@/components/Meta";
 import ProductDetail, { CategoryBanner, CategoryNav } from "@/components/store/ProductDetail";
+import { CategoryStripBanners } from "@/components/banner/Banner";
 import useCategories from "@/hooks/useCategories";
 import {
   categoryProductsKey,
@@ -103,6 +104,8 @@ function CategoryContent({
       <Meta title={metaTitle} description={metaDescription} />
 
       <main className="container py-8">
+        <CategoryStripBanners className="mb-6" />
+
         {featured ? (
           <ProductDetail
             key={featured.documentId}

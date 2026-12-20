@@ -131,6 +131,23 @@ export type Portfolio = StrapiBase & {
   image?: StrapiMedia | null;
 };
 
+/** Where a banner is shown: home hero, home promo band, or the strip on product type pages. */
+export type BannerPosition = "hero" | "promo" | "category-strip";
+
+/** An offer or announcement placed by the "banners" collection. */
+export type Banner = StrapiBase & {
+  title: string;
+  subtitle?: string | null;
+  image?: StrapiMedia | null;
+  /** Optional art-directed picture for small screens. */
+  mobileImage?: StrapiMedia | null;
+  linkLabel?: string | null;
+  linkUrl?: string | null;
+  position?: BannerPosition | null;
+  isActive?: boolean | null;
+  sortOrder?: number | null;
+};
+
 export type BlogCategory = StrapiBase & {
   name: string;
   slug: string;

@@ -9,6 +9,7 @@ const ALLOWED_RESOURCES = new Set([
   "portfolios",
   "articles",
   "blog-categories",
+  "banners",
 ]);
 
 const UPSTREAM_TIMEOUT_MS = 10_000;
