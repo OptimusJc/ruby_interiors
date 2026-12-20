@@ -1,6 +1,5 @@
 import dynamic from "next/dynamic";
 import { GetStaticProps, InferGetStaticPropsType } from "next";
-import Image from "next/image";
 import Head from "next/head";
 import useSWR from "swr";
 
@@ -8,25 +7,16 @@ import Hero from "@/components/hero/Hero";
 import SectionHeader from "@/components/SectionHeader";
 import ArticleCard from "@/components/blog/ArticleCard";
 import TestimonialsSection from "@/components/testimonial/TestimonialsSection";
-import { clients } from "@/utils/imageUtils";
 import Requests from "@/utils/Requests";
 import { strapiFetcher } from "@/utils/strapi";
 import type { Article, StrapiList } from "@/types/strapi";
 
 const ProductTypes = dynamic(() => import("../components/product/ProductTypes"));
 const FeaturedProducts = dynamic(() => import("../components/product/FeaturedProducts"));
-const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
+const Clients = dynamic(() => import("../components/portfolio/Clients"));
 
 const HIGH_PRIORITY = { fetchpriority: "high" } as Record<string, string>;
 const ARTICLE_COUNT = 3;
-
-const CLIENT_NAMES = [
-  "Design Forty",
-  "Kenya Orient Insurance Limited",
-  "b-arcade",
-  "Optiven Group",
-  "The National Treasury",
-];
 
 export const getStaticProps = (async () => {
   return {
@@ -72,33 +62,9 @@ const Home = ({ heroImage }: InferGetStaticPropsType<typeof getStaticProps>) => 
 
         <FeaturedProducts />
 
-        <Portfolio />
-
         <TestimonialsSection />
 
-        {/* Client logos */}
-        <section aria-labelledby="clients-title" className="container flex flex-col gap-8">
-          <SectionHeader
-            id="clients-title"
-            title="Clients We've Worked With"
-            lead="Trusted by Kenyan property developers, corporate offices, institutions and design studios."
-          />
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {clients.map((logo, idx) => (
-              <li
-                key={CLIENT_NAMES[idx] ?? idx}
-                className="flex h-28 items-center justify-center rounded-lg border border-gray-200 bg-white p-5"
-              >
-                <Image
-                  src={logo}
-                  alt={CLIENT_NAMES[idx] ?? "Client logo"}
-                  className="max-h-full w-auto object-contain"
-                  sizes="200px"
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Clients />
 
         {/* Blog */}
         {!error && latest.length > 0 && (
