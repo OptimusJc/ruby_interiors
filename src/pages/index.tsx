@@ -1,276 +1,158 @@
-import { buttonVariants } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { GetStaticProps, InferGetStaticPropsType } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import Carousel from "react-multi-carousel";
-import CarouselArrow from "@/components/CarouselArrow";
-import "react-multi-carousel/lib/styles.css";
-
-import { clients } from "../utils/imageUtils";
-
-// component imports
-const Hero = dynamic(() => import("../components/hero/Hero"));
-const Testimonial = dynamic(
-  () => import("../components/testimonial/Testimonial"),
-);
-const Blog = dynamic(() => import("../components/blog/Blog"));
-const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
-const ProductTypes = dynamic(
-  () => import("../components/product/ProductTypes"),
-);
-const FeaturedProducts = dynamic(
-  () => import("../components/product/FeaturedProducts"),
-);
-
-import { Suspense } from "react";
-import { Testimony } from "../utils/PropTypes";
-import testimonies from "../components/testimonial/reviews.json";
-import Loading from "@/components/loading/Loading";
-import fetchBlogs from "@/utils/fetchBlogs";
-import useSWR from "swr";
 import Head from "next/head";
-import {
-  RESPONSIVE_CONFIG_TESTIMONIALS,
-  RESPONSIVE_CONFIG_2,
-} from "@/utils/utilFunctions";
+import useSWR from "swr";
+import { Star } from "lucide-react";
+
+import Hero from "@/components/hero/Hero";
+import SectionHeader from "@/components/SectionHeader";
+import ArticleCard from "@/components/blog/ArticleCard";
+import Testimonial from "@/components/testimonial/Testimonial";
+import testimonies from "@/components/testimonial/reviews.json";
+import { clients } from "@/utils/imageUtils";
+import Requests from "@/utils/Requests";
+import { strapiFetcher } from "@/utils/strapi";
+import type { Testimony } from "@/utils/PropTypes";
+import type { Article, StrapiList } from "@/types/strapi";
+
+const ProductTypes = dynamic(() => import("../components/product/ProductTypes"));
+const FeaturedProducts = dynamic(() => import("../components/product/FeaturedProducts"));
+const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
 
 const HIGH_PRIORITY = { fetchpriority: "high" } as Record<string, string>;
+const REVIEW_COUNT = 3;
+const ARTICLE_COUNT = 3;
 
-type HeroPropType = {
-  heroBackgroundImage: string;
-  heroImage: string;
-};
+const CLIENT_NAMES = [
+  "Design Forty",
+  "Kenya Orient Insurance Limited",
+  "b-arcade",
+  "Optiven Group",
+  "The National Treasury",
+];
 
 export const getStaticProps = (async () => {
   return {
     props: {
-      heroBackgroundImage: "/desktop_hero.webp",
       heroImage: "/new-hero-image.jpeg",
     },
   };
-}) satisfies GetStaticProps<HeroPropType>;
+}) satisfies GetStaticProps<{ heroImage: string }>;
 
-const Home = ({
-  heroBackgroundImage,
-  heroImage,
-}: InferGetStaticPropsType<typeof getStaticProps>) => {
-  const { data: blogs = [], error } = useSWR("latest-blog-posts", fetchBlogs);
+const Home = ({ heroImage }: InferGetStaticPropsType<typeof getStaticProps>) => {
+  const { data: articles, error } = useSWR<StrapiList<Article>>(
+    Requests.fetchArticles({ pageSize: ARTICLE_COUNT }),
+    strapiFetcher,
+  );
+  const latest = (articles?.data ?? []).filter((a) => a.slug).slice(0, ARTICLE_COUNT);
+
+  const { reviews, rating } = testimonies.result;
+  const topReviews = (reviews as Testimony[]).slice(0, REVIEW_COUNT);
 
   return (
     <>
       <Head>
         {/* React 18 only passes the lowercase spelling through to the DOM. */}
-        <link
-          {...HIGH_PRIORITY}
-          rel="preload"
-          href={heroBackgroundImage}
-          as="image"
-        />
         <link {...HIGH_PRIORITY} rel="preload" href={heroImage} as="image" />
       </Head>
-      <main>
-        {/* hero section */}
-        <Hero heroBackgroundImage={heroBackgroundImage} heroImage={heroImage} />
-        {/* intro section */}
-        <div className="pt-12">
-          <div className="container">
-            <div className="intro md:flex md:justify-center">
-              <p className="text-lg font-semibold py-10 italic  border-y-2 text-center md:w-72 md:text-base lg:text-xl lg:w-96">
-                Ruby Interiors offers high-quality, beautiful, and affordable
-                decor options for your home. We believe that every home deserves
-                to have a facelift.
-              </p>
-            </div>
-          </div>
-        </div>
-        {/* products and services section */}
-        <div className="text-center py-12">
-          <div className="container">
-            <h2 className="section-title pb-6">
-              Products & Services
-            </h2>
 
-            <div className="md:flex md:flex-wrap md:justify-around">
-              {/* one card per product type (categories API) */}
-              <ProductTypes />
-            </div>
-          </div>
-        </div>
-        {/* featured products */}
-        <FeaturedProducts />
-        {/* portfolio section */}
-        <div className="relative w-full flex items-center justify-center py-12">
-          <Image
-            src={heroBackgroundImage}
-            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 1280px, 1920px"
-            className="object-cover z-0"
-            alt="Hero Background Image"
-            fill
-            priority
+      <main className="flex flex-col gap-16 pb-4 lg:gap-20">
+        <Hero heroImage={heroImage} />
+
+        {/* Products & services */}
+        <section
+          id="products"
+          aria-labelledby="products-title"
+          className="container flex scroll-mt-24 flex-col gap-8"
+        >
+          <SectionHeader
+            id="products-title"
+            eyebrow="What we do"
+            title="Products & Services"
+            lead="Pick a finish to explore designs, specifications and made-to-measure options."
           />
-
-          <div className="absolute inset-0 bg-black bg-opacity-20 z-10"></div>
-          <div className="relative z-10 container">
-            <div className="">
-              <h2 className="section-title pb-6 text-center">
-                Portfolio
-              </h2>
-              <Portfolio />
-            </div>
-          </div>
-        </div>
-        {/* happy clients section */}
-
-        <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
-          <div className="container mx-auto px-4">
-            {/* Section Header */}
-            <div className="text-center mb-12">
-              <div
-                className="inline-flex items-center justify-center w-16 h-16 
-                      bg-gradient-to-br from-brand-600 to-brand-800 
-                      rounded-full mb-6 shadow-lg"
-              >
-                <svg
-                  className="w-8 h-8 text-gray-50"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M12 2L13.09 8.26L22 9L13.09 15.74L12 22L10.91 15.74L2 9L10.91 8.26L12 2Z" />
-                </svg>
-              </div>
-
-              <h2 className="section-title mb-4">
-                Happy <span className="text-brand-700">Clients</span>
-              </h2>
-
-              <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-                Don't just take our word for it. Here's what our satisfied
-                customers have to say about their experience with us.
-              </p>
-
-              {/* Decorative Line */}
-              <div className="mt-8 flex justify-center">
-                <div className="w-24 h-1 bg-gradient-to-r from-brand-400 to-brand-800 rounded-full" />
-              </div>
-            </div>
-
-            {/* Testimonials Carousel */}
-            <div className="relative bg-gray-100">
-              <Carousel
-                swipeable={true}
-                draggable={true}
-                showDots={true}
-                responsive={RESPONSIVE_CONFIG_TESTIMONIALS}
-                ssr={true}
-                deviceType="desktop"
-                infinite={true}
-                autoPlay={true}
-                autoPlaySpeed={5000}
-                keyBoardControl={true}
-                customTransition="transform 600ms ease-in-out"
-                transitionDuration={600}
-                containerClass="testimonial-carousel-container"
-                removeArrowOnDeviceType={["tablet", "mobile"]}
-                dotListClass="custom-testimonial-dots !mt-8"
-                itemClass="testimonial-item h-full"
-                sliderClass="h-full"
-                arrows={true}
-                renderArrowsWhenDisabled={false}
-                customLeftArrow={<CarouselArrow direction="left" />}
-                customRightArrow={<CarouselArrow direction="right" />}
-              >
-                {testimonies &&
-                  testimonies?.result.reviews.map((testimony: Testimony) => {
-                    return (
-                      <Testimonial
-                        key={testimony.author_name}
-                        text={testimony.text}
-                        author_name={testimony.author_name}
-                        rating={testimony.rating}
-                      />
-                    );
-                  })}
-              </Carousel>
-            </div>
+          <div className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ProductTypes />
           </div>
         </section>
 
-        {/* client brands section */}
-        <div className="bg-brand-50 py-12">
-          <div className="container">
-            <div className="text-center">
-              <h2 className="section-title pb-6">
-                Our Clients
-              </h2>
+        <FeaturedProducts />
 
-              <div className="flex flex-col justify-evenly items-center h-96 md:flex-row md:h-32">
-                {clients.map((client, idx) => (
-                  <Image
-                    key={idx}
-                    src={client}
-                    className="w-40 h-auto md:w-32 lg:w-44 xl:w-48"
-                    alt="optiven logo"
-                  />
-                ))}
-              </div>
-            </div>
+        <Portfolio />
+
+        {/* Reviews */}
+        <section aria-labelledby="reviews-title" className="container flex flex-col gap-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeader
+              id="reviews-title"
+              eyebrow="Client reviews"
+              title="Trusted Across Nairobi"
+              lead="Feedback from homeowners, designers and office teams we've worked with since 2015."
+            />
+            <p className="inline-flex shrink-0 items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-gray-600">
+              <Star className="h-4 w-4 fill-brand-700 text-brand-700" aria-hidden />
+              <span>
+                <span className="font-semibold tabular-nums text-gray-900">
+                  {rating.toFixed(1)}
+                </span>{" "}
+                on Google
+              </span>
+            </p>
           </div>
-        </div>
-        {/* blog section */}
-        <div className="py-12">
-          <div className="container">
-            <div>
-              <h2 className="section-title pb-6">Our Blogs</h2>
-              <Link
-                href="/blogs"
-                className={buttonVariants({ variant: "link", className: "h-auto px-0" })}
+          <div className="grid items-stretch gap-6 md:grid-cols-3">
+            {topReviews.map((review) => (
+              <Testimonial
+                key={review.author_name}
+                text={review.text}
+                author_name={review.author_name}
+                rating={review.rating}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Client logos */}
+        <section aria-labelledby="clients-title" className="container flex flex-col gap-8">
+          <SectionHeader
+            id="clients-title"
+            title="Clients We've Worked With"
+            lead="Trusted by Kenyan property developers, corporate offices, institutions and design studios."
+          />
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {clients.map((logo, idx) => (
+              <li
+                key={CLIENT_NAMES[idx] ?? idx}
+                className="flex h-28 items-center justify-center rounded-lg border border-gray-200 bg-white p-5"
               >
-                View all blogs
-              </Link>
+                <Image
+                  src={logo}
+                  alt={CLIENT_NAMES[idx] ?? "Client logo"}
+                  className="max-h-full w-auto object-contain"
+                  sizes="200px"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
 
-              <div className="mt-6">
-                {blogs.length === 0 && !error ? null : error ? (
-                  <div className="text-brand-700 text-lg font-semibold text-center">
-                    Error loading blogs.
-                  </div>
-                ) : (
-                  <Carousel
-                    swipeable={true}
-                    draggable={false}
-                    showDots={true}
-                    responsive={RESPONSIVE_CONFIG_2}
-                    ssr
-                    deviceType="desktop"
-                    infinite={true}
-                    autoPlay={false}
-                    autoPlaySpeed={1000}
-                    keyBoardControl={true}
-                    customTransition="all .5"
-                    transitionDuration={500}
-                    containerClass="carousel-container"
-                    removeArrowOnDeviceType={["tablet", "mobile"]}
-                    dotListClass="custom-dot-list-style"
-                    itemClass="carousel-item-padding-40-px"
-                  >
-                    {blogs.map((blog) => (
-                      <div key={blog.id}>
-                        <Suspense fallback={<Loading content="blogs" />}>
-                          <Blog
-                            title={blog.title}
-                            slug={blog.slug}
-                            description={blog.description}
-                            url={blog.url}
-                          />
-                        </Suspense>
-                      </div>
-                    ))}
-                  </Carousel>
-                )}
-              </div>
+        {/* Blog */}
+        {!error && latest.length > 0 && (
+          <section aria-labelledby="blog-title" className="container flex flex-col gap-8">
+            <SectionHeader
+              id="blog-title"
+              eyebrow="Guides & tips"
+              title="From Our Blog"
+              lead="Practical guides on window films, blind sizing and caring for your wall finishes."
+              action={{ href: "/blogs", label: "View all articles" }}
+            />
+            <div className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {latest.map((article) => (
+                <ArticleCard key={article.documentId} article={article} />
+              ))}
             </div>
-          </div>
-        </div>
+          </section>
+        )}
       </main>
     </>
   );

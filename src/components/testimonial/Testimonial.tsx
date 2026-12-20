@@ -1,126 +1,34 @@
-import Image from "next/image";
-import quotes from "../../../public/quotation-marks-svgrepo-com.svg";
+import { Star } from "lucide-react";
 import { Testimony } from "@/utils/PropTypes";
 
-type RatingsPropsType = {
-  rating: number;
-  totalStars: number;
-};
-
-const Ratings: React.FC<RatingsPropsType> = ({ rating, totalStars = 5 }) => {
-  return (
-    <div className="flex justify-center items-center space-x-1">
-      {Array.from({ length: totalStars }, (_, i) => (
-        <span
-          className={`text-xl transition-all duration-200 ${
-            i < rating
-              ? "text-yellow-400 drop-shadow-sm scale-105"
-              : "text-gray-300"
-          }`}
-          key={i}
-        >
-          {i < rating ? "★" : "☆"}
-        </span>
-      ))}
-      <span className="ml-2 text-sm font-medium text-gray-600">{rating}.0</span>
-    </div>
-  );
-};
-
+/** A Google review on the home page. */
 const Testimonial: React.FC<Testimony> = ({ text, author_name, rating }) => {
   return (
-    <div className="px-3 h-full">
-      <div
-        className="card group relative h-full overflow-visible shadow-sm"
-      >
-        {/* Background Gradient */}
-        <div
-          className="absolute inset-0 bg-gradient-to-br from-white via-gray-50/50 to-brand-50/30 
-                        opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-        />
-
-        {/* Quote Icon */}
-        <div className="absolute -top-4 left-6 z-40">
-          <div
-            className="bg-gradient-to-br from-brand-600 to-brand-800 
-                          p-3 rounded-full shadow-lg
-"
-          >
-            <Image
-              src={quotes}
-              className="w-6 h-6 filter brightness-0 invert"
-              alt="quotation mark"
-            />
-          </div>
-        </div>
-
-        {/* Content Container */}
-        <div className="relative z-10 pt-8 pb-6 px-6 h-full flex flex-col">
-          {/* Quote Text */}
-          <div className="flex-grow mb-6">
-            <blockquote
-              className="text-gray-700 text-base leading-relaxed 
-                                 italic font-light text-center
-                                 group-hover:text-gray-800 transition-colors duration-200"
-            >
-              "{text}"
-            </blockquote>
-          </div>
-
-          {/* Author Section */}
-          <div className="mt-auto pt-4 border-t border-gray-300 space-y-3">
-            {/* Author Info */}
-            <div className="text-center">
-              <div
-                className="w-12 h-12 bg-gradient-to-br from-brand-100 to-brand-200 
-                              rounded-full mx-auto mb-3 flex items-center justify-center
-                              group-hover:from-brand-200 group-hover:to-brand-300
-                              transition-all duration-200"
-              >
-                <span className="text-brand-800 font-bold text-lg">
-                  {author_name.charAt(0).toUpperCase()}
-                </span>
-              </div>
-
-              <h4
-                className="font-semibold text-gray-900 text-base capitalize mb-1
-                           group-hover:text-brand-900 transition-colors duration-200"
-              >
-                {author_name}
-              </h4>
-
-              <p className="text-gray-500 text-sm mb-3">Verified Customer</p>
-            </div>
-
-            {/* Rating */}
-            <Ratings rating={rating} totalStars={5} />
-          </div>
-
-          {/* Decorative Elements */}
-          <div
-            className="absolute top-4 right-4 opacity-10 group-hover:opacity-20 
-                          transition-opacity duration-200"
-          >
-            <div className="w-20 h-20 border-2 border-brand-300 rounded-full" />
-          </div>
-
-          <div
-            className="absolute bottom-6 right-6 opacity-5 group-hover:opacity-10 
-                          transition-opacity duration-200"
-          >
-            <div className="w-16 h-16 bg-brand-200 rounded-full" />
-          </div>
-        </div>
-
-        {/* Bottom Accent */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1 
-                        bg-gradient-to-r from-brand-700 via-brand-700 to-brand-800
-                        transform scale-x-0 group-hover:scale-x-100 
-                        transition-transform duration-200 origin-center"
-        />
-      </div>
-    </div>
+    <figure className="flex h-full flex-col justify-between gap-5 rounded-lg border border-gray-200 bg-gray-50 p-6">
+      <blockquote className="text-pretty text-base text-gray-800">
+        “{text.trim()}”
+      </blockquote>
+      <figcaption className="flex items-center justify-between gap-3 border-t border-gray-200 pt-4">
+        <span className="text-sm font-semibold capitalize text-gray-900">{author_name}</span>
+        <span className="flex items-center gap-1.5" aria-label={`${rating} out of 5 stars`}>
+          <span className="flex" aria-hidden>
+            {Array.from({ length: 5 }, (_, i) => (
+              <Star
+                key={i}
+                className={
+                  i < rating
+                    ? "h-4 w-4 fill-brand-700 text-brand-700"
+                    : "h-4 w-4 text-gray-300"
+                }
+              />
+            ))}
+          </span>
+          <span className="text-sm font-semibold tabular-nums text-brand-700" aria-hidden>
+            {rating.toFixed(1)}
+          </span>
+        </span>
+      </figcaption>
+    </figure>
   );
 };
 

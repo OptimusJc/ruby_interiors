@@ -104,6 +104,14 @@
   .field-label {
     @apply mb-1.5 block text-sm font-medium text-gray-700;
   }
+
+  /* Horizontal rails that scroll by swipe or their own arrow buttons. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

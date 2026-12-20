@@ -18,6 +18,7 @@ export default function ProductTypes() {
             url={service.url}
             description={service.description}
             title={service.title}
+            tag={service.tag}
           />
         ))}
       </>
@@ -37,6 +38,7 @@ export default function ProductTypes() {
             url={mediaUrl(category.image, "medium") ?? known?.url ?? PLACEHOLDER_IMAGE}
             description={category.description ?? known?.description ?? ""}
             title={category.name}
+            tag={known?.tag}
           />
         );
       })}
