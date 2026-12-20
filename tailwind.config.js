@@ -75,6 +75,11 @@ module.exports = {
       transitionDuration: { DEFAULT: "200ms" },
       transitionTimingFunction: { DEFAULT: "cubic-bezier(0.2, 0, 0, 1)" },
       keyframes: {
+        // Track holds the list twice, so -50% lands exactly on the copy.
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
         "fade-in": {
           from: { opacity: "0" },
           to: { opacity: "1" },
@@ -95,6 +100,8 @@ module.exports = {
       animation: {
         "fade-in": "fade-in 200ms cubic-bezier(0.2, 0, 0, 1) both",
         "fade-up": "fade-up 300ms cubic-bezier(0.2, 0, 0, 1) both",
+        "fade-up-slow": "fade-up 700ms cubic-bezier(0.2, 0, 0, 1) both",
+        marquee: "marquee var(--marquee-duration, 60s) linear infinite",
         "accordion-down": "accordion-down 200ms ease-out",
         "accordion-up": "accordion-up 200ms ease-out",
       },

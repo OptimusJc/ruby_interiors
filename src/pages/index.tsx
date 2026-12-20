@@ -3,17 +3,14 @@ import { GetStaticProps, InferGetStaticPropsType } from "next";
 import Image from "next/image";
 import Head from "next/head";
 import useSWR from "swr";
-import { Star } from "lucide-react";
 
 import Hero from "@/components/hero/Hero";
 import SectionHeader from "@/components/SectionHeader";
 import ArticleCard from "@/components/blog/ArticleCard";
-import Testimonial from "@/components/testimonial/Testimonial";
-import testimonies from "@/components/testimonial/reviews.json";
+import TestimonialsSection from "@/components/testimonial/TestimonialsSection";
 import { clients } from "@/utils/imageUtils";
 import Requests from "@/utils/Requests";
 import { strapiFetcher } from "@/utils/strapi";
-import type { Testimony } from "@/utils/PropTypes";
 import type { Article, StrapiList } from "@/types/strapi";
 
 const ProductTypes = dynamic(() => import("../components/product/ProductTypes"));
@@ -21,7 +18,6 @@ const FeaturedProducts = dynamic(() => import("../components/product/FeaturedPro
 const Portfolio = dynamic(() => import("../components/portfolio/Portfolio"));
 
 const HIGH_PRIORITY = { fetchpriority: "high" } as Record<string, string>;
-const REVIEW_COUNT = 3;
 const ARTICLE_COUNT = 3;
 
 const CLIENT_NAMES = [
@@ -46,9 +42,6 @@ const Home = ({ heroImage }: InferGetStaticPropsType<typeof getStaticProps>) => 
     strapiFetcher,
   );
   const latest = (articles?.data ?? []).filter((a) => a.slug).slice(0, ARTICLE_COUNT);
-
-  const { reviews, rating } = testimonies.result;
-  const topReviews = (reviews as Testimony[]).slice(0, REVIEW_COUNT);
 
   return (
     <>
@@ -81,36 +74,7 @@ const Home = ({ heroImage }: InferGetStaticPropsType<typeof getStaticProps>) => 
 
         <Portfolio />
 
-        {/* Reviews */}
-        <section aria-labelledby="reviews-title" className="container flex flex-col gap-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeader
-              id="reviews-title"
-              eyebrow="Client reviews"
-              title="Trusted Across Nairobi"
-              lead="Feedback from homeowners, designers and office teams we've worked with since 2015."
-            />
-            <p className="inline-flex shrink-0 items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-gray-600">
-              <Star className="h-4 w-4 fill-brand-700 text-brand-700" aria-hidden />
-              <span>
-                <span className="font-semibold tabular-nums text-gray-900">
-                  {rating.toFixed(1)}
-                </span>{" "}
-                on Google
-              </span>
-            </p>
-          </div>
-          <div className="grid items-stretch gap-6 md:grid-cols-3">
-            {topReviews.map((review) => (
-              <Testimonial
-                key={review.author_name}
-                text={review.text}
-                author_name={review.author_name}
-                rating={review.rating}
-              />
-            ))}
-          </div>
-        </section>
+        <TestimonialsSection />
 
         {/* Client logos */}
         <section aria-labelledby="clients-title" className="container flex flex-col gap-8">

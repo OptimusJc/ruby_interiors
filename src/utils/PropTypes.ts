@@ -53,7 +53,10 @@ export interface PortfolioType {
 export interface Testimony {
   author_name: string;
   text: string;
-  rating: number;
+  /** Star rating; only Google reviews have one. */
+  rating?: number;
+  /** Where it came from: "Google review", or the author's role. */
+  source?: string;
 }
 
 export interface ContactType {
