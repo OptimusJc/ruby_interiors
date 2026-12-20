@@ -75,6 +75,40 @@ module.exports = {
       transitionDuration: { DEFAULT: "200ms" },
       transitionTimingFunction: { DEFAULT: "cubic-bezier(0.2, 0, 0, 1)" },
       keyframes: {
+        // Light sweep across a surface, then a rest before the next pass.
+        shimmer: {
+          "0%": { transform: "translateX(-150%) skewX(-20deg)" },
+          "55%, 100%": { transform: "translateX(350%) skewX(-20deg)" },
+        },
+        // Moving gradient: pair with bg-[length:200%_200%].
+        "gradient-flow": {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+        },
+        "ken-burns": {
+          from: { transform: "scale(1) translate(0, 0)" },
+          to: { transform: "scale(1.12) translate(-2%, -1%)" },
+        },
+        drift: {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(8%, -6%) scale(1.15)" },
+        },
+        progress: {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
+        "fade-left": {
+          from: { opacity: "0", transform: "translateX(-32px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        "fade-right": {
+          from: { opacity: "0", transform: "translateX(32px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        "grow-x": {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
         // Track holds the list twice, so -50% lands exactly on the copy.
         marquee: {
           from: { transform: "translateX(0)" },
@@ -102,6 +136,15 @@ module.exports = {
         "fade-up": "fade-up 300ms cubic-bezier(0.2, 0, 0, 1) both",
         "fade-up-slow": "fade-up 700ms cubic-bezier(0.2, 0, 0, 1) both",
         marquee: "marquee var(--marquee-duration, 60s) linear infinite",
+        shimmer: "shimmer 4s ease-in-out infinite",
+        "gradient-flow": "gradient-flow 8s ease infinite",
+        "ken-burns": "ken-burns 14s ease-out both",
+        "ken-burns-loop": "ken-burns 20s ease-in-out infinite alternate",
+        drift: "drift 12s ease-in-out infinite",
+        progress: "progress var(--progress-duration, 7s) linear both",
+        "fade-left": "fade-left 700ms cubic-bezier(0.2, 0, 0, 1) both",
+        "fade-right": "fade-right 700ms cubic-bezier(0.2, 0, 0, 1) both",
+        "grow-x": "grow-x 800ms cubic-bezier(0.2, 0, 0, 1) both",
         "accordion-down": "accordion-down 200ms ease-out",
         "accordion-up": "accordion-up 200ms ease-out",
       },

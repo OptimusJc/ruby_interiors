@@ -1,40 +1,14 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Pause, Play, Star } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/classname";
+import useRevealed from "@/hooks/useRevealed";
 import Testimonial from "./Testimonial";
 import { googleRating, testimonials } from "./testimonials";
 
 /** Seconds each card takes to scroll past, so the speed stays even as reviews are added. */
 const SECONDS_PER_CARD = 8;
-
-/** True once the element has scrolled into view (and stays true). */
-function useRevealed<T extends Element>() {
-  const ref = useRef<T>(null);
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      setRevealed(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  return { ref, revealed };
-}
 
 /**
  * Home-page testimonials: an endless, slowly scrolling row of reviews that
