@@ -61,10 +61,13 @@ export interface ContactType {
   contact1: string;
   contact2: string;
   email: string;
+  whatsapp?: string | null;
+  mapUrl?: string | null;
+  address?: string | null;
   operatingHours: {
-    sunday: string;
-    weekday: string;
-    saturday: string;
+    sundays: string;
+    weekdays: string;
+    saturdays: string;
   };
 }
 

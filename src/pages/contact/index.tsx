@@ -2,190 +2,146 @@ import { GetStaticProps } from "next";
 import { ContactType } from "@/utils/PropTypes";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 import Form from "../../components/forms/Form";
+import type { ReactNode } from "react";
+import { Clock, ExternalLink, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 
 import { RECAPTCHA_SITE_KEY as SITEKEY } from "@/utils/recaptcha";
 
-const Contact: React.FC = ({ contactInfo }: any) => {
-  const lat = -1.27707;
-  const long = 36.82164;
-  const showInMapClicked = () => {
-    window.open("https://maps.google.com?q=" + lat + "," + long);
+const MAP_FALLBACK = "https://maps.google.com?q=-1.27707,36.82164";
+
+/** Strapi stores numbers like "797982789"; show "0797 982 789", dial "+254797982789". */
+function phone(raw: string) {
+  const digits = raw.replace(/\D/g, "").replace(/^(254|0)/, "");
+  return {
+    display: digits.length === 9 ? `0${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}` : raw,
+    href: `tel:+254${digits}`,
   };
+}
+
+const Contact = ({ contactInfo }: { contactInfo: ContactType }) => {
+  const phones = [contactInfo.contact1, contactInfo.contact2].filter(Boolean).map(phone);
+  const mapHref = contactInfo.mapUrl || MAP_FALLBACK;
+  const hours = [
+    { day: "Weekdays", time: contactInfo.operatingHours?.weekdays },
+    { day: "Saturday", time: contactInfo.operatingHours?.saturdays },
+    { day: "Sunday", time: contactInfo.operatingHours?.sundays },
+  ].filter((row) => row.time);
 
   return (
-    <div className="bg-gray-50/50 py-16 md:py-20 lg:py-24">
-      <div className="container mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto lg:max-w-7xl">
-          {/* Header */}
-          <div className="text-center mb-12 md:mb-10">
-            <h1 className="page-title">
-              Contact Us
-            </h1>
-            <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-              Our friendly team would love to hear from you.
-            </p>
-          </div>
+    <main className="container flex flex-col gap-10 py-10 lg:py-14">
+      <header className="flex max-w-2xl flex-col gap-2 border-b border-gray-200 pb-8">
+        <p className="eyebrow">Nairobi showroom &amp; site visits</p>
+        <h1 className="page-title">Contact Us</h1>
+        <p className="section-lead">
+          Our friendly team would love to hear from you. Visit our showroom at{" "}
+          {contactInfo.location} or send us a message to schedule a consultation.
+        </p>
+      </header>
 
-          {/* Contact Info Cards */}
-          <div
-            className="
-              flex flex-col items-center gap-6 
-              mb-10
-              sm:flex-row sm:justify-center sm:gap-10 lg:gap-16
-            "
-          >
-            {/* Location */}
+      <div className="grid items-start gap-8 lg:grid-cols-12">
+        <aside className="flex flex-col gap-6 lg:col-span-5">
+          <section className="card flex flex-col gap-5 p-6">
+            <h2 className="text-lg font-semibold text-gray-900">Direct contact</h2>
+            <ul className="flex flex-col gap-4">
+              <ContactRow icon={MapPin}>
+                <a
+                  href={mapHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-gray-900 hover:text-brand-700"
+                >
+                  {contactInfo.location}
+                </a>
+                <span className="text-sm text-gray-600">
+                  Nairobi showroom · touch and feel our samples
+                </span>
+              </ContactRow>
+              {phones.length > 0 && (
+                <ContactRow icon={Phone}>
+                  {phones.map((p) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      className="text-sm font-medium tabular-nums text-gray-900 hover:text-brand-700"
+                    >
+                      {p.display}
+                    </a>
+                  ))}
+                </ContactRow>
+              )}
+              <ContactRow icon={Mail}>
+                <a
+                  href={`mailto:${contactInfo.email}`}
+                  className="break-all text-sm font-medium text-gray-900 hover:text-brand-700"
+                >
+                  {contactInfo.email}
+                </a>
+              </ContactRow>
+            </ul>
+          </section>
+
+          {hours.length > 0 && (
+            <section className="card flex flex-col gap-4 p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+                <Clock className="h-5 w-5 text-brand-700" aria-hidden />
+                Hours of operation
+              </h2>
+              <dl className="flex flex-col gap-3 border-t border-gray-200 pt-4 text-sm">
+                {hours.map(({ day, time }) => (
+                  <div key={day} className="flex items-center justify-between gap-4">
+                    <dt className="text-gray-600">{day}</dt>
+                    <dd
+                      className={
+                        /closed/i.test(time) ? "text-gray-500" : "font-medium tabular-nums text-gray-900"
+                      }
+                    >
+                      {time}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          <section className="flex items-center justify-between gap-4 rounded-lg border border-gray-200 bg-gray-50 p-5">
+            <div className="flex flex-col gap-1">
+              <h2 className="text-sm font-semibold text-gray-900">Visit our showroom</h2>
+              <p className="text-sm text-gray-600">
+                Walk-ins welcome, or book a site visit with samples.
+              </p>
+            </div>
             <a
-              href="#map" // Replace with real Google Maps link if available
+              href={mapHref}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={showInMapClicked}
-              aria-label="View our location on map"
-              className="
-            group flex flex-col items-center text-center 
-            transition-all duration-200 
-            hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2
-            p-6 rounded-lg hover:bg-brand-50/80 shadow-sm hover:shadow
-          "
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="w-8 h-8 sm:w-8 sm:h-8 text-brand-600 mb-4 transition-transform group-hover:scale-105"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-                />
-              </svg>
-              <span className="text-base font-medium text-gray-800 group-hover:text-brand-700">
-                {contactInfo.location}
-              </span>
+              View map
+              <ExternalLink className="h-4 w-4" aria-hidden />
             </a>
+          </section>
+        </aside>
 
-            {/* Email */}
-            <a
-              href={`mailto:${contactInfo.email}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Send email to ${contactInfo.email}`}
-              className="
-                group flex flex-col items-center text-center 
-                transition-all duration-200 
-                hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2
-                p-6 rounded-lg hover:bg-brand-50/80 shadow-sm hover:shadow
-              "
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="w-8 h-8 sm:w-8 sm:h-8 text-brand-600 mb-4 transition-transform group-hover:scale-105"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
-                />
-              </svg>
-              <span className="text-base font-medium text-gray-800 group-hover:text-brand-700 break-all sm:break-normal max-w-[220px] sm:max-w-none">
-                {contactInfo.email}
-              </span>
-            </a>
-
-            {/* Phone */}
-            <div
-              className="
-                flex flex-col items-center text-center 
-                p-6 rounded-lg shadow-sm
-              "
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="w-8 h-8 sm:w-8 sm:h-8 text-brand-600 mb-4"
-              >
-                <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-              </svg>
-              <div className="flex flex-col gap-2 text-base font-medium text-gray-800">
-                <a
-                  href={`tel:${contactInfo.contact1.replace(/\s+/g, "")}`}
-                  className="hover:text-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                >
-                  {contactInfo.contact1}
-                </a>
-                <a
-                  href={`tel:${contactInfo.contact2.replace(/\s+/g, "")}`}
-                  className="hover:text-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                >
-                  {contactInfo.contact2}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Hours of Operation */}
-          <div className="text-center mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">
-              Hours of Operation
-            </h2>
-            <div
-              className="
-                flex gap-6 
-                sm:flex-row justify-center sm:gap-6 lg:gap-12 
-                text-gray-700
-              "
-            >
-              <div className="flex flex-col items-center sm:border-r sm:border-gray-300 sm:pr-8 lg:pr-12">
-                <span className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-1">
-                  Weekdays
-                </span>
-                <span className="text-base font-medium">
-                  {contactInfo.operatingHours.weekdays}
-                </span>
-              </div>
-              <div className="flex flex-col items-center sm:border-r sm:border-gray-300 sm:pr-8 lg:pr-12">
-                <span className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-1">
-                  Saturday
-                </span>
-                <span className="text-base font-medium">
-                  {contactInfo.operatingHours.saturdays}
-                </span>
-              </div>
-              <div className="flex flex-col items-center">
-                <span className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-1">
-                  Sunday
-                </span>
-                <span className="text-base font-medium">
-                  {contactInfo.operatingHours.sundays}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="max-w-7xl mx-auto">
-            <GoogleReCaptchaProvider reCaptchaKey={SITEKEY}>
-              <Form title="Send Message" />
-            </GoogleReCaptchaProvider>
-          </div>
+        <div className="lg:col-span-7">
+          <GoogleReCaptchaProvider reCaptchaKey={SITEKEY}>
+            <Form title="Send Message" />
+          </GoogleReCaptchaProvider>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
+
+function ContactRow({ icon: RowIcon, children }: { icon: LucideIcon; children: ReactNode }) {
+  return (
+    <li className="flex items-start gap-3">
+      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-gray-200 bg-gray-50 text-brand-700">
+        <RowIcon className="h-[18px] w-[18px]" aria-hidden />
+      </span>
+      <div className="flex min-w-0 flex-col gap-0.5">{children}</div>
+    </li>
+  );
+}
 
 export const getStaticProps: GetStaticProps<{
   contactInfo: ContactType;

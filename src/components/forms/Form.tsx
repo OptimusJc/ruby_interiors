@@ -1,3 +1,4 @@
+import { forwardRef, useState } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
@@ -9,6 +10,14 @@ import Requests from "@/utils/Requests";
 import type { InquiryItem } from "@/types/strapi";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/utils/classname";
+import { CheckCircle2, Send } from "lucide-react";
+
+const CONSULTATION_POINTS = [
+  "Premium window blinds & films",
+  "Custom wall murals & wallpapers",
+  "Luxury carpets & flooring solutions",
+  "Tailored interior styling advice",
+];
 
 const schema = yup.object().shape({
   firstName: yup
@@ -45,6 +54,7 @@ type FormProps = {
 const Form = ({ title, quoteItems }: FormProps) => {
   const isQuote = quoteItems !== undefined;
   const { executeRecaptcha } = useGoogleReCaptcha();
+  const [submitted, setSubmitted] = useState(false);
 
   const {
     register,
@@ -96,14 +106,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
         throw new Error(results.error || "Failed to send email!");
       }
 
-      toast.success("Form submitted successfully!", {
-        position: "bottom-center",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-      });
+      setSubmitted(true);
       reset();
     } catch (error) {
       toast.error(
@@ -121,51 +124,45 @@ const Form = ({ title, quoteItems }: FormProps) => {
   };
 
   return (
-    <section className="pt-16 lg:px-8">
-      <div className="max-w-full mx-auto">
-        {/* Card with subtle glassmorphism + soft shadow */}
-        <div className="grid gap-8 overflow-hidden rounded-lg border border-gray-200 bg-white p-5 shadow-sm lg:grid-cols-2 sm:p-10">
-          {/* LEFT SIDE - Information */}
-          <div className="flex flex-col justify-center space-y-7 lg:space-y-4">
-            <h2 className="section-title">
-              Request a Consultation
-            </h2>
+    <section className="card flex flex-col gap-6 p-5 sm:p-8">
+      <div className="flex flex-col gap-2">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
+          Request a consultation
+        </h2>
+        <p className="text-pretty text-sm text-gray-600">
+          Let&apos;s transform your space into something exceptional. Our interior design team
+          will help you select the perfect:
+        </p>
+      </div>
 
-            <p className="text-base leading-relaxed text-gray-700">
-              Let’s transform your space into something exceptional. Our
-              interior design team will help you select the perfect:
-            </p>
+      <ul className="grid gap-3 rounded-md border border-gray-200 bg-gray-50 p-4 sm:grid-cols-2">
+        {CONSULTATION_POINTS.map((point) => (
+          <li key={point} className="flex items-center gap-2 text-sm text-gray-900">
+            <CheckCircle2 className="h-[18px] w-[18px] shrink-0 text-brand-700" aria-hidden />
+            {point}
+          </li>
+        ))}
+      </ul>
 
-            <ul className="space-y-4 text-gray-700 text-sm">
-              <li className="flex items-start">
-                <span className="mt-1 mr-3 font-bold text-brand-700">✔</span>
-                Premium window blinds & films
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-3 font-bold text-brand-700">✔</span>
-                Custom wall murals & wallpapers
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-3 font-bold text-brand-700">✔</span>
-                Luxury carpets & flooring solutions
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-3 font-bold text-brand-700">✔</span>
-                Tailored interior styling advice
-              </li>
-            </ul>
-
-            <p className="leading-relaxed text-gray-700">
-              Tell us about your project and we’ll provide a tailored quote
-              based on your space, style, and budget.
+      {submitted && (
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded-md border border-brand-700 bg-brand-50 p-4"
+        >
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" aria-hidden />
+          <div className="flex flex-col gap-1">
+            <p className="text-sm font-semibold text-gray-900">Message received</p>
+            <p className="text-sm text-gray-600">
+              Thank you for reaching out. Our team will get back to you shortly.
             </p>
           </div>
+        </div>
+      )}
 
-          {/* RIGHT SIDE - Form */}
           <form
             method="POST"
             onSubmit={handleSubmit(onSubmit)}
-            className="space-y-6"
+            className="flex flex-col gap-5"
           >
             {/* Name fields */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -178,7 +175,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
                 </label>
                 <Input
                   id="firstName"
-                  placeholder="Your first name"
+                  placeholder="e.g. Wanjiku"
                   error={errors.firstName?.message}
                   {...register("firstName", {
                     required: "First name is required",
@@ -195,7 +192,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
                 </label>
                 <Input
                   id="lastName"
-                  placeholder="Your last name"
+                  placeholder="e.g. Kamau"
                   error={errors.lastName?.message}
                   {...register("lastName", {
                     required: "Last name is required",
@@ -216,7 +213,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="name@company.com"
+                  placeholder="name@company.co.ke"
                   error={errors.email?.message}
                   {...register("email", {
                     required: "Email is required",
@@ -238,7 +235,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
                 <Input
                   id="contact"
                   type="tel"
-                  placeholder="+254 xxx xxx-xxxx"
+                  placeholder="0712345678"
                   error={errors.contact?.message}
                   {...register("contact", {
                     required: "Phone number is required",
@@ -292,7 +289,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
               <textarea
                 id="message"
                 rows={5}
-                placeholder="Describe your project, dimensions, preferred style, budget range, etc."
+                placeholder="Share your room type, approximate window or wall dimensions, and whether you'd like a site visit with samples."
                 {...register("message", {
                   required: "Project details are required",
                 })}
@@ -306,7 +303,10 @@ const Form = ({ title, quoteItems }: FormProps) => {
             </div>
 
             {/* Submit */}
-            <div className="pt-3">
+            <div className="flex flex-col-reverse items-stretch gap-3 border-t border-gray-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-gray-500">
+                Tell us about your project and we&apos;ll provide a tailored quote.
+              </p>
               <button
                 type="submit"
                 disabled={!isValid || isSubmitting}
@@ -320,7 +320,7 @@ const Form = ({ title, quoteItems }: FormProps) => {
                 }
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "w-full sm:w-auto sm:px-10",
+                  "w-full sm:w-auto",
                   isSubmitting && "cursor-wait",
                 )}
               >
@@ -350,7 +350,10 @@ const Form = ({ title, quoteItems }: FormProps) => {
                     Submitting...
                   </>
                 ) : (
-                  title || "Submit"
+                  <>
+                    <Send aria-hidden />
+                    {title || "Submit"}
+                  </>
                 )}
               </button>
             </div>
@@ -367,8 +370,6 @@ const Form = ({ title, quoteItems }: FormProps) => {
             pauseOnHover
             theme="light"
           />
-        </div>
-      </div>
     </section>
   );
 };
@@ -377,7 +378,6 @@ export default Form;
 
 /* Reusable Input Component */
 
-import { forwardRef } from "react";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: string;
