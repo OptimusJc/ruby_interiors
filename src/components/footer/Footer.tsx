@@ -2,223 +2,253 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/router";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faFacebookF,
+  faInstagram,
+  faLinkedinIn,
+  faWhatsapp,
+  faYoutube,
+} from "@fortawesome/free-brands-svg-icons";
+import { ExternalLink, MapPin } from "lucide-react";
 
 import logo from "../../../public/ruby_logo.webp";
-import Socials from "../Socials";
 import { useProductTypes } from "../header/ProductTypesNav";
 import { categoryHref } from "@/utils/categories";
+import { buttonVariants } from "@/components/ui/button";
 
 const FloatingWhatsApp = dynamic(
   () =>
-    import("react-floating-whatsapp").then(
-      (module) => module.FloatingWhatsApp,
-    ),
+    import("react-floating-whatsapp").then((module) => module.FloatingWhatsApp),
   { ssr: false },
 );
+
+const MAP_URL = "https://maps.google.com?q=-1.27707,36.82164";
+const SHOWROOM = "Paramount Plaza";
+
+/** Pages that already are the quote/contact flow, so the visit banner is left off. */
+const NO_VISIT_BANNER = ["/quotes", "/contact"];
+
+const SOCIALS = [
+  {
+    label: "Facebook",
+    href: "https://web.facebook.com/RubyInteriorsLtd/",
+    icon: faFacebookF,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/rubyinteriors.co.ke/",
+    icon: faInstagram,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/ruby-interiors-ke-2420a7211/",
+    icon: faLinkedinIn,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/channel/UC3K-gsjRBt0aJlcSjhWVZzw",
+    icon: faYoutube,
+  },
+  { label: "WhatsApp", href: "https://wa.me/254797982789", icon: faWhatsapp },
+];
+
+const PHONES = [
+  { display: "0791 333 689", href: "tel:+254791333689" },
+  { display: "0797 982 789", href: "tel:+254797982789" },
+];
+
+// On brand-700: white headings, brand-100 body text (both well above 4.5:1).
+const heading = "text-sm font-semibold uppercase tracking-wider text-white";
+const link =
+  "text-sm text-brand-100 underline-offset-4 transition-colors hover:text-white hover:underline";
 
 const Footer = () => {
   const [isHydrated, setIsHydrated] = useState(false);
   const productTypes = useProductTypes();
-  const LAT = -1.27707;
-  const LONG = 36.82164;
-  const currentDate = new Date();
+  const { pathname } = useRouter();
+  const showVisitBanner = !NO_VISIT_BANNER.includes(pathname);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => setIsHydrated(true), 100);
     return () => window.clearTimeout(timeout);
   }, []);
 
-  const showInMapClicked = () => {
-    window.open("https://maps.google.com?q=" + LAT + "," + LONG);
-  };
+  const siteLinks = [
+    { name: "Home", href: "/" },
+    ...productTypes.map((t) => ({ name: t.name, href: categoryHref(t.slug) })),
+    { name: "Portfolio", href: "/portfolio" },
+    { name: "Our Blog", href: "/blogs" },
+    { name: "Contact Us", href: "/contact" },
+  ];
 
   return (
-    <div>
-      <div className="container">
-        <div>
-          {isHydrated && (
-            <FloatingWhatsApp
-              phoneNumber="+254791333689"
-              accountName="Ruby Interiors"
-            />
-          )}
-        </div>
-        <div className="md:flex md:justify-between">
-          <div className="basis-1/4 mb-4">
-            <Image
-              src={logo}
-              width={112}
-              height={150}
-              alt="footer logo"
-              className="w-40 h-auto"
-            />
-            <p className="text-sm py-4">
-              Ruby Interiors Ltd, was incorporated in the year 2015 and we have
-              been in operations since then. We team up with interior designers
-              and architects in Kenya to make sure that these are deployed in a
-              functional and aesthetically appealing manner
-            </p>
-          </div>
+    <footer className="mt-12">
+      {isHydrated && (
+        <FloatingWhatsApp
+          phoneNumber="+254791333689"
+          accountName="Ruby Interiors"
+        />
+      )}
 
-          <div className="basis-1/4 pb-4">
-            <h6 className="font-bold uppercase">location</h6>
-            <p className="text-base p-2 my-3 text-white bg-brand-700 text-center md:text-start md:font-medium">
-              Click on view larger map to visit us
-            </p>
-
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8271784604617!2d36.81925791528452!3d-1.2771384359777802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f172bbafc8b55%3A0xe5d9d1e3521c17a4!2sParamount%20Plaza!5e0!3m2!1sen!2ske!4v1681106101053!5m2!1sen!2ske"
-              width="600"
-              height="450"
-              className="border-0 w-80 md:h-56 lg:w-96 lg:h-80"
-              loading="lazy"
-              title="google maps"
-              // referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-
-          <div className="basis-1/4 pb-4">
-            <h6 className="font-bold uppercase mb-3">site links</h6>
-            <ul className="mb-4 text-sm">
-              {[
-                { name: "Home", href: "/" },
-                ...productTypes.map((t) => ({ name: t.name, href: categoryHref(t.slug) })),
-                { name: "Portfolio", href: "/portfolio" },
-                { name: "Our Blog", href: "/blogs" },
-                { name: "Contact Us", href: "/contact" },
-              ].map((link) => (
-                <li key={link.href} className="py-2 lg:py-1">
-                  <Link href={link.href} className="transition-colors hover:text-brand-700">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* footer section 2  */}
-      <footer className="bg-brand-700 h-full w-full text-white text-sm lg:text-sm">
-        <div className="container py-10">
-          <div className="flex flex-col justify-center items-center md:mb-4">
-            <h6 className="font-bold uppercase text-base">Contact Us</h6>
-            <p className="text-center py-3 md:break-words md:w-64">
-              Visit our shop to touch and feel our products. We also do site
-              visits with samples.
-            </p>
-          </div>
-
-          <div className="md:flex md:justify-between lg:justify-around">
-            <a
-              href="#"
-              target="_blank"
-              className="inline-flex justify-between items-center"
-              onClick={showInMapClicked}
-            >
-              <div className="location bg-white p-3 md:p-2 lg:p-4">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="#872f30"
-                  className="w-7 h-7 md:w-8 md:h-8"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-                  />
-                </svg>
-              </div>
-              <p className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto">
-                Paramount Plaza
+      {showVisitBanner && (
+        <div className="container pb-12">
+          <section
+            aria-labelledby="visit-banner"
+            className="card flex flex-col gap-5 p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10"
+          >
+            <div className="flex max-w-2xl flex-col gap-2">
+              <h2
+                id="visit-banner"
+                className="text-balance text-xl font-semibold tracking-tight text-gray-900 sm:text-2xl"
+              >
+                Visit {SHOWROOM} or book a site visit with samples
+              </h2>
+              <p className="text-pretty text-sm text-gray-600">
+                Touch and compare film opacities, blind fabrics and wallpaper
+                textures in person, or have our technicians measure your windows
+                on site.
               </p>
-            </a>
-
-            <a
-              href="mailto:info@rubyinteriors.co.ke"
-              className="inline-flex justify-between items-center md:justify-around"
+            </div>
+            <Link
+              href="/quotes"
+              className={buttonVariants({
+                size: "lg",
+                className: "shrink-0 self-start md:self-auto",
+              })}
             >
-              <div className="location bg-white p-3 md:p-2 lg:p-4">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="#872f30"
-                  className="w-7 h-7 md:w-8 md:h-8"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
-                  />
-                </svg>
-              </div>
-              <p className="text-sm lowercase pl-4 md:pl-3 md:w-32 break-words lg:w-auto">
+              Book Site Visit
+            </Link>
+          </section>
+        </div>
+      )}
+
+      <div className="bg-brand-700 text-brand-100">
+        <div className="container flex flex-col gap-10 py-12">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+            {/* Brand */}
+            <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-4">
+              <Link href="/" className="w-fit rounded-md bg-white px-3 py-2">
+                <Image
+                  src={logo}
+                  width={112}
+                  height={150}
+                  alt="Ruby Interiors"
+                  className="h-auto w-28"
+                />
+              </Link>
+              <p className="max-w-sm text-pretty text-sm text-brand-100">
+                Incorporated in 2015, Ruby Interiors partners with Kenyan
+                homeowners, interior designers and architects to supply and
+                install functional, tailored finishes.
+              </p>
+              <ul
+                className="flex flex-wrap items-center gap-2"
+                aria-label="Social media"
+              >
+                {SOCIALS.map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ruby Interiors on ${social.label}`}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/30 bg-white/10 text-white transition-colors hover:border-white hover:bg-white hover:text-brand-700 focus-visible:ring-white focus-visible:ring-offset-brand-700"
+                    >
+                      <FontAwesomeIcon icon={social.icon} className="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Site links */}
+            <nav
+              aria-labelledby="footer-links"
+              className="flex flex-col gap-3 lg:col-span-3"
+            >
+              <h2 id="footer-links" className={heading}>
+                Site Links
+              </h2>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+                {siteLinks.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={link}>
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Contact */}
+            <div className="flex flex-col gap-3 lg:col-span-3">
+              <h2 className={heading}>Contact Us</h2>
+              <p className="text-pretty text-sm text-brand-100">
+                Visit our shop to touch and feel our products. We also do site
+                visits with samples.
+              </p>
+              <p className="flex flex-wrap items-center gap-x-2 text-sm font-medium tabular-nums text-white">
+                {PHONES.map((phone, i) => (
+                  <span
+                    key={phone.href}
+                    className="inline-flex items-center gap-2"
+                  >
+                    {i > 0 && (
+                      <span aria-hidden className="text-brand-300">
+                        ·
+                      </span>
+                    )}
+                    <a
+                      href={phone.href}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {phone.display}
+                    </a>
+                  </span>
+                ))}
+              </p>
+              <a
+                href="mailto:info@rubyinteriors.co.ke"
+                className={`${link} w-fit`}
+              >
                 info@rubyinteriors.co.ke
-              </p>
-            </a>
+              </a>
+            </div>
 
-            <div className="inline-flex justify-between items-center">
-              <div className="location bg-white p-3 md:p-2 lg:p-4">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="#872f30"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="#872f30"
-                  className="w-7 h-7 md:w-8 md:h-8"
+            {/* Showroom */}
+            <div className="flex flex-col gap-3 lg:col-span-2">
+              <h2 className={heading}>Showroom</h2>
+              <div className="flex flex-col gap-2 rounded-md border border-white/20 bg-white/10 p-3">
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-white">
+                  <MapPin className="h-4 w-4 shrink-0 text-white" aria-hidden />
+                  {SHOWROOM}
+                </p>
+                <a
+                  href={MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-white underline-offset-4 hover:underline"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"
-                  />
-                </svg>
+                  View larger map
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                </a>
               </div>
-              <span>
-                <Link
-                  href="tel:+2547791333689"
-                  className="text-sm capitalize pl-4 md:pl-3 md:w-32 break-words lg:w-auto"
-                >
-                  0791333689
-                </Link>
-              </span>
-              <span className="px-2">|</span>
-
-              <span>
-                <Link
-                  href="tel:+254797982789"
-                  className="text-xs capitalize md:w-32 break-words lg:w-auto"
-                >
-                  0797982789
-                </Link>
-              </span>
             </div>
           </div>
 
-          <div className="p-8 mt-4 text-brand-700 bg-white flex flex-col items-center">
-            <p className="font-medium text-center">
-              <span className="pr-1" suppressHydrationWarning>&copy;{currentDate.getFullYear()}</span>
-              rubyinteriors.co.ke. All rights reserved
+          <div className="flex flex-col gap-2 border-t border-white/20 pt-6 text-sm text-brand-100 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              &copy;{" "}
+              <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+              rubyinteriors.co.ke. All rights reserved.
             </p>
-
-            <Socials
-              classname="flex gap-x-2 mt-4"
-              size="w-7 h-7 hover:scale-105 transition-transform"
-            />
+            <p>Nairobi, Kenya</p>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 };
 
