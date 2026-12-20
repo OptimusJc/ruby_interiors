@@ -1,10 +1,12 @@
 import { buttonVariants } from "@/components/ui/button";
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import useSWR from "swr";
 import ReactMarkdown from "react-markdown";
 import StoreImage from "@/components/store/StoreImage";
 import QuoteRequestDialog from "@/components/store/QuoteRequestDialog";
+import { findVariantIndex, sampleMessage, whatsappLink } from "@/components/store/share";
 import {
   formatMoney,
   isColourVariant,
@@ -25,7 +27,6 @@ import type {
   StrapiMedia,
 } from "@/types/strapi";
 
-const WHATSAPP_NUMBER = "254791333689";
 
 /**
  * "Measuring & installation" tab. Only services the site already advertises
@@ -505,10 +506,6 @@ function CostEstimator({
   const pieces = byMetre ? 1 : quantity;
   const total = price != null && measure != null ? price * measure * pieces : null;
 
-  const variantLabel = variant
-    ? `${variantName(variant)}${variant.sku ? ` (SKU ${variant.sku})` : ""}`
-    : null;
-
   // "6 m × KES 1,000 / m", "2.70 m² × 2 × KES 1,000 / m²", "3 × KES 1,000 / roll"
   const unitAbbrev = bySqm ? "m²" : byMetre ? "m" : unitShort;
   const unitPriceText =
@@ -526,13 +523,14 @@ function CostEstimator({
 
   const [quoteOpen, setQuoteOpen] = useState(false);
 
-  const sampleText = [
-    `Hello, I'd like to see a sample of ${product.name}${product.sku ? ` (SKU ${product.sku})` : ""}.`,
-    variantLabel && `Option: ${variantLabel}.`,
-    "Can I view it at the showroom or during a site visit?",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const sampleHref = whatsappLink(
+    sampleMessage({
+      product,
+      variant,
+      // Only what the visitor entered, not the estimator's starting values.
+      estimate: isPristine ? undefined : { size: sizeNote, quantity: byMetre ? null : pieces, total },
+    }),
+  );
 
   return (
     <article className="card flex flex-col gap-5 p-6">
@@ -620,7 +618,7 @@ function CostEstimator({
           Request Quote
         </button>
         <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(sampleText)}`}
+          href={sampleHref}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonVariants({ variant: "secondary" })}
@@ -825,6 +823,9 @@ function DetailTabs({
 
 // ---- related products ---------------------------------------------------------------
 
+/** How many related products a product page shows: two rows at the widest grid. */
+const RELATED_LIMIT = 10;
+
 function RelatedProducts({
   product,
   items,
@@ -837,13 +838,13 @@ function RelatedProducts({
 }) {
   const main = product.mainCategory;
   const { data } = useSWR<StrapiList<StoreProduct>>(
-    main && !items ? Requests.productsByMainCategory(main.slug, { pageSize: 5 }) : null,
+    main && !items ? Requests.productsByMainCategory(main.slug, { pageSize: RELATED_LIMIT + 1 }) : null,
     strapiFetcher,
   );
 
   const related = (items ?? data?.data ?? [])
     .filter((item) => item.documentId !== product.documentId)
-    .slice(0, items ? undefined : 4);
+    .slice(0, items ? undefined : RELATED_LIMIT);
   if (!main || related.length === 0) return null;
 
   return (
@@ -866,7 +867,7 @@ function RelatedProducts({
         </Link>
       </div>
 
-      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5">
         {related.map((item) => {
           const image =
             mediaUrl(item.coverImage, "medium") ?? mediaUrl(item.images?.[0], "medium");
@@ -883,15 +884,15 @@ function RelatedProducts({
                     src={image}
                     alt=""
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </span>
-                <span className="flex flex-1 flex-col justify-between gap-1 p-4">
-                  <span className="text-base font-semibold text-gray-900 transition-colors group-hover:text-brand-700">
+                <span className="flex flex-1 flex-col justify-between gap-1 p-3 sm:p-4">
+                  <span className="text-sm font-semibold sm:text-base text-gray-900 transition-colors group-hover:text-brand-700">
                     {item.name}
                   </span>
-                  <span className="text-sm tabular-nums text-gray-600">
+                  <span className="text-xs tabular-nums text-gray-600 sm:text-sm">
                     {price == null
                       ? "Price on request"
                       : `${formatMoney(price, item.currency)}${unit ? ` ${unit}` : ""}`}
@@ -934,6 +935,17 @@ export default function ProductDetail({
   );
   const variant = variants[variantIndex] ?? null;
   const sku = variant?.sku ?? product.sku;
+
+  // Shared links (e.g. from a WhatsApp sample request) name an option with
+  // ?option=; open on it. Read after hydration, as the page is static.
+  const { query, isReady } = useRouter();
+  const optionParam = typeof query.option === "string" ? query.option : null;
+  useEffect(() => {
+    if (!isReady || !optionParam) return;
+    const index = findVariantIndex(variants, optionParam);
+    if (index >= 0) setVariantIndex(index);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per option link
+  }, [isReady, optionParam]);
 
   return (
     <div className="flex flex-col gap-12">

@@ -4,6 +4,8 @@ import Meta from "@/components/Meta";
 import ProductDetail from "@/components/store/ProductDetail";
 import Requests from "@/utils/Requests";
 import { FetchError, mediaUrl, serverStrapi } from "@/utils/strapi";
+import { productUrl, shareImage } from "@/components/store/share";
+import { unitPrice } from "@/components/store/price";
 import type { StoreProduct, StrapiList } from "@/types/strapi";
 
 type Props = { product: StoreProduct };
@@ -37,6 +39,10 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
 
 export default function ProductPage({ product }: Props) {
   const image = mediaUrl(product.coverImage ?? product.images?.[0], "large");
+  // Link previews (WhatsApp, Facebook): a mid-size image WhatsApp will load.
+  const preview = shareImage(product);
+  const url = productUrl(product);
+  const price = unitPrice(product);
   const description =
     product.seo?.metaDescription ||
     product.shortDescription ||
@@ -49,7 +55,9 @@ export default function ProductPage({ product }: Props) {
     description,
     sku: product.sku ?? undefined,
     image: image ? [image] : undefined,
-    brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
+    brand: product.brand
+      ? { "@type": "Brand", name: product.brand }
+      : undefined,
     offers:
       !product.priceOnRequest && product.price != null
         ? {
@@ -70,9 +78,36 @@ export default function ProductPage({ product }: Props) {
         description={description}
       />
       <Head>
-        {image && <meta property="og:image" content={image} />}
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="product" />
+        <meta property="og:site_name" content="Ruby Interiors" />
+        <meta property="og:url" content={url} />
         <meta property="og:title" content={product.name} />
         <meta property="og:description" content={description} />
+        <meta property="og:image" content={preview.url} />
+        {preview.url.startsWith("https://") && (
+          <meta property="og:image:secure_url" content={preview.url} />
+        )}
+        {preview.width && (
+          <meta property="og:image:width" content={String(preview.width)} />
+        )}
+        {preview.height && (
+          <meta property="og:image:height" content={String(preview.height)} />
+        )}
+        <meta property="og:image:alt" content={preview.alt} />
+        {price != null && (
+          <>
+            <meta property="product:price:amount" content={String(price)} />
+            <meta
+              property="product:price:currency"
+              content={product.currency || "KES"}
+            />
+          </>
+        )}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={product.name} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={preview.url} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
